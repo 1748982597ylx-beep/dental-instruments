@@ -155,62 +155,112 @@ const errors=[];
     await page.goto(src+'#quiz/prostho/digital');
     await wait('.qhead');assert.match(await read('.qhead .btn'),/数字化 · 2/);
     const records=()=>page.evaluate(()=>['saved','review'].map(s=>localStorage.getItem('dental-atlas.'+s)));
-    const old=await records();
     await act('range');await click('dialog [data-mode=tray]');await wait('.tray-page');
     const use=a=>click('[data-action="'+a+'"]');
     const common='mirror explorer cotton spoon curette';
     const layouts={prep:'cord floss burs '+common+' pack woodson scissors spatula paper temp syringe water hve',cement:'burs rolls floss '+common+' woodson spatula stick paper temp trial water hve'};
     const getOrder=()=>loc('.tray-slot').evaluateAll(xs=>xs.map(x=>x.dataset.slot));
-    for(const [id,layout] of Object.entries(layouts)){
-      const target=layout.split(' '),n=target.length;
-      await click('[data-tray='+id+']');await wait('[data-tray='+id+'][aria-pressed=true]');
-      assert.deepEqual(await getOrder(),target);
-      await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#tray/'+id));await act('close');
-      const heading=await read('.tray-prompt h1');
-      await use('study');assert.equal(await count('.tray-index button'),n);
-      const byName=await loc('.tray-index button').evaluateAll(xs=>Object.fromEntries(xs.map(x=>[x.textContent.slice(2),x.dataset.slot])));
-      assert.equal(Object.keys(byName).length,n);
-      await click('.tray-slot[data-slot=temp]');assert.match(await read('.tray-detail h2'),/临时冠移除钳/);
-      await use('following');await use('previous');assert.match(await read('.tray-detail h2'),/临时冠移除钳/);
-      await click('.tray-detail [data-open]');await wait('.library');assert.match(await read('.info h1'),/临时冠移除钳/);
-      await page.goBack();await wait('.tray-detail');await use('play');assert.equal(await read('.tray-prompt h1'),heading);
-      await use('hint');await wait('.tray-tip p');await use('hint');
-      await use('lens');await click('.tray-slot[data-slot=woodson]');await wait('.tray-slot.picked[data-slot=woodson]');
-      assert.equal(await count('.tray-slot:disabled'),0);
-      for(const w of [320,360,390,431,600,640,641,760,768,834,900,901,1024,1120,1280,1440]){
-        await width(w);
-        assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
+    async function checkTrays(layouts,linked,matchName,magnified){
+      const old=await records();
+      for(const [id,layout] of Object.entries(layouts)){
+        const target=layout.split(' '),n=target.length;
+        await click('[data-tray='+id+']');await wait('[data-tray='+id+'][aria-pressed=true]');
+        assert.deepEqual(await getOrder(),target);
+        await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#tray/'+id));await act('close');
+        const heading=await read('.tray-prompt h1');
+        await use('study');assert.equal(await count('.tray-index button'),n);
+        const byName=await loc('.tray-index button').evaluateAll(xs=>Object.fromEntries(xs.map(x=>[x.textContent.slice(2),x.dataset.slot])));
+        assert.equal(Object.keys(byName).length,n);
+        await click('.tray-slot[data-slot='+linked+']');assert.match(await read('.tray-detail h2'),matchName);
+        await use('following');await use('previous');assert.match(await read('.tray-detail h2'),matchName);
+        await click('.tray-detail [data-open]');await wait('.library');assert.match(await read('.info h1'),matchName);
+        await page.goBack();await wait('.tray-detail');await use('play');assert.equal(await read('.tray-prompt h1'),heading);
+        await use('hint');await wait('.tray-tip p');await use('hint');
+        await use('lens');await click('.tray-slot[data-slot='+magnified+']');await wait('.tray-slot.picked[data-slot='+magnified+']');
+        assert.equal(await count('.tray-slot:disabled'),0);
+        for(const w of [320,360,390,431,600,640,641,760,768,834,900,901,1024,1120,1280,1440]){
+          await width(w);
+          assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
+        }
+        await width(['prep','tie','bond'].includes(id)?390:1440);
+        const asked=new Set(),bad=new Set();
+        for(let j=0;j<n;j++){
+          const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
+          assert.ok(!asked.has(k));asked.add(k);
+          const miss=j<2,choice=miss?target.find(x=>x!==k):k;
+          if(miss)bad.add(k);
+          await click('.tray-slot[data-slot='+choice+']');
+          if(!j)await use('confirm');
+          assert.equal(await count('.tray-slot:disabled'),n);assert.equal(await count('.tray-slot.hit[data-slot='+k+']'),1);
+          assert.equal(await count('.tray-slot.missed'),Number(miss));
+          await use('next');
+        }
+        assert.equal(asked.size,n);assert.equal(await count('.tray-errors button'),2);
+        assert.equal(await read('.grade'),(n-2)+' / '+n);
+        await use('retry');
+        for(let j=0;j<2;j++){
+          const k=byName[await read('.tray-prompt h1')];assert.ok(bad.delete(k));await click('.tray-slot[data-slot='+k+']');await use('next');
+        }
+        assert.match(await read('.grade'),/2 \/ 2/);
+        await use('mix');const mixed=await getOrder();
+        assert.deepEqual(new Set(mixed),new Set(target));assert.notDeepEqual(mixed,target);
+        assert.match(await read('.tray-note'),/打乱位置/);
+        const k=byName[await read('.tray-prompt h1')];await click('.tray-slot[data-slot='+k+']');await wait('.hit');
+        await page.reload();await wait('.tray-page');assert.deepEqual(await getOrder(),target);
+        assert.equal(await page.evaluate(id=>localStorage.getItem('dental-atlas.tray.'+id),id),String(n-2));
       }
-      await width(id==='prep'?390:1440);
-      const asked=new Set(),bad=new Set();
-      for(let j=0;j<n;j++){
-        const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
-        assert.ok(!asked.has(k));asked.add(k);
-        const miss=j<2,choice=miss?target.find(x=>x!==k):k;
-        if(miss)bad.add(k);
-        await click('.tray-slot[data-slot='+choice+']');
-        if(!j)await use('confirm');
-        assert.equal(await count('.tray-slot:disabled'),n);assert.equal(await count('.tray-slot.hit[data-slot='+k+']'),1);
-        assert.equal(await count('.tray-slot.missed'),Number(miss));
-        await use('next');
-      }
-      assert.equal(asked.size,n);assert.equal(await count('.tray-errors button'),2);
-      assert.equal(await read('.grade'),(n-2)+' / '+n);
-      await use('retry');
-      for(let j=0;j<2;j++){
-        const k=byName[await read('.tray-prompt h1')];assert.ok(bad.delete(k));await click('.tray-slot[data-slot='+k+']');await use('next');
-      }
-      assert.match(await read('.grade'),/2 \/ 2/);
-      await use('mix');const mixed=await getOrder();
-      assert.deepEqual(new Set(mixed),new Set(target));assert.notDeepEqual(mixed,target);
-      assert.match(await read('.tray-note'),/打乱位置/);
-      const k=byName[await read('.tray-prompt h1')];await click('.tray-slot[data-slot='+k+']');await wait('.hit');
-      await page.reload();await wait('.tray-page');assert.deepEqual(await getOrder(),target);
-      assert.equal(await page.evaluate(id=>localStorage.getItem('dental-atlas.tray.'+id),id),String(n-2));
+      assert.deepEqual(await records(),old);
     }
-    assert.deepEqual(await records(),old);
+    await checkTrays(layouts,'temp',/临时冠移除钳/,'woodson');
     await group('forceps');await wait('.library');assert.equal(await count('.card'),14);
+    // Orthodontic entries, book references, labels, saved items and quiz.
+    await group('ortho');await wait('[data-item=bird-beak][aria-pressed=true]');
+    const orthoNames=await loc('.card-name').allInnerTexts();
+    assert.equal(new Set(orthoNames).size,34);
+    await click('.star');await act('saved');assert.equal(await count('.savedrow'),3);await act('close');
+    for(const [area,size] of [['弓丝钳',7],['分牙带环',8],['托槽粘接',6],['结扎',4],['拆除',3],['矫治附件',6],['全部',34]]){
+      await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size,area);
+    }
+    await loc('.search input').fill('三爪钳');assert.equal(await read('.card-name'),'三喙钳');
+    await loc('.search input').fill('');
+    await click('[data-item=bird-beak]');await wait('[data-item=bird-beak][aria-pressed=true]');
+    for(const w of [320,360,390,430,471,540,640,760,768,931,1024,1280,1440,1920]){
+      await width(w);
+      assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.series,.card,.info,.presets,.filters')].every(el=>el.scrollWidth<=el.clientWidth+1)),'ortho overflow '+w);
+    }
+    await width(390);
+    for(const name of orthoNames){
+      assert.equal(await read('.info h1'),name);assert.equal(await count('.pin'),3,name);
+      assert.match(await read('.atlas-pages'),/英文 6 版/);
+      await click('.pin[data-view=detail]');await pressed('.presets [data-view=detail]');
+      assert.ok(await realCanvas()>1e5,name);
+      await click('[data-step="1"]');await wait('.presets [data-view=iso][aria-pressed=true]');
+    }
+    await click('.quick');await wait('.difference');assert.match(await read('.difference'),/喙/);
+    await click('[data-duo="metal-bracket/self-bracket"]');await page.waitForURL('**/self-bracket');
+    await click('#pane0 [data-view=side]');await pressed('#pane1 [data-view=side]');
+    await page.goto(src+'#quiz/ortho/removal');await wait('.question');
+    assert.match(await read('.qhead .btn'),/拆除 · 3/);
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/ortho');await wait('.qhead .btn:has-text("34 题")');
+    const third=new Set();
+    for(let i=0;i<34;i++){
+      assert.equal(await count('.pin'),0);
+      assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
+      await click('[data-option="0"]');await wait('.correct');
+      third.add((await read('.correct')).slice(1).trim());await act('continue');
+    }
+    assert.deepEqual(third,new Set(orthoNames));await wait('.grade');
+    await act('again');await wait('.question');await act('range');await click('dialog [data-mode=tray]');
+    await wait('[data-tray=separate][aria-pressed=true]');
+    await group('prostho');await wait('[data-tray=cement][aria-pressed=true]');
+    await group('ortho');await wait('[data-tray=separate][aria-pressed=true]');
+    await checkTrays({
+      separate:'elastic-separator spring-separator floss mirror explorer cotton ortho-scaler separator-pliers mathieu water saliva hve',
+      bond:'bracket-card molar-band paste prophy mirror explorer cotton ortho-scaler bite-stick band-remover anterior-tweezer posterior-tweezer spatula saliva hve brush lip-retractor water',
+      tie:'archwire elastic-tie wire-tie mirror explorer cotton ortho-scaler ligature-director mathieu coon bird-beak arch-bender distal-cutter howe ligature-cutter',
+      debond:'mirror explorer cotton ortho-scaler band-remover bird-beak universal saliva hve water'
+    },'ortho-scaler',/正畸刮治器/,'cotton');
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 47 atlas questions, 33 tray questions, magnification, alternate models, both series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 81 atlas questions, 88 tray questions, magnification, alternate models, three series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
