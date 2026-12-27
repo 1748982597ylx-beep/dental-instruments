@@ -9,6 +9,22 @@ const groupOf=item=>ATLAS.find(g=>g.items.includes(item));
 const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let filter='全部',search='',subset=[],stored=true;
+const facet=item=>item.area||item.jaw;
+const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
+const visited=new Map(),sessions=new Map();
+const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression','牙体预备':'prep','固定修复':'fixed','义齿制作':'denture'};
+function quizPath(group,scope='全部'){
+  const part=topicCodes[scope];
+  if(group===ATLAS[0]&&!part)return 'quiz';
+  return 'quiz/'+group.id+(part?'/'+part:'');
+}
+function switchSeries(id){
+  const group=ATLAS.find(g=>g.id===id);
+  if(!group||group===groupOf(current))return;
+  const item=visited.get(group)||group.items[0];
+  send(mode==='quiz'?quizPath(group,sessions.get(group)?.scope):
+    mode==='compare'?'compare/'+item.id+'/'+item.pair:'learn/'+item.id);
+}
 const pad=n=>String(n).padStart(2,'0');
 const star=item=>`<button class="star" data-star="${item.id}" title="${favorites.has(item.id)?'取消收藏':'收藏这件器械'}" aria-label="${favorites.has(item.id)?'取消收藏':'收藏'}${item.name}" aria-pressed="${favorites.has(item.id)}">${icon('star',22)}</button>`;
 const thumb=v=>`<img src="images/${v.id}.webp" alt="" width="420" height="224" draggable="false">`;
@@ -38,6 +54,8 @@ function utilities(){
 function navigation(){
   const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习']];
   $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,19)}${text}</button>`).join('');
+  const group=groupOf(current);
+  $('#series').innerHTML=ATLAS.map(g=>`<button data-group="${g.id}" aria-pressed="${group===g}">${g.name}<span>${g.items.length}</span></button>`).join('');
   utilities();
 }
 function send(path){
@@ -46,7 +64,7 @@ function send(path){
 }
 function gotoMode(v){
   if(v===mode)return;
-  send(v==='quiz'?'quiz':v==='learn'?'learn/'+current.id:'compare/'+current.id+'/'+(current.pair||vs.id));
+  send(v==='quiz'?quizPath(groupOf(current),sessions.get(groupOf(current))?.scope):v==='learn'?'learn/'+current.id:'compare/'+current.id+'/'+(current.pair||vs.id));
 }
 function jump(id,reset=false){
   if(reset){filter='全部';search=''}
@@ -59,38 +77,51 @@ function route(){
   const [page,id,other]=location.hash.slice(1).split('/');
   if(dialog.open)dialog.close();clean();
   mode=['compare','quiz'].includes(page)?page:'learn';
-  if(mode!=='quiz'){
-    const selected=find(id)||all[0];
-    if(groupOf(current)!==groupOf(selected)){filter='全部';search=''}
-    current=selected;
-    vs=find(other)!==current&&find(other)||find(current.pair)||groupOf(current).items.find(v=>v!==current);
+  const group=mode==='quiz'?(ATLAS.find(g=>g.id===id)||ATLAS[0]):groupOf(find(id)||all[0]);
+  if(groupOf(current)!==group){filter='全部';search=''}
+  if(mode==='quiz'){
+    current=visited.get(group)||group.items[0];
+    const scope=topics(group).find(s=>topicCodes[s]===other)||'全部';
+    quiz=sessions.get(group);
+    if(!quiz||quizPath(group,quiz.scope)!==quizPath(group,scope))newQuiz(pool(scope),scope);
+  }else{
+    current=find(id)||all[0];
+    visited.set(group,current);
+    vs=group.items.find(v=>v.id===other&&v!==current)||find(current.pair)||group.items.find(v=>v!==current);
   }
   navigation();
   document.title=(mode==='quiz'?'识图练习':mode==='compare'?'器械对比':current.name)+' · 口腔器械图鉴';
-  if(mode==='learn')learn();else if(mode==='compare')compare();else{if(!quiz)newQuiz();practice()}
+  if(mode==='learn')learn();else if(mode==='compare')compare();else practice();
   window.scrollTo(0,0);
 }
 function tags(item){
-  return `<div class="tags">${[item.jaw,item.type,item.feature].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>`;
+  return `<div class="tags">${[facet(item),item.type,item.feature].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>`;
 }
 function points(v){
   return `<section class="points"><h3>${icon('scan')}识别要点</h3><ul>${v.points.map(p=>`<li>${p}</li>`).join('')}</ul></section>`;
 }
+function context(v,compare=false){
+  if(!v.use)return dentition(v);
+  return `<section class="usage"><h3>${icon('book')}主要用途</h3><p>${v.use}</p>
+    ${compare?'':`<button class="text quick" data-duo="${v.id}/${v.pair}">${icon('compare',16)}与${find(v.pair).name}对比${icon('right',15)}</button>`}
+  </section>`;
+}
 function learn(){
   const v=current,g=groupOf(v);
+  const placeholder=v.use?'搜索器械、别名或用途':'搜索器械名称或牙位';
   main.innerHTML=`<article class="study panel">
     <div id="model"></div>
     <div class="info">
       <div class="title"><h1>${v.name}</h1>${star(v)}</div>
       <p class="english" lang="en">${v.en}</p>
-      ${tags(v)}${points(v)}${dentition(v)}
+      ${tags(v)}${points(v)}${context(v)}
       <div class="pager"><button data-step="-1" class="btn">${icon('left',18)}上一${g.unit}</button><span id="count" aria-live="polite"></span><button data-step="1" class="btn primary">下一${g.unit}${icon('right',18)}</button></div>
     </div>
   </article>
-  <section class="library"><div class="libhead">
-      <div class="libtitle">${ATLAS.length===1?`<h2>${g.name}图鉴</h2>`:`<select class="group" aria-label="器械分类">${ATLAS.map(o=>`<option value="${o.id}" ${o===g?'selected':''}>${o.name}</option>`).join('')}</select>`}<span class="total"></span></div>
-      <div class="filters">${['全部',...new Set(g.items.map(it=>it.jaw).filter(Boolean))].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
-      <label class="search">${icon('search',18)}<input type="search" placeholder="搜索器械名称或牙位" aria-label="搜索器械名称或牙位" autocomplete="off" maxlength="48"></label>
+  <section class="library ${v.use?'by-area':''}"><div class="libhead">
+      <div class="libtitle"><h2>${v.use?'修复器械图鉴':g.name+'图鉴'}</h2><span class="total"></span></div>
+      <div class="filters">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
+      <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
     </div><div class="grid" id="cards"></div>
   </section>`;
   const view=new Viewer($('#model'),v,g,{labels,onLabels:value=>{labels=value}});
@@ -98,7 +129,6 @@ function learn(){
   const field=$('.search input');field.value=search;
   field.addEventListener('input',e=>{search=e.target.value;list()});
   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&subset.length)jump(subset[0].id)});
-  $('.group')?.addEventListener('change',e=>jump(ATLAS.find(gr=>gr.id===e.target.value).items[0].id,true));
   list();
 }
 const norm=s=>s.toLowerCase().normalize('NFKC').replace(/牙位|[\s、（）()侧#号]/g,'');
@@ -106,10 +136,11 @@ function list(){
   const g=groupOf(current);
   const q=norm(search.trim());
   subset=g.items.filter(it=>{
-    if(filter!=='全部'&&it.jaw!==filter)return false;
+    if(filter!=='全部'&&facet(it)!==filter)return false;
     if(!q)return true;
-    if(/^\d{2}$/.test(q))return it.teeth.includes(+q);
-    return [it.name,it.en,it.alias,it.jaw+it.region,it.type,it.feature,g.name,...it.teeth.map(String)].some(s=>norm(s).includes(q));
+    if(it.teeth&&/^\d{2}$/.test(q))return it.teeth.includes(+q);
+    const text=[it.name,it.en,it.alias,facet(it)+(it.region||''),it.type,it.feature,g.name,it.use,...(it.parts||[]),...(it.teeth||[]).map(String)];
+    return text.some(s=>s&&norm(s).includes(q));
   });
   $$('.filters button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===filter));
   $('.total').textContent=subset.length;
@@ -130,13 +161,14 @@ function compare(){
   const mirror=current.id.slice(0,-1)===vs.id.slice(0,-1)&&current.side&&vs.side;
   const difference=mirror?'切换到「辨侧」，对照单个尖突所在的颊侧。面对患者时，患者右侧在画面左边。':
     current.pair===vs.id?current.difference:vs.pair===current.id?vs.difference:
+    current.use?`先看整体轮廓，再选「局部特写」。分别找出${current.name}的${current.parts[0]}和${vs.name}的${vs.parts[0]}。`:
     current.jaw!==vs.jaw?'先切到侧面对照钳喙与钳柄的夹角，再用钳喙特写检查两侧是否对称。':
     '切到「钳喙特写」，比较两者的喙缘宽度、尖突的位置和形状，再从侧面看转折。';
   const pick=(v,i)=>`<div class="pick"><select aria-label="选择第 ${i+1} ${g.unit}器械" data-pick="${i}">${g.items.map(it=>`<option value="${it.id}" ${it===v?'selected':''} ${it===duo[1-i]?'disabled':''}>${it.name}</option>`).join('')}</select>${icon('down')}</div>`;
-  const suggestions=[['upper-molar-r','upper-molar-l','上颌左右磨牙钳'],['upper-third','upper-root','第三磨牙钳与根钳'],['lower-anterior','lower-premolar','下颌前牙钳与前磨牙钳'],['lower-molar','lower-horn','下颌磨牙钳与牛角钳'],['upper-horn-r','upper-horn-l','上颌左右牛角钳']];
+  const suggestions=g.suggestions||[['upper-molar-r','upper-molar-l','上颌左右磨牙钳'],['upper-third','upper-root','第三磨牙钳与根钳'],['lower-anterior','lower-premolar','下颌前牙钳与前磨牙钳'],['lower-molar','lower-horn','下颌磨牙钳与牛角钳'],['upper-horn-r','upper-horn-l','上颌左右牛角钳']];
   main.innerHTML=`<section class="compare">
     <div class="compare-head"><h1>器械对比</h1><button class="sync" aria-pressed="${sync}" data-do="sync">${icon('link',17)}同步视角<i></i></button></div>
-    <div class="pairs">${duo.map((it,i)=>`<article class="panel"><div class="pickrow">${pick(it,i)}${star(it)}</div><div id="pane${i}"></div><div class="pairtext">${tags(it)}${points(it)}${dentition(it)}</div></article>`).join('')}</div>
+    <div class="pairs">${duo.map((it,i)=>`<article class="panel"><div class="pickrow">${pick(it,i)}${star(it)}</div><div id="pane${i}"></div><div class="pairtext">${tags(it)}${points(it)}${context(it,true)}</div></article>`).join('')}</div>
     <p class="difference">${icon('bulb',21)}<span><b>怎么区分</b>${difference}</span></p>
     <section class="suggestions"><h2>易混组合</h2><div>${suggestions.filter(s=>find(s[0])&&find(s[1])).map(([a,b,t])=>`<button class="btn" data-duo="${a}/${b}">${t}</button>`).join('')}</div></section></section>`;
   duo.forEach((v,i)=>{
@@ -153,7 +185,7 @@ function shuffle(arr){
 }
 function choices(v){
   const entries=groupOf(v).items;
-  const similar=entries.filter(it=>it.jaw===v.jaw&&it!==v);
+  const similar=entries.filter(it=>facet(it)===facet(v)&&it!==v);
   const mirror=v.side?entries.find(it=>it.side===-v.side&&it.shape===v.shape):undefined;
   const options=[...new Set([v,mirror,find(v.pair),...shuffle(similar),...shuffle(entries)].filter(Boolean))];
   return shuffle(options.slice(0,4));
@@ -161,6 +193,7 @@ function choices(v){
 function newQuiz(pool=groupOf(current).items,scope='全部'){
   if(!pool.length)return;
   quiz={pool,scope,round:shuffle(pool).map(v=>({item:v,choices:choices(v)})),index:0};
+  sessions.set(groupOf(current),quiz);
 }
 function practice(){
   clean();
@@ -181,7 +214,7 @@ function practice(){
         <button class="btn primary" data-do="continue">${index===round.length-1?'查看成绩':'下一题'}${icon('right',17)}</button>`:
         `<button class="text" data-do="clue" aria-expanded="${!!q.clue}">${icon('bulb',17)}${q.clue?'收起提示':'给我提示'}</button><p ${q.clue?'':'hidden'}>${q.item.clue}</p>`}</div>
     </div></article>
-    <div class="qfoot"><span>可旋转模型、查看侧面或放大钳喙。左右按患者方向判断。</span><button class="text" data-do="review">错题本（${wrong.size}）</button></div>
+    <div class="qfoot"><span>${q.item.use?'旋转模型或切到局部特写，观察工作端和连接方式。':'可旋转模型、查看侧面或放大钳喙。左右按患者方向判断。'}</span><button class="text" data-do="review">错题本（${wrong.size}）</button></div>
   </section>`;
   viewers.push(new Viewer($('#model'),q.item,groupOf(q.item),{quiz:true}));
 }
@@ -203,12 +236,13 @@ function summary(){
   main.innerHTML=`<section class="panel results"><div class="badge">${icon('quiz',30)}</div><h1>本轮练习完成</h1>
     <div class="grade">${hits}<span> / ${n}</span></div>
     <p>答对 ${hits} 题，正确率 ${Math.round(100*hits/n)}%</p>
-    <div class="finish">${misses.length?'<button class="btn primary" data-do="retry">重练本轮错题</button>':''}<button class="btn ${misses.length?'':'primary'}" data-do="again">再练一轮</button><button class="btn" data-mode="learn">回到图鉴</button></div>
+    <div class="finish">${misses.length?'<button class="btn primary" data-do="retry">重练本轮错题</button>':''}<button class="btn ${misses.length?'':'primary'}" data-do="again">再练一轮</button><button class="btn" data-do="range">更换练习范围</button><button class="btn" data-mode="learn">回到图鉴</button></div>
     ${misses.length?`<div class="mistakes"><h2>本轮错题</h2>${misses.map(q=>`<button class="listrow" data-open="${q.item.id}">${thumb(q.item)}<span><strong>${q.item.name}</strong><small>你选了${q.answer.name}</small></span>${icon('next')}</button>`).join('')}</div>`:''}</section>`;
 }
 function modal(title,html,type=''){
   dialog.dataset.type=type;
   dialog.innerHTML=`<div class="modal-head"><h2 id="dialog-title">${title}</h2><button class="tool" data-do="close" aria-label="关闭">${icon('close')}</button></div><div class="modal-body">${html}</div>`;
+  for(const link of $$('a[href]',dialog)){link.target='_blank';link.rel='noopener'}
   if(!dialog.open)dialog.showModal();
 }
 function savedList(review=false){
@@ -223,10 +257,12 @@ function pool(key){
   if(key==='全部')return v;
   if(key==='saved')return [...favorites].map(find);
   if(key==='review')return [...wrong].map(find);
-  return v.filter(it=>it.jaw===key);
+  return v.filter(it=>facet(it)===key);
 }
 function ranges(){
-  modal('选择练习范围',`<p>选择后会重新开始一轮练习。已记录的错题仍然保留。</p><div class="ranges">${[['全部','全部'+groupOf(current).name],...[...new Set(groupOf(current).items.map(it=>it.jaw).filter(Boolean))].map(x=>[x,x+'牙钳']),['saved','我的收藏'],['review','错题本']].map(([k,name])=>{
+  const group=groupOf(current);
+  const ranges=[['全部','全部'+group.name],...topics(group).map(x=>[x,x+(group.id==='forceps'?'牙钳':'')]),['saved','我的收藏'],['review','错题本']];
+  modal('选择练习范围',`<p>选择后会开始一轮新练习。收藏和错题可跨分类复习。</p><div class="ranges">${ranges.map(([k,name])=>{
     const n=pool(k).length;
     return `<button class="btn" data-pool="${k}" ${!n?'disabled':''}>${name}<span>${n} 题</span>${icon('next',16)}</button>`;
   }).join('')}</div>`);
@@ -234,18 +270,25 @@ function ranges(){
 function start(pool,name){
   if(!pool.length)return;
   if(dialog.open)dialog.close();newQuiz(pool,name);
-  if(mode!=='quiz')send('quiz');else{practice();scrollTo(0,0)}
+  const dest=quizPath(groupOf(current),name);
+  if(mode!=='quiz'||location.hash!=='#'+dest)send(dest);else{practice();scrollTo(0,0)}
 }
 function help(){
   modal('使用说明与资料来源',`<div class="docs">
     <h3>怎样观察</h3>
     <p>拖动旋转，滚轮或双指缩放。按住 Shift 拖动或用双指平移，双击复位。选中模型后可用方向键旋转、加减键缩放，Home 键复位。</p>
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
+    <p>修复器械可按印模制取、牙体预备、固定修复和义齿制作筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
     <h3>牙位和编号</h3>
     <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版展示成人拔牙钳的代表性外形。不同厂家的弯度、钳喙和命名会有差异。模型为原创教学示意，尺寸与开合间隙有简化，未经独立临床审校。仅供形态辨认，不能用于临床选械、手术指导或加工。</p>
-    <h3>参考资料</h3><ul>
+    <p>本版展示 14 把成人拔牙钳和 21 件口腔修复器械。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <h3>口腔修复器械参考资料</h3><ul>
+      <li>《口腔修复学》第 9 版，第 34、38 页，第 126–127 页，第 196、200 页和第 292–295、305、335–337 页。重点参考图 3-5-1、图 5-3-1、图 6-5-14、图 6-5-22、图 6-5-23 和表 9-0-1。</li>
+      <li>Medesy 的<a href="https://www.medesy.it/en/products/perforated-impression-tray-with-retention-rim/">有孔托盘</a>、<a href="https://www.medesy.it/en/products/plaster-and-alginate-spatula/">调拌刀</a>、<a href="https://www.medesy.it/en/products/gingival-cord-packer/">排龈器</a>、<a href="https://www.medesy.it/en/products/miller-paper-tweezers/">咬合纸夹</a>、<a href="https://www.medesy.it/en/products/cement-spatula/">水门汀调拌刀</a>和<a href="https://www.medesy.it/en/products/wax-knife/">蜡刀</a>。</li>
+      <li><a href="https://www.solventum.com/en-us/home/v/v000182947/">Solventum 印模材料分配器</a>、<a href="https://osungusa.com/products/willis-gauge-premium-osung-dental-wlg1">Osung 垂直距离测量尺</a>、<a href="https://www.bashadent.com/index.php?id=NDI5&amp;lan=ZW4%3D&amp;op=ZGlzcGxheV9wcm9kdWN0X2RldGFpbHM%3D&amp;page=cHJvZHVjdA%3D%3D">Bashadent 手动去冠器</a>。</li>
+    </ul>
+    <h3>拔牙钳参考资料</h3><ul>
       <li>《口腔颌面外科学》第 9 版，第 4 章第 1 节，第 66、72 页。牙钳构造、分类及牛角钳。</li>
       <li><a href="https://www.shsmu.edu.cn/__local/9/57/AE/900A08DB0B5E21982403EA3FC99_25C51BF4_D2335.pdf#page=9" target="_blank" rel="noopener">上海交通大学医学院《口外实训教材》</a>，实验三，拔牙器械识别。</li>
       <li><a href="https://faculty.uobasrah.edu.iq/uploads/teaching/1663569336.pdf#page=2" target="_blank" rel="noopener">巴士拉大学 Ahmed Al-Marashi 拔牙钳讲义</a>，图 1–12，上下颌钳的外形及变型。</li>
@@ -255,10 +298,10 @@ function help(){
     </div>`,'help');
 }
 function share(){
-  const path=mode==='learn'?'learn/'+current.id:mode==='compare'?'compare/'+current.id+'/'+vs.id:'quiz';
+  const path=mode==='learn'?'learn/'+current.id:mode==='compare'?'compare/'+current.id+'/'+vs.id:quizPath(groupOf(current),quiz.scope);
   const url=(location.protocol==='https:'?location.href.split('#')[0].split('?')[0]:publicBase)+'#'+path;
   const qr=qrcode(0,'M');qr.addData(url);qr.make();
-  modal('分享学习页',`<div class="sharebox"><p>${mode==='quiz'?'识图练习 · 随机出题':current.name+(mode==='compare'?' 与 '+vs.name:'')}</p>
+  modal('分享学习页',`<div class="sharebox"><p>${mode==='quiz'?groupOf(current).name+' · '+(topicCodes[quiz.scope]?quiz.scope:'识图练习'):current.name+(mode==='compare'?' 与 '+vs.name:'')}</p>
     ${qr.createSvgTag(5,20)}<p class="tiny">用手机扫码打开，或复制链接发给同学。</p>
     <input readonly aria-label="页面链接"><button class="btn primary wide" data-do="copy">${icon('copy',17)}复制链接</button></div>`,'share');
   $('.sharebox input').value=url;
@@ -289,10 +332,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   const d=b.dataset;
   if(d.do)actions[d.do]?.();
+  if(d.group)switchSeries(d.group);
   if(d.mode)gotoMode(d.mode);
   if(d.star)updateStar(d.star);
   if(d.step)step(+d.step);
-  if(d.filter){filter=d.filter;list()}
+  if(d.filter){
+    filter=d.filter;list();
+    if(subset.length&&!subset.includes(current))jump(subset[0].id);
+  }
   if(d.item)jump(d.item);
   if(d.open)jump(d.open,true);
   if(d.duo)send('compare/'+d.duo);

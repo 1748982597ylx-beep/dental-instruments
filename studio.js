@@ -83,6 +83,7 @@ function draw(canvas,obj,cam){
   const pattern=min(1,k*.145);
   for(let i=0;i<tri.length;i+=3){
     const A=tri[i]*9,B=tri[i+1]*9,C=tri[i+2]*9;
+    const material=obj.materials?.[-data[A+7]];
     const x=p[A],y=p[A+1],u=p[B],v=p[B+1],s=p[C],t=p[C+1];
     const left=max(0,ceil(min(x,u,s))),right=min(W-1,floor(max(x,u,s)));
     const bot=max(0,ceil(min(y,v,t))),top=min(H-1,floor(max(y,v,t)));
@@ -116,6 +117,16 @@ function draw(canvas,obj,cam){
         // Fine brushed finish and cool reflected light in the shadows.
         let grain=(id*1597334677)>>>0;
         grain=((grain>>>10)^grain)&31;
+        if(material){
+          // Colored polymers, enamel samples and matte diamond grit.
+          const z=nz*inv, diffuse=.52+.53*max(0,-.3*nx+.51*ny+z*.81);
+          const spec=material[3], diff=diffuse*(1-spec*.5)*ao;
+          const shine=(l-82)*spec*ao + (grain-15.5)*(material[4]||.19);
+          const px=id*4;
+          pix[px]=material[0]*diff+shine;pix[px+1]=material[1]*diff+shine;
+          pix[px+2]=material[2]*diff+shine;pix[px+3]=255;
+          continue;
+        }
         l=l*ao+((grain-16)*.39);
         const cool=min(1,(264-l)/94);
         const px=id*4;
@@ -124,6 +135,7 @@ function draw(canvas,obj,cam){
     }
   }
   ctx.putImageData(im,0,0);
+  return im;
 }
 window.Studio={rotate,mul,dot,pose,bounds,camera,draw};
 })();

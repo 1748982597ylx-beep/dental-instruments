@@ -31,7 +31,7 @@ class Viewer {
       ${quiz||small?'':`<button class="toggle" data-tool="labels" aria-pressed="${this.showLabels}"><span>结构标注</span><i></i></button>`}
       <div class="expand">${button('expand')}</div>
       <div class="zoom">${button('plus')}${button('minus')}${button('reset')}</div>
-      <div class="presets">${viewButtons(quiz||small||item.side,series)}</div>
+      <div class="presets">${viewButtons(series.id==='forceps'&&(quiz||small||item.side),series)}</div>
       <div class="hint">${icon('rotate',18)}<span>拖动旋转</span></div>`;
     this.stage=root.querySelector('.stage');this.canvas=root.querySelector('canvas');
     this.svg=root.querySelector('.leaders');this.labels=root.querySelector('.labels');
@@ -57,7 +57,7 @@ class Viewer {
       if(view) this.preset(view);
       else if(tool==='labels'){
         this.showLabels=!this.showLabels;btn.setAttribute('aria-pressed',this.showLabels);
-        this.options.onLabels?.(this.showLabels);this.annotate();
+        this.options.onLabels?.(this.showLabels);this.paint(false);
       } else if(tool==='reset')this.preset('iso');
       else if(tool==='expand'||tool==='shrink')this.fullscreen();
       else if(tool==='plus'||tool==='minus')this.scale(tool==='plus'?1.23:1/1.23);
@@ -153,7 +153,7 @@ class Viewer {
     const obj=this.obj;
     const preset=Studio.pose(obj,this.view);
     if(this.view==='detail'){
-      opts.focus=obj.focus;opts.span=mobile?58:59;
+      opts.focus=obj.focus;opts.span=obj.span||(mobile?58:59);
     }else if(this.view==='orient'){
       opts.focus=obj.lower?obj.tip:obj.focus;opts.span=obj.lower?61:68;
     }else{
@@ -162,11 +162,11 @@ class Viewer {
     }
     const shift=this.view==='orient'&&obj.lower ? .16 : 0;
     const cam=Studio.camera(obj,this.rot,W,H,{...opts,zoom:this.zoom,panX:this.pan[0]*density,panY:this.pan[1]*density+shift*H});
-    Studio.draw(el,obj,{...cam,ox:cam.ox+x0*density,oy:cam.oy+y0*density});
+    const frame=Studio.draw(el,obj,{...cam,ox:cam.ox+x0*density,oy:cam.oy+y0*density});
     this.project=p=>cam.project(p).map(v=>v/density);
-    this.annotate();
+    this.annotate((x,y)=>frame.data[(round((y+y0)*density)*el.width+round((x+x0)*density))*4+3]>0);
   }
-  annotate(){
+  annotate(occupied){
     const {showLabels,view,w,h,obj,project}=this;
     const small=w<540, height=min(1,h/380);
     this.svg.innerHTML='';this.labels.innerHTML='';
@@ -182,7 +182,7 @@ class Viewer {
       this.svg.insertAdjacentHTML('beforeend',`<path d="M${x} ${y} L${knee} ${ty} H${end}"/><circle cx="${x}" cy="${y}" r="${small?3.45:4.4}"/>`);
       const label=document.createElement(key?'button':'span');label.textContent=text;
       label.style.left=tx+'px';label.style.top=ty+'px';label.className='pin'+(sign?' anatomy':'');
-      if(key){label.dataset.view=key;label.title=key==='detail'?'放大钳喙':'切换视角'}
+      if(key){label.dataset.view=key;label.title=key==='detail'?'查看'+this.series.detail+'特写':'切换视角'}
       this.labels.append(label);
     };
     if(view==='orient'&&!this.moved&&(showLabels||this.options.small||this.options.quiz)){
@@ -196,6 +196,39 @@ class Viewer {
       return;
     }
     if(!showLabels||view==='orient')return;
+    if(this.item.parts){
+      // Choose legible callouts in the empty space around the rendered object.
+      // The same anchors follow the model when the student turns it.
+      const placed=[],anchors=obj.parts.map(project);
+      const targets=view==='detail'?[0]:[0,1,2];
+      for(const i of targets){
+        const [x,y]=anchors[i],caption=this.item.parts[i];
+        const half=caption.length*(small?5.8:6.9)+(small?9:14);
+        const gap=small?30:38,rx=min(w*.23,max(half+27,w*.157)),ry=h*.24;
+        let best=Infinity,pick;
+        for(const dist of [1,1.5,.78,2.1])for(let k=0;k<16;k++){
+          const angle=k*Math.PI/8;
+          const tx=limit(x+rx*dist*Math.cos(angle),half+9,w-half-13);
+          const ty=limit(y+ry*dist*Math.sin(angle),gap,h-20);
+          const dx=Math.abs(tx-x),dy=Math.abs(ty-y);
+          if(dx<half+14&&dy<gap)continue;
+          if(placed.some(([a,b,r])=>Math.abs(a-tx)<half+r+10&&Math.abs(b-ty)<gap))continue;
+          let cost=dist*6+Math.abs(dx-rx)*.11+Math.abs(dy-ry*.75)*.09;
+          if(dx<half+10)cost+=13;
+          if(tx>x!==x>w/2)cost+=5;
+          if(tx>w-half-48&&ty>h-90)cost+=35;
+          for(const [ax,ay] of anchors)if(Math.abs(tx-ax)<half+9&&Math.abs(ty-ay)<22)cost+=100;
+          for(let u=-half;u<=half;u+=10)for(const v of [-12,0,12])if(occupied(tx+u,ty+v))cost+=4;
+          for(const a of [.2,.4,.6,.8])if(occupied(x+(tx-x)*a,y+(ty-y)*a))cost+=2;
+          if(cost<best){best=cost;pick=[tx,ty,half]}
+        }
+        if(pick){
+          placed.push(pick);
+          add(obj.parts[i],pick[0],pick[1],caption,!i&&view!=='detail'?'detail':null);
+        }
+      }
+      return;
+    }
     if(view==='detail'){
       if(this.moved)return;
       const side=this.item.side;

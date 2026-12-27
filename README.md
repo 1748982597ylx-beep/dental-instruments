@@ -2,15 +2,34 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-第一组是 14 把成人拔牙钳。可以直接用手机或电脑浏览，不需要登录。建议先看器械的侧面轮廓，再放大钳喙，顺着喙缘找尖突、缺口或圆弧。
+收录 **21 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+
+## 口腔修复器械
+
+[从上颌印模托盘开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper) · [对比上下颌托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-upper/tray-lower) · [对比圆头与平头车针](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-round/bur-flat) · [练习全部 21 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho) · [手机扫码进入](docs/qr-prostho.png)
+
+[![修复器械三维图鉴与目录](docs/prostho.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper)
+
+| 学习场景 | 收录的器械 | 随机练习 |
+| --- | --- | --- |
+| 印模制取 | 上、下颌有孔印模托盘，橡皮调拌碗，印模材调拌刀，印模材料注射枪 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/impression) |
+| 牙体预备 | 圆头锥形、平头锥形、球形、轮状及火焰状金刚砂车针 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/prep) |
+| 固定修复 | 双头排龈器，牙科比色板，咬合纸夹，水门汀调拌刀，滑锤式去冠器 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/fixed) |
+| 义齿制作 | 蜡刀，模型观测仪，咬合平面板，垂直距离测量尺，耳式面弓，半可调咬合架 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/denture) |
+
+可以按名称、别名、结构或主要用途搜索。例如，输入「就位道」找到模型观测仪，输入「咬合叉」找到耳式面弓。学习场景是为了组织练习，部分器械可以跨场景使用。
+
+## 成人拔牙钳
+
+先看侧面轮廓，再放大钳喙，顺着喙缘找尖突、缺口或圆弧。
 
 [![三维牙钳与图鉴目录](docs/overview.webp)](https://1748982597ylx-beep.github.io/dental-instruments/)
 
 ## 怎样学习
 
-- **图鉴学习**　拖动模型旋转，用滚轮或双指缩放。按住 Shift 拖动或用双指平移，双击复位。点击「钳喙」标注或「钳喙特写」看工作端。点星标收藏，点分享生成当前学习页的链接和二维码。
+- **图鉴学习**　拖动模型旋转，用滚轮或双指缩放。按住 Shift 拖动或用双指平移，双击复位。点击工作端的标注或下方的特写按钮可放大局部。点星标收藏，点分享生成当前学习页的链接和二维码。
 - **器械对比**　用两个下拉框任意配对。可以同步旋转、缩放或各自调整。观察左右型时点击「辨侧」，固定视角按面对患者的方向摆放，画面左边对应患者右侧。转动后请再次点「辨侧」校准方向。
-- **识图练习**　每轮按随机顺序出题，每把器械出现一次。可限定上颌、下颌、收藏夹或错题本。每题提供提示、正确答案和识别要点。答错的器械进入错题本，重新答对后移出。收藏和错题仅保留在当前浏览器中。
+- **识图练习**　每轮按随机顺序出题，每件器械出现一次。点题数选择场景或颌别，也可从收藏夹与错题本跨分类练习。分享专题链接会打开相应范围的新一轮题目，个人收藏与答题记录不会一并分享。每题提供提示、正确答案和识别要点。答错的器械进入错题本，重新答对后移出。收藏和错题仅保留在当前浏览器中。
 - **按牙位查找**　输入恒牙的 FDI 两位数编号，如 16。蓝色标出本模型对应的示例牙位。根钳按颌别展示，不限定单个牙位。图鉴序号与厂商货号无关。
 
 | 部位 | 收录的器械 | 数量 |
@@ -20,8 +39,10 @@
 
 ## 参考范围
 
-三维形状以曲线和截面构建，钳喙、关节和防滑钳柄均为程序生成。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、拔牙操作、手术规划或加工依据。
+三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 《口腔修复学》第 9 版，第 34、38、126–127、196、200、292–295、305、335–337 页。参考印模托盘、比色板、模型观测仪、咬合平面板、面弓与咬合架的结构图，以及实习用金刚砂车针形态表。
+- Medesy 的[印模托盘](https://www.medesy.it/en/products/perforated-impression-tray-with-retention-rim/)、[排龈器](https://www.medesy.it/en/products/gingival-cord-packer/)、[咬合纸夹](https://www.medesy.it/en/products/miller-paper-tweezers/)、[印模材调拌刀](https://www.medesy.it/en/products/plaster-and-alginate-spatula/)、[水门汀调拌刀](https://www.medesy.it/en/products/cement-spatula/)和[蜡刀](https://www.medesy.it/en/products/wax-knife/)。另见 [Solventum 分配器](https://www.solventum.com/en-us/home/v/v000182947/)和 [Osung 垂直距离测量尺](https://osungusa.com/products/willis-gauge-premium-osung-dental-wlg1)。
 - 《口腔颌面外科学》第 9 版，第 4 章第 1 节，第 66、72 页。核对基本构造、按形态和对称性分类及牛角钳。
 - 上海交通大学医学院[《口外实训教材》实验三](https://www.shsmu.edu.cn/__local/9/57/AE/900A08DB0B5E21982403EA3FC99_25C51BF4_D2335.pdf#page=9)。参考牙钳辨认项目。
 - 巴士拉大学 [Ahmed Al-Marashi 拔牙钳讲义](https://faculty.uobasrah.edu.iq/uploads/teaching/1663569336.pdf#page=2)，图 1–12。参考上、下颌钳外形及不同设计。
@@ -33,6 +54,6 @@
 
 1. [catalog.js](catalog.js) 按器械分类组织资料。条目含稳定的英文 id、中英文名、颌别、外形、检索别名、牙位、易混对象、识别要点和练习提示。同组至少准备四件器械，以便生成四选一练习。
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
-3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。第二组加入后，图鉴标题会显示分类选择器。按新类别补充 [app.js](app.js) 的对比组合、练习筛选和资料来源，并在 [viewer.js](viewer.js) 中适配新部件与视角。
+3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
 5. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
