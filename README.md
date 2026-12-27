@@ -2,20 +2,35 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-收录 **21 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+收录 **33 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+
+## 冠桥摆盘练习
+
+[冠桥预备 · 17 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/prep) · [冠桥粘接 · 16 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/cement) · [预备盘二维码](docs/qr-prep.png) · [粘接盘二维码](docs/qr-cement.png)
+
+[![在盘中寻找指定器械](docs/trays.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/prep)
+
+- **看图学习**　点击实物示意图或名称，观察工作端特写，查看中英文名称及识别要点。部分器械可跳转到三维模型。
+- **整盘识别**　题目随机出现，点击器械或编号作答。看不清时选「放大观察」，逐件查看后确认编号。两套分别计分，可只重练错题，也可打乱位置再练。只将整盘最高分保存在本机浏览器，刷新后重新开题。
+- **范围**　车针架及车针、纸夹及咬合纸各计一题。教学图按屏幕比例重新绘制，粘接盘的棉卷和牙线移到上排，方便点选。中译第 5 版第 143 页的中文图注比英文图注多列了排龈器和冠桥剪。参照两版照片和英文图注，这两件只列入预备盘。两盘用于辨认训练，配置仅为图谱示例。
 
 ## 口腔修复器械
 
-[从上颌印模托盘开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper) · [对比上下颌托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-upper/tray-lower) · [对比圆头与平头车针](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-round/bur-flat) · [练习全部 21 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho) · [手机扫码进入](docs/qr-prostho.png)
+[新增 22–33 号，从冠桥剪开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/crown-scissors) · [临时冠移除钳与试戴冠取出器](https://1748982597ylx-beep.github.io/dental-instruments/#compare/temp-forceps/trial-remover) · [两种带网托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-triple/tray-bite) · [平头柱形与平头锥形](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-cylinder/bur-flat) · [口扫与电子比色仪](https://1748982597ylx-beep.github.io/dental-instruments/#compare/scanner/shade-meter)
+
+试戴冠取出器可切换[上颌型](https://1748982597ylx-beep.github.io/dental-instruments/#learn/trial-remover)和[下颌型](https://1748982597ylx-beep.github.io/dental-instruments/#learn/trial-remover/alt)。[四分之一颌印模托盘](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-quadrant)可切换两种镜像。两型归入同一件器械，沿用同一条收藏和识图记录。
+
+[从上颌印模托盘开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper) · [对比上下颌托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-upper/tray-lower) · [对比圆头与平头车针](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-round/bur-flat) · [练习全部 33 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho) · [手机扫码进入](docs/qr-prostho.png)
 
 [![修复器械三维图鉴与目录](docs/prostho.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper)
 
 | 学习场景 | 收录的器械 | 随机练习 |
 | --- | --- | --- |
-| 印模制取 | 上、下颌有孔印模托盘，橡皮调拌碗，印模材调拌刀，印模材料注射枪 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/impression) |
-| 牙体预备 | 圆头锥形、平头锥形、球形、轮状及火焰状金刚砂车针 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/prep) |
-| 固定修复 | 双头排龈器，牙科比色板，咬合纸夹，水门汀调拌刀，滑锤式去冠器 | [5 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/fixed) |
+| 印模制取 | 上、下颌有孔印模托盘，橡皮调拌碗，印模材调拌刀，印模材料注射枪，前牙区、四分之一颌、三合一印模托盘，咬合记录托盘 | [9 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/impression) |
+| 牙体预备 | 圆头锥形、平头锥形、平头柱形、球形、轮状及火焰状金刚砂车针 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/prep) |
+| 固定修复 | 双头排龈器，牙科比色板，咬合纸夹，水门汀调拌刀，滑锤式去冠器，冠桥剪，冠成形钳，临时冠移除钳，试戴冠取出器，橡胶抛光尖 | [10 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/fixed) |
 | 义齿制作 | 蜡刀，模型观测仪，咬合平面板，垂直距离测量尺，耳式面弓，半可调咬合架 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/denture) |
+| 数字化 | 口内扫描仪，电子比色仪 | [2 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/digital) |
 
 可以按名称、别名、结构或主要用途搜索。例如，输入「就位道」找到模型观测仪，输入「咬合叉」找到耳式面弓。学习场景是为了组织练习，部分器械可以跨场景使用。
 
@@ -41,6 +56,7 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- Linda Bartolomucci Boyd《口腔器械图谱》中译第 5 版，第 71、78、133–136、138–139、142–143、326、328、331 页。英文第 6 版 *Dental Instruments: A Pocket Guide*，本次核对的 PDF 第 104–105、112–113、173、175–180、182–184、363–366、369–370 页。页码按对应版本计算。页面中的三维模型、摆盘插图均为原创示意，未收录原书图像。
 - 《口腔修复学》第 9 版，第 34、38、126–127、196、200、292–295、305、335–337 页。参考印模托盘、比色板、模型观测仪、咬合平面板、面弓与咬合架的结构图，以及实习用金刚砂车针形态表。
 - Medesy 的[印模托盘](https://www.medesy.it/en/products/perforated-impression-tray-with-retention-rim/)、[排龈器](https://www.medesy.it/en/products/gingival-cord-packer/)、[咬合纸夹](https://www.medesy.it/en/products/miller-paper-tweezers/)、[印模材调拌刀](https://www.medesy.it/en/products/plaster-and-alginate-spatula/)、[水门汀调拌刀](https://www.medesy.it/en/products/cement-spatula/)和[蜡刀](https://www.medesy.it/en/products/wax-knife/)。另见 [Solventum 分配器](https://www.solventum.com/en-us/home/v/v000182947/)和 [Osung 垂直距离测量尺](https://osungusa.com/products/willis-gauge-premium-osung-dental-wlg1)。
 - 《口腔颌面外科学》第 9 版，第 4 章第 1 节，第 66、72 页。核对基本构造、按形态和对称性分类及牛角钳。
@@ -56,4 +72,5 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+5. [trays.js](trays.js) 管理两种冠桥摆盘的分组、矢量图、位置、辨认要点和练习状态。摆盘题目与三维图鉴分开计数。
+6. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

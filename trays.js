@@ -1,0 +1,197 @@
+/* Original schematic drawings and tray lessons. Names are keyed separately
+   from answer positions, so review and scoring never depend on a slot number. */
+(() => {
+'use strict';
+const items={
+  cord:['排龈线','线体绕在带盖的小瓶内，拉出的线呈较粗的编织状。','Gingival retraction cord'],
+  floss:['牙线','细线从小盒中拉出，线体光滑，绕成松散的环。','Dental floss'],
+  burs:['车针架及车针','带孔的圆盘上插着多支短车针。放大可比较工作头的形状。','Burs in a bur block','bur-cylinder'],
+  mirror:['口镜','圆形镜面带金属边框，通过细颈与长柄连接。','Mouth mirror'],
+  explorer:['探针','细颈末端像小钩，越往尖端越细。','Explorer'],
+  cotton:['棉用镊','两片弹性镊臂在尾端相连，前端同步弯折，夹尖相对。也称棉花镊、棉镊。','Cotton forceps'],
+  spoon:['匙形挖器','工作端内凹，像小匙，末端呈圆弧。也称挖匙。','Spoon excavator'],
+  curette:['刮治器','细颈有多处转折，末端是窄而弯的刃，刃尖圆钝。图谱称刮匙。','Curette'],
+  pack:['排龈器','弯颈末端是一小片扁平的压线端。注意与刮治器的弧形刃区分。','Cord packer','cord-packer'],
+  woodson:['Woodson 充填器','图示两端形态不同，一端像短小的扁铲，另一端是短而平的充填头。','Woodson instrument'],
+  scissors:['冠桥剪','两只大指环连接长柄，关节前是一对很短的剪刃。','Crown and bridge scissors','crown-scissors'],
+  spatula:['水门汀调拌刀','图示为柔性调拌刀，扁而薄的长刃与柄大致同轴，刃面比充填器宽。','Flexible cement spatula','cement-spatula'],
+  paper:['咬合纸夹及咬合纸','细长夹臂从握柄一侧折出，夹持一条深色咬合纸。','Articulating paper and holder','paper-holder'],
+  temp:['临时冠移除钳','注意钳头的宽夹垫和向两侧分开的弧形长柄。','Provisional crown-removing forceps','temp-forceps'],
+  syringe:['回吸式麻醉注射器','金属筒身侧面有长窗，后端有推杆和大的拇指环。又称回抽式注射器。','Aspirating syringe'],
+  water:['三用枪头','细长金属管在前端弯折，尾端有连接凹槽。也叫气水枪头。','Air/water syringe tip'],
+  hve:['强吸管头','管径明显比三用枪头大，前端为宽大的斜切开口。','High-volume evacuation tip'],
+  stick:['木质咬合棒','细长木棒两端圆钝，表面有纵向木纹。','Wooden bite stick'],
+  rolls:['棉卷','几根短而粗的白色圆柱并排放置，端面可见卷层。','Cotton rolls'],
+  trial:['试戴冠取出器（上颌型）','钳头顺着柄轴伸出，末端有衬垫，关节后方有一枚横向调节螺钉。','Maxillary trial crown remover','trial-remover']
+};
+const sets={
+  prep:{name:'冠桥预备',top:['cord','floss','burs'],tools:['mirror','explorer','cotton','spoon','curette','pack','woodson','scissors','spatula','paper','temp','syringe','water','hve']},
+  cement:{name:'冠桥粘接',top:['burs','rolls','floss'],tools:['mirror','explorer','cotton','spoon','curette','woodson','spatula','stick','paper','temp','trial','water','hve']}
+};
+const steel='url(#steel)',ivory='url(#ivory)',ink='#314258';
+const defs=`<svg class="metal-defs" width="0" height="0" aria-hidden="true"><defs>
+ <linearGradient id="steel"><stop stop-color="#465c72"/><stop offset=".13" stop-color="#9cabb9"/><stop offset=".32" stop-color="#fcfdff"/><stop offset=".52" stop-color="#c0cdd7"/><stop offset=".72" stop-color="#8395a9"/><stop offset=".89" stop-color="#4b6073"/><stop offset="1" stop-color="#a9b6c0"/></linearGradient>
+ <linearGradient id="ivory"><stop stop-color="#bdcbd3"/><stop offset=".28" stop-color="#fff"/><stop offset=".62" stop-color="#fcfdfb"/><stop offset="1" stop-color="#c2d0d4"/></linearGradient>
+ <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#7595a9"/><stop offset=".39" stop-color="#f7ffff"/><stop offset=".4" stop-color="#dbeaf2"/><stop offset=".95" stop-color="#afc9d7"/></linearGradient>
+ <linearGradient id="oak"><stop stop-color="#ba8b50"/><stop offset=".28" stop-color="#ffe0ac"/><stop offset=".83" stop-color="#e4bc81"/><stop offset="1" stop-color="#c5985f"/></linearGradient>
+ <pattern id="texture" patternUnits="userSpaceOnUse" width="4" height="4"><path fill="none" stroke="#384c5f" stroke-width=".56" d="M0 0L4 4M0 4L4 0"/></pattern>
+ </defs></svg>`;
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const rect=(x,y,w,h,f=steel,r=1)=>
+ `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const oval=(x,y,w,h,f=steel,s='#4a6072',sw=.65)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const path=(d,f=steel,s='#445569',sw=.75)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const line=(d,s=ink,w=1)=>path(d,'none',s,w);
+const metal=(d,w)=>line(d,'#40566a',w)+line(d,'#b4c4d2',w*.68)+line(d,'#f2f7fb',w*.24);
+const knurl=(x,y,w,h)=>rect(x,y,w,h)+rect(x,y,w,h,'url(#texture)');
+const flip=s=>`<g transform="translate(56 0) scale(-1 1)">${s}</g>`;
+const symmetric=s=>s+flip(s);
+const joint=y=>oval(28,y,7,7)+oval(28,y,3.75,3.75,'#d1dbe1')+line('M26 '+(y+1.3)+'l4 -2.6');
+const handle=(both=true)=>rect(22,55,12,both?118:161,steel,4)+knurl(22.4,64,11.2,34)+knurl(22.4,both?130:176,11.2,33)+times(3,i=>rect(22,101+i*4,12,1.26,ink))+rect(24,49,8,11)+(both?rect(24,169,8,10):'');
+const ends=(a,b=a)=>handle()+a+'<g transform="translate(56 228) rotate(180)">'+b+'</g>';
+const graphics={
+ cord:rect(17,20,40,40,'#e1edf0',8)+rect(17,30,40,21,'#108586',2)+rect(20,8,34,15,'#196066',3)+times(7,i=>rect(23+i*4,9,1,12,'#4aa8a7'))+oval(37,41,7,7,'#b4f0dd')+line('M51 11C91 4 57 63 91 53','#205955',4)+line('M51 11C91 4 57 63 91 53','#79dfc5',1.4),
+ floss:rect(9,18,43,39,ivory,10)+rect(9,24,43,5,'#3b9dbd')+oval(31,41,10,10,'#d5edf6','#7ba7b8')+line('M15 31h31','#a4b7bf')+['#8199a4','#fff'].map((c,i)=>line('M41 19 C68 -5 99 29 70 43 S58 13 84 35 S65 71 72 49 Q76 38 96 44',c,i?2.25:3.9)).join(''),
+ burs:oval(50,41,38,21,'#426585')+oval(50,36,38,21,'#6794ad')+oval(50,32,38,20,'#badcea')+times(8,i=>{
+   const x=21+(i%4)*19+(i<4?2:0),y=i<4?30:44;
+   return oval(x,y,4,2.5,ink)+rect(x-1.5,y-14,3,14)+rect(x-1.75,y-11,3.5,2,i%2?'#ce5b53':'#127498')+(i%3===1?oval(x,y-17,3.56,3.56):rect(x-2.45,y-23,4.9,10,'#77858d',i%2?1:2.45));
+ }),
+ rolls:times(3,i=>`<g transform="translate(${18+22*i} 12) rotate(-9)">`+rect(0,0,19,43,ivory,4)+oval(9.5,3,9.5,3.65,'#fff','#9eb3be')+oval(9.5,2.8,6,2.4,'none','#b1bdc9')+oval(9.5,3,2,1,'#d2dae1','#bdc9d1')+'</g>'),
+ mirror:handle(false)+rect(25,33,6,18)+oval(28,23,19,19,steel)+oval(28,23,16.3,16.3,'url(#glass)'),
+ explorer:ends(path('M25 52L28 21C31 4 6 5 11 24C11 8 28 10 25 22L31 52Z'),path('M25 52L27 22L13 8L30 20L31 52Z')),
+ cotton:symmetric(path('M28 212Q26 215 24 206L15 51L25 19L27 10L27 22L20 54L28 188Z'))+rect(22.6,126,10.8,88,steel,3)+knurl(22.6,130,10.8,62)+line('M28 134V200',ink,.75),
+ spoon:ends(metal('M28 52V36L15 22L20 13',4.5)+oval(21,13,5.1,7)+oval(21,13,3.35,5.5,'#738599')+line('M20 16Q24 16 24 10','white'),metal('M28 52V28L16 19L24 12',4.5)+oval(24,11,3.7,5,'#cbd6dc')),
+ curette:ends(metal('M28 52L25 36L35 25L26 11',3.6)+path('M27 13Q22 4 13 10Q16 15 27 13','#798c9e'),metal('M28 52L28 34L12 23L20 14',3.7)+path('M18 15Q25 4 33 10Q31 14 18 15')),
+ pack:ends(metal('M28 52L28 26L13 14',4)+path('M16 17L7 14L9 8L18 12Z'),metal('M28 52V27L15 19',4)+path('M16 22L6 19V13L17 16Z')),
+ woodson:ends(metal('M28 52V37L18 28',5)+path('M16 31L14 11Q19 6 25 10L21 31Z'),metal('M28 52V29L15 19',4)+rect(10,13,7,11,steel,1)),
+ scissors:symmetric(path('M26 58L19 12L31 56L26 79L17 173H11L20 75Z')+oval(15.8,190,10.9,18,'none','#41566b',5)+oval(15.8,190,10.9,18,'none',steel,3.85))+joint(58),
+ spatula:path('M25 90L20 20Q20 14 28 14Q36 14 36 20L31 90Z')+rect(23,83,10,24)+rect(21,100,14,112,steel,4)+knurl(21,110,14,45)+knurl(21,177,14,25),
+ paper:rect(18,8,27,89,'#263244',2)+line('M40 10L40 95','#4b566b',2)+path('M18 8V97H31V110H24V102H14V8Z')+rect(22,106,11,103,steel,3)+knurl(22,126,11,44),
+ temp:symmetric(path('M29 69C24 118 0 159 13 211C-10 172 19 109 22 68L14 35Q12 22 24 24L24 31Q18 30 20 36L32 61Z')+rect(14,16,9,22)+rect(19,14,6,23,ink,2))+joint(65),
+ trial:symmetric(path('M23 24Q17 50 31 55L27 67Q9 51 16 20Z')+rect(9,19,14,3,ink)+rect(9,29,14,3,ink)+rect(16,17,6,18)+rect(20,15,5,22,ink))+metal('M21 85H51',4)+knurl(46,78,6,14)+path('M24 62C19 93 7 173 12 202Q16 212 20 201C16 172 26 98 30 61Z')+path('M27 61L30 143L30 201Q35 211 39 201L34 61Z')+knurl(30,130,9,66)+joint(62),
+ syringe:rect(24,9,8,22)+rect(20,22,16,12)+rect(18,32,20,99,steel,4)+rect(22.5,40,11,77,'#506573',4)+rect(24.5,43,6,68,'#abd4e7',3)+rect(24,104,8,11,ink)+path('M6 139Q28 126 50 139L50 133Q28 118 6 133Z')+rect(23,133,10,13)+rect(25,146,6,36)+rect(18,169,20,10)+oval(28,196,17.8,18,'none','#465a69',6)+oval(28,196,17.8,18,'none',steel,4.8),
+ water:metal('M10 17L32 52V202',9.4)+oval(10,17,4.7,2.53,'#72828e')+rect(27.5,185,9,18)+times(3,i=>rect(27.5,188+i*5,9,1.7,ink)),
+ hve:rect(15,39,26,166,ivory,4)+path('M15 40V18L41 44V65H15Z',ivory,'none')+'<ellipse cx="28" cy="31" rx="18.75" ry="6.3" transform="rotate(45 28 31)" fill="#83959e" stroke="white" stroke-width="3"/>'+rect(15,187,26,4,'#e1e9ea')+oval(28,204,12.6,2,'#fff','#9aafc4'),
+ stick:rect(21,18,14,190,'url(#oak)',6)+line('M25 27Q24 81 26 112M31 55L29 158M24 137L25 181','#b18851',.81)
+};
+const title=id=>sets[id].name+' · 整盘识别';
+const history=new Map();
+const num=n=>String(n).padStart(2,'0');
+const draw=(k,zoom=false)=>`<svg aria-hidden="true" class="instrument" viewBox="${['cord','floss','burs','rolls'].includes(k)?'0 0 100 68':zoom?(['trial','syringe','scissors','temp','paper'].includes(k)?'0 0 56 98':'0 1 56 55'):'0 0 56 228'}" stroke-linecap="round" stroke-linejoin="round">${graphics[k]}</svg>`;
+function mount(main,id,go,shuffle){
+  const set=sets[id],keys=set.top.concat(set.tools);
+  const storageKey='dental-atlas.tray.'+id;
+  let best=0;
+  try{best=Math.min(keys.length,Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0))}catch{}
+  const start=(pool=keys,randomize=false)=>{
+    const order=k=>randomize?shuffle(k):k.slice();
+    const state={top:order(set.top),bottom:order(set.tools),round:shuffle(pool),randomize,
+      view:'play',look:set.tools[0],index:0,answers:[],hint:false};
+    history.set(id,state);
+    return state;
+  };
+  let state=history.get(id)||start();
+  main.innerHTML=`<section class="tray-page">${defs}
+    <div class="tray-head">
+      <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${p.tools.length+p.top.length} 题</small></button>`).join('')}</div>
+      <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
+    </div>
+    <article class="tray-layout panel">
+      <div class="tray-stage">
+        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div></div></div>
+        <div class="tray-note"></div>
+      </div>
+      <div class="tray-task" aria-live="polite" aria-atomic="true"></div>
+    </article>
+    <div class="tray-index panel"></div>
+    <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
+      <p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
+      <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>
+    </details>
+  </section>`;
+  const root=main.querySelector('.tray-page'),el=s=>root.querySelector(s);
+  const task=el('.tray-task');
+  const order=()=>state.top.concat(state.bottom);
+  const position=k=>num(order().indexOf(k)+1);
+  const misses=()=>state.round.filter((k,i)=>i<state.answers.length&&state.answers[i]!==k);
+  const model=k=>items[k][3]?`<button class="text" data-open="${items[k][3]}">${icon('cube',16)}相关三维模型${icon('next',13)}</button>`:'';
+  const detail=k=>`<div class="tray-detail"><div class="tray-close">${draw(k,true)}</div><div><h2>${position(k)}　${items[k][0]}</h2><small lang="en">${items[k][2]}</small><p>${items[k][1]}</p>${model(k)}</div></div>`;
+  const action=(name,text,cls='btn')=>`<button class="${cls}" data-action="${name}">${text}</button>`;
+  function render(){
+    const {round,index,answers,view,look,hint}=state;
+    const count=round.length,t=round[index],a=answers[index],study=view==='study',end=index===count;
+    const hits=answers.length-misses().length;
+    const lens=state.lens;
+    root.classList.toggle('study-tray',study);
+    for(const b of root.querySelectorAll('.tray-toggle button'))b.setAttribute('aria-pressed',String(b.dataset.action===view));
+    const tile=k=>{
+      const status=study?look===k?'picked':'':state.lens===k?'picked':a&&k===t?'hit':a&&a===k?'missed':'';
+      const name=position(k)+(study?' '+items[k][0]:status==='hit'?' 正确位置':status==='missed'?' 你的选择':'');
+      return `<button data-slot="${k}" class="tray-slot ${status}" aria-label="位置 ${name}" ${(end||a)&&!study?'disabled':''}>${draw(k)}<b>${status==='hit'?icon('check',13):status==='missed'?icon('close',13):''}${position(k)}</b></button>`;
+    };
+    el('.tray-accessories').innerHTML=state.top.map(tile).join('');
+    el('.tray-tools').style.setProperty('--cols',state.bottom.length);
+    el('.tray-tools').innerHTML=state.bottom.map(tile).join('');
+    el('.tray-note').innerHTML=`<span>${icon('pointer',16)}${study?'点选器械或下方名称，放大看细节':end?'本轮已结束，可切换到看图学习':a?'绿色为正确位置':state.lens?'点击不同器械，放大观察后再确认':'点击器械或编号作答'}</span><span>${state.randomize?'已打乱位置':'示意摆盘'} · ${keys.length} 项</span>`;
+    el('.tray-index').hidden=!study;
+    el('.tray-index').innerHTML=study?order().map(k=>`<button data-slot="${k}" aria-pressed="${k===look}"><b>${position(k)}</b>${items[k][0]}</button>`).join(''):'';
+    if(study){
+      task.innerHTML=`<div class="tray-nav">${action('previous',icon('prev',17)+'上一项','text')}<span>${position(look)} / ${keys.length}</span>${action('following','下一项'+icon('next',17),'text')}</div>${detail(look)}${action('play',end?'返回成绩':'继续整盘识别','btn primary')}`;
+    }else if(end){
+      const bad=misses();
+      task.innerHTML=`<h2>${set.name} · ${count===keys.length?'本轮完成':'错题复习完成'}</h2>
+        <div class="grade">${hits}<span> / ${count}</span></div><p>正确率 ${Math.round(100*hits/count)}%　整盘最高 ${best} / ${keys.length}</p>
+        ${bad.length?action('retry','重练错题（'+bad.length+'）','btn primary'):''}
+        ${action('mix','打乱位置再练',bad.length?'btn':'btn primary')}${action('again','原位置再练','text')}
+        ${bad.length?`<div class="tray-errors"><h3>需要复习</h3>${bad.map(k=>`<button data-review="${k}">${position(k)}　${items[k][0]}${icon('next',15)}</button>`).join('')}</div>`:''}`;
+    }else{
+      task.innerHTML=`<div class="tray-meter"><span>第 <b>${index+1}</b> / ${count} 题</span><span>已答对 ${hits} 题</span></div>
+        <progress value="${answers.length}" max="${count}" aria-label="作答进度"></progress>
+        <div class="tray-prompt"><span>请在盘中找出</span><h1>${items[t][0]}</h1></div>
+        ${a?`<div class="tray-answer ${a===t?'yes':'no'}"><strong>${a===t?'答对了 · '+position(t)+' 号':'应选 '+position(t)+' 号，你选了'+items[a][0]}</strong><p>${items[t][1]}</p></div>
+        ${action('next',(index===count-1?'查看成绩':'下一题')+icon('right',17),'btn primary')}${model(t)}`:
+        `<div class="tray-tip"><div class="tray-aids">${action('hint',icon('bulb',17)+(hint?'收起提示':'给我提示'),'text')}${action('lens',icon('zoom',17)+(lens?'退出放大':'放大观察'),'text')}</div>${hint?`<p>${items[t][1]}</p>`:''}</div>
+        ${lens?`<div class="lens-view">${draw(lens,true)}${action('confirm','选择 '+position(lens)+' 号','btn primary')}</div>`:''}
+        <p class="tray-best">${best?'整盘最高 '+best+' / '+keys.length:'第一次练习？可先切换到「看图学习」。'}</p>`}`;
+    }
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||b.disabled)return;
+    const {action,review,tray}=b.dataset;
+    const slot=action==='confirm'?state.lens:b.dataset.slot;
+    if(tray){if(tray!==id)go('tray/'+tray);return}
+    if(review){state.look=review;state.view='study'}
+    else if(slot){
+      if(state.view==='study')state.look=slot;
+      else if(state.lens&&action!=='confirm')state.lens=slot;
+      else if(state.index===state.answers.length&&state.index<state.round.length){
+        state.answers.push(slot);state.lens=null;
+        if(state.answers.length===keys.length){
+          best=Math.max(best,keys.length-misses().length);
+          try{localStorage.setItem(storageKey,String(best))}catch{}
+        }
+      }else return;
+    }else switch(action){
+      case 'play':case 'study':state.view=action;break;
+      case 'previous':case 'following':{
+        const list=order();state.look=list[(list.indexOf(state.look)+(action==='previous'?-1:1)+list.length)%list.length];break}
+      case 'lens':state.lens=state.lens?null:state.bottom[0];break;
+      case 'hint':state.hint=!state.hint;break;
+      case 'next':if(!state.answers[state.index])return;state.index++;state.hint=false;break;
+      case 'retry':state=start(misses(),state.randomize);break;
+      case 'again':case 'mix':state=start(keys,action==='mix');break;
+      default:return;
+    }
+    render();
+    if(innerWidth<=900&&(slot||review||['next','mix','again','retry','play'].includes(action)))root.scrollIntoView({block:'start'});
+    if(e.detail===0){
+      const next=el('[data-action=next]')||el('.tray-task [data-action="'+action+'"]')||el('.tray-task button')||el('.tray-slot');
+      if(next)next.focus({preventScroll:true});
+    }
+  });
+  render();
+}
+window.TrayPractice={mount,title};
+})();

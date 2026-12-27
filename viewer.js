@@ -8,11 +8,12 @@ const button=(id)=>`<button class="tool" data-tool="${id}" title="${tools[id]}" 
 const viewButtons=(orient,series)=>Object.keys(names).filter(id=>id!=='orient'||orient).map(id=>`<button data-view="${id}" aria-pressed="false">${id==='iso'?icon('cube',17):''}${id==='detail'?series.detail+'特写':names[id]}</button>`).join('');
 const modelCache=new Map();
 function model(item,series){
-  if(!modelCache.has(item.id)) {
+  const key=item.id+(item.alt?"/alt":"");
+  if(!modelCache.has(key)) {
     if(modelCache.size>=4) modelCache.delete(modelCache.keys().next().value);
-    modelCache.set(item.id,window[series.model].make(item));
+    modelCache.set(key,window[series.model].make(item));
   }
-  return modelCache.get(item.id);
+  return modelCache.get(key);
 }
 class Viewer {
   constructor(root,item,series,options={}){

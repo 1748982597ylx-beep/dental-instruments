@@ -95,15 +95,7 @@ class Mesh {
       parts,focus,span,angles:{iso,front,side,detail}};
   }
 }
-function tray(m,upper){
-  // Sample a horseshoe arch by arc length. A separate annulus connects
-  // the two surfaces at each perforation, so the holes are open in 3D.
-  const half=PI*12.5,leg=25,total=half+leg;
-  const arch=(s,r,z)=>{
-    const a=min(abs(s)/25,PI/2),back=max(0,abs(s)-half);
-    return [(r+back*.07)*sin(a)*sign(s),r*cos(a)-5-back,z];
-  };
-  function holes(n,k,surface,rx,ry,mat=SATIN){
+function perforations(m,n,k,surface,rx,ry,mat=SATIN){
     const seg=16;
     for(let i=0;i<n;i++)for(let j=0;j<k;j++){
       const point=(v,t,d)=>{
@@ -114,6 +106,15 @@ function tray(m,upper){
       m.patch(1,seg,(u,v)=>point(v,0,u),0,true,.65);
     }
   }
+function tray(m,upper){
+  // Sample a horseshoe arch by arc length. A separate annulus connects
+  // the two surfaces at each perforation, so the holes are open in 3D.
+  const half=PI*12.5,leg=25,total=half+leg;
+  const arch=(s,r,z)=>{
+    const a=min(abs(s)/25,PI/2),back=max(0,abs(s)-half);
+    return [(r+back*.07)*sin(a)*sign(s),r*cos(a)-5-back,z];
+  };
+  const holes=(...args)=>perforations(m,...args);
   const thick=.86;
   const deck=r=>upper?11.7/(1+Math.exp((r-14)*.5)):.9*((r-25)/10)**2;
   const wallH=s=>14.8-3.4*Math.exp(-((s/4.1)**2))-2.5*(abs(s)/total)**4;
@@ -191,6 +192,7 @@ function dispenser(m){
 }
 function bur(m,id){
   const profiles={
+    'bur-cylinder':[[0,.927],[.035,.96],[.09,.962],[7.94,.962],[8.06,.94],[8.13,.78]],
     'bur-round':[[0,.05],[.06,.28],[.22,.51],[.47,.68],[.7,.72],[2,.77],[7.8,1.09],[8,1.07],[8.13,.83]],
     'bur-flat':[[0,.71],[.03,.74],[.08,.75],[2,.83],[7.8,1.09],[8,1.07],[8.13,.83]],
     'bur-ball':[[0,.03],[.04,.27],[.18,.54],[.42,.77],[.69,.879],[.9,.90],[1.2,.85],[1.45,.71],[1.65,.5],[1.72,.4]],
@@ -417,8 +419,195 @@ function articulator(m){
   for(let i=0;i<8;i++)m.rod([0,55+i*4,56],[0,55.7+i*4,56],2.9,INK,16);
   return m.finish([[65,81,-32],[0,104,9],[0,57,58]],[48,79,-36],61,[16,-49,12],[0,-90,0],[14,-68,0]);
 }
+// The joint and handles share a construction, while the working surfaces
+// differ for each instrument. Positive Z is toward the reader in front view.
+const pathOf=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+function hinge(m,r,h){
+  m.rod([0,0,-h],[0,0,h],r);
+  for(const s of [-1,1]){
+    m.rod([0,0,s*h],[0,0,s*(h+.18)],r*.59,SLATE);
+    m.rod([0,0,s*(h+.14)],[0,0,s*(h+.39)],r*.49,SATIN);
+    m.bar([-r*.32,r*.18,s*(h+.41)],[r*.32,-r*.18,s*(h+.41)],.45,.16,SLATE);
+  }
+}
+function scissors(m){
+  hinge(m,3.55,2.25);
+  for(const s of [-1,1]){
+    m.bend([[0,0,s*.98,1.01,3.6],[7,1.3*s,s,1.18,3.3],[11,2*s,.6*s,1.39,2.1],
+      [16,2.9*s,0,1.45,1.61],[55,6*s,0,1.93,1.77],[68,6.3*s,0,2.4,1.9],[73,6*s,0,2.45,1.85]],Z,0,.39);
+    m.bend(pathOf(68,u=>[82+13.2*cos(TAU*u),s*(14.2+11.3*sin(TAU*u)),0,2.63,1.68]),Z,0,.62,20,false);
+    // Curved blades, ground bevel along each cutting edge.
+    const edge=(u,v)=>[-.4-u*25,s*(u*5.75+v*(4.3-4.13*u)),3.5*u**2+s*(.08+v*(1.83-1.51*u))];
+    m.patch(24,3,edge,SATIN,false);
+    m.patch(24,2,(u,v)=>{const p=edge(u,v);p[2]=3.5*u**2;return p},0,false);
+    m.patch(24,3,(u,v)=>{const p=edge(u,1);p[2]=3.5*u**2+s*v*(1.91-1.51*u);return p},0,false);
+    m.bend(pathOf(20,u=>[...edge(u,0),.14]),Z,0);
+  }
+  return m.finish([[-17,5,2],[0,0,2],[85,-25,0]],[-13,0,1],41,[22,11,16],[76,-10,0],[29,16,8]);
+}
+function crownPliers(m,id,bent){
+  const contour=id==='contour-pliers',trial=id==='trial-remover';
+  hinge(m,trial?6.5:5.6,4.25);
+  for(const s of [-1,1]){
+    const arm=(trial?(s>0?
+      [[0,0,4.5],[12,3,3.3],[48,10,3.1],[75,13,3.8],[91,12.8,4.2],[101,12,3.65],[106,11.7,2],[107,11.7,.5]]:
+      [[0,0,4.3],[12,3,3.1],[47,5,3.2],[75,5.6,3.5],[97,5.6,3.45],[106,5.6,2.5],[108,5.6,.4]]):
+      [[0,0,4.6],[10,2.9,3.3],[18,6.2,2.9],[40,15.5,3.1],[56,21,3.45],[72,23.8,3.7],[85,23.8,3.8],[95,22.1,3.2],[102,20,1.7],[104,19,.45]]);
+    m.bend(arm.map(([x,y,r])=>[x,y*s,0,min(4.2,r+.93),r]),Z,0,.62);
+    if(trial){
+      if(s<0)m.loft([0,-5.6,0],X,Y,[[42,3.36,4.03],[60,3.65,4.28],[84,3.75,4.29],[100,3.61,4.24],[104,3.31,4.08]],0,.61,44,40);
+      // Rotate the entire padded jaw assembly about the hinge for the mandibular type.
+      const a=bent?1.19:0,dir=[-sin(a)*s,cos(a)*s,0],q=(x,y,z)=>[x*cos(a)-y*s*sin(a),x*sin(a)+y*s*cos(a),z];
+      m.bend([[0,0,4.3],[-6,4,3.15],[-10,6.2,2.25],[-16,6.8,1.9],[-21,6.5,1.9]].map(([x,y,r])=>[...q(x,y,0),3.8,r]),Z,0,.38);
+      m.bar(q(-21,6.5,-6),q(-21,6.5,6),4,5.8,0,dir,.52);
+      m.bar(q(-21,3.9,-6.8),q(-21,3.9,6.8),3.25,7.2,INK,dir,.48);
+      for(const z of [-3.6,3.6])m.rod(q(-21,7.8,z),q(-21,14,z),1.25,INK);
+    }else if(contour){
+      m.bend([[0,0,0,4.6,5],[-8,4.05*s,0,4,3.45],[-16,6.55*s,0,3.7,2.23],[-24,7.35*s,0,3.48,1.8],[-30,7*s,0,3.3,1.7],[-32.6,6.5*s,0,2.75,1.5]],Z,0,.54);
+    }else{
+      m.bend([[0,0,0,4.1,4.5],[-8,3*s,0,3.55,3.04],[-20,7*s,0,3.23,2.18],[-28,9*s,0,3,2.2],[-31,9*s,0,3.2,2.37],[-34,7.8*s,0,3.5,2.5],[-35.4,6.5*s,0,3.5,2.2]],Z,0,.45);
+      m.box([-35.5,7*s,0],5.6,4,12,0,.7);
+      m.box([-35.5,4.2*s,0],7.8,3.5,14.3,INK,.79);
+      for(let j=-5;j<=5;j+=2)m.bar([-39,2.43*s,j],[-32,2.43*s,j],.42,.61,SLATE);
+    }
+  }
+  if(contour){
+    m.ball([-30.7,5.23,0],3.82,3.6,3.91);
+    // A true concave dish facing the ball.
+    m.loft([-30.7,0,0],Y,X,[[-8.5,2.52],[-7,3.64],[-4.7,4.61],[-3.6,4.82],[-3.33,4.74],[-3.28,4.21],[-3.6,3.9],[-4.75,3],[-5.41,1.72],[-5.74,.04]]);
+    return m.finish([[-31,4.1,3],[-31,-4.3,2],[68,-22,4]],[-25,0,0],45,[21,14,16],[78,-14,0],[24,30,2]);
+  }
+  if(trial){
+    m.rod([18,-.5,0],[18,17,0],1.25);
+    for(let j=0;j<11;j++)m.rod([18,7+j*.71,0],[18,7.34+j*.71,0],1.45,SATIN,16);
+    m.rod([18,15.6,0],[18,19,0],3.65,0,30,7);
+    const tip=bent?[-8,-19,4]:[-21,4,4];
+    return m.finish([tip,[18,18,2],[70,-6,4]],[0,bent?-5:2,0],bent?89:70,[18,14,12],[80,0,0],[24,10,0]);
+  }
+  return m.finish([[-36,4,5],[-29,-9,2],[69,23,4]],[-25,0,0],59,[26,18,15],[80,0,0],[22,21,2]);
+}
+
+// The two sizes of sectional trays have open perforations. Impression
+// compound is omitted so the floor, walls and retention holes remain visible.
+function sectionTray(m,quad,alt){
+  const dir=quad&&alt?-1:1,mat=quad?OCEAN:TEAL;
+  const at=(u,r,z)=>{
+    const a=quad?min(u/.58,1)*1.43:(u-.5)*2.51;
+    const leg=quad?max(u-.58,0)*62:0;
+    return [dir*((22+r)*sin(a)+leg*.14),(22+r)*cos(a)-leg,z];
+  };
+  const n=quad?10:9;
+  perforations(m,n,2,(u,v,d)=>at(u,18*v-9,-1.45*d),.212,.149,mat);
+  for(const s of [-1,1]){
+    const h=u=>(s>0?11.6:8.2)-3.5*(2*u-1)**6;
+    perforations(m,n,1,(u,v,d)=>at(u,s*(8.47+d+.53*v),v*h(u)),.22,.255,mat);
+    for(const top of [0,1]){
+      m.bend(pathOf(52,u=>[...at(u,s*(9+.53*top),top?h(u):-.26),1.24]),Z,mat,.7,16);
+    }
+    for(const u of [0,1])m.rod(at(u,9*s,-.2),at(u,s*9.53,h(u)),.87,mat);
+  }
+  for(const u of [0,1])m.bar(at(u,-9,-.67),at(u,9,-.67),1.69,2,mat,Z);
+  const h0=quad?[dir*6,26,-.34]:[0,27,-.32],h1=[quad?-14*dir:0,52,.3];
+  m.bar(h0,h1,13,3.14,mat,X,1.3,.25);
+  const inset=mix(h0,h1,.52);
+  m.bar(add(inset,Z,1.65),add(mix(h0,h1,.88),Z,1.65),9,.42,mat,X,.18);
+  return m.finish([[...at(quad?.92:.52,6,0)],at(quad?.37:.22,-3,0),h1],at(.51,0,2),quad?58:48,[-43,8,quad?-17:22],[-81,0,0],[-28,19,15]);
+}
+// Woven screens use separate fine strands. The full arch has two
+// retaining walls above AND below the screen. The bite frame stays flat.
+function screenTray(m,triple){
+  const mat=triple?TEAL:AMBER;
+  const at=(u,v,z)=>{
+    if(!triple)return [5*sin(PI*u)+16*v-8,23-45*u,z];
+    const a=(u-.5)*5.12,t=min(PI/2,abs(a)),r=16+19*v,b=max(0,abs(a)-t);
+    return [sign(a)*(r*sin(t)+b*3),r*cos(t)-24*b,z];
+  };
+  const n=triple?78:32;
+  for(let i=0;i<=n;i++)m.rod(at(i/n,0,0),at(i/n,1,0),.19,WHITE,6);
+  for(let i=1;i<=12;i++)m.bend(pathOf(triple?58:24,u=>[...at(u,i/13,.1),.185]),Z,WHITE,1,6);
+  if(triple){
+    for(const v of [0,1]){
+      // Round posts connect the two retention rims on each side.
+      const h=(u,s)=>s*(8-2.7*(2*u-1)**8);
+      for(const s of [-1,1])m.bend(pathOf(96,u=>[...at(u,v,h(u,s)),1.19,1.03]),Z,mat,.66,16);
+      m.bend(pathOf(96,u=>[...at(u,v,0),1.5,1.13]),Z,mat,.53,16);
+      const count=v?25:18;
+      for(let i=0;i<=count;i++){
+        const u=i/count;
+        m.bar(at(u,v,h(u,-1)),at(u,v,h(u,1)),2.47,2.5,mat,Y,.48,.61);
+      }
+    }
+    for(const u of [0,1])m.rod(at(u,0,0),at(u,1,0),1.02,mat);
+    m.loft(O,Y,X,[[33,7,1.9],[38,7,1.89],[42,5,1.66],[48,5,1.78],[55,8,1.91],[58,8.1,2],[62,6,1.95],[64,2,1.9]],mat,.57);
+    m.ball([0,56,1.8],4.5,4.5,.37,MINT);
+    return m.finish([[24,-9,.2],[-33,3,8],[0,54,1]],[23,6,0],54,[-49,1,20],[-80,0,14],[-48,24,8]);
+  }
+  for(const p of [0,1])for(const v of [0,1])m.ball(at(p,v,0),1.16,1.16,.85,mat);
+  for(const v of [0,1])m.bend(pathOf(28,u=>[...at(u,v,0),.86,1.12]),Z,mat,.5);
+  for(const s of [-1,1]){
+    const cap=(t,r)=>[8*r*cos(t*PI),s*(22.5+5.6*r*sin(t*PI)),0];
+    m.bend(pathOf(28,t=>[...cap(t,1),.86,1.14]),Z,mat,.53);
+    for(let j=1;j<5;j++)m.rod(cap(j/10,1),cap(1-j/10,1),.17,WHITE,6);
+    for(let j=1;j<12;j++){const p=cap(Math.acos(2*j/12-1)/PI,1);m.rod(p,[p[0],22.5*s,0],.17,WHITE,6)}
+  }
+  m.loft([-7,20,0],[-.65,.76,0],X,[[0,2.9,1],[6,3.55,1.1],[18,5.5,1.16],[30,8.9,1.3],[34,9.8,1.39],[37,8.8,1.39],[38,6.8,1.32]],mat,.42);
+  m.bar([-17,32,1.18],[-28,45,1.38],5,.32,mat,X,.1);
+  return m.finish([[5,-4,.1],[0,-28,0],[-24,43,1]],[4,-13,0],43,[-28,15,48],[-72,0,24],[-23,17,56]);
+}
+
+function polishing(m){
+  m.loft(O,X,Y,[[0,.1],[.27,.27],[1.5,.93],[3.6,1.72],[5,2.07],[6.31,2.21],[6.61,2.17],[6.66,2.02]],TEAL,1,60);
+  m.loft(O,X,Y,[[6.61,1.34],[6.74,1.44],[7.08,1.39],[7.21,1.19],[7.3,.9],[20.75,.9],[20.8,.76],[21.64,.76],[21.7,.9],[22.62,.9],[22.79,.75]]);
+  m.rod([7.3,0,0],[7.52,0,0],1.01,GOLD);
+  return m.finish([[3,.26,1.2],[6.9,0,1.21],[17,0,.9]],[4.2,0,0],12.5,[22,19,21],[0,53,0],[0,9,8]);
+}
+function digitalInstrument(m,scan){
+  if(scan){
+    // Optical window on the broad face of the scanning wand.
+    m.loft(O,X,Y,[[-92,6.9,3.4],[-90,9.6,4.8],[-84,10.8,6.5],[-66,10.9,6.8],[-53,9.6,6.95],[-38,9.9,7.31],[-33,11,8.8]],SATIN,.52);
+    m.box([-77,0,6.45],24,16.7,1.91,INK,1.3);
+    m.box([-77,0,7.45],20.2,12.7,.65,OCEAN,.5);
+    m.ball([-72,0,7.83],4.96,4.96,.36,SLATE);
+    m.ball([-72,0,8.11],3.85,3.85,.32,INK);
+    m.ball([-73,1,8.41],1.6,1.6,.12,TEAL);
+    m.box([-84,0,7.91],2.9,10,.44,MINT,.2);
+    m.loft(O,X,Y,[[-36,10.5,8.74],[-33,11.4,9.1],[-27,12.5,11.2],[-19,15.4,14.1],[-10,16.1,14.9],[2,16.3,15.56]],SLATE,.74);
+    m.loft(O,X,Y,[[-10,16.54,15.52],[-4,17.1,16.1],[14,17.4,16.3],[36,16,14.5],[61,14.25,13.2],[85,13,11.67],[99,10.8,10.27],[103,9.5,9.34],[104,8.42,8.22]],WHITE,.77);
+    m.loft(O,X,Y,[[-12,16.43,15.41],[-10,16.67,15.68]],TEAL,.77);
+    m.loft(O,X,Y,[[97,11.45,10.88],[100,11,10.33],[104,9.82,9.77],[106,6,6]],SLATE,.81);
+    m.ball([20,0,15.81],15,6.2,1.52,SLATE);
+    m.ball([17,0,16.71],10,4.74,1.62,SATIN);
+    m.box([41,0,14.59],7.8,1.68,.84,TEAL);
+    for(const y of [-1,1])m.bend([[31,16*y,0,.43],[59,14.56*y,0,.42],[86,12.9*y,0,.46],[97,11.32*y,0,.31]],Z,SATIN);
+    return m.finish([[-74,0,8],[-46,-8,4],[64,8,11]],[-67,0,1],71,[-29,13,17],[-89,0,0],[-15,19,9]);
+  }
+  // Spectrophotometer: curved probe, circular optical aperture and a
+  // schematic indicator panel on the bulky handle.
+  m.bend([[-76,-18,0,3.36],[-70,-7,0,3.79],[-61,4,0,4.33],[-50,11,0,5.64],[-40,14,0,6.61],[-31,14,0,7.42],[-18,10,0,9.8],[0,2,0,13.4],[20,-8,0,15.4],[38,-16,0,17.41],[55,-20,0,19.22],[68,-21,0,18.36],[75,-21,0,15.44],[77,-21,0,11.61]],Z,WHITE,.92,48);
+  const tip=[-77,-20,0],axis=[-.48,-.88,0];
+  m.loft(tip,axis,X,[[-3.6,3.34],[-1.9,4.16],[1.5,4.22],[2.5,3.75]],SATIN);
+  m.loft(tip,axis,X,[[2.4,3.51],[2.7,3.55],[3.69,3.46],[3.84,2.9]],SLATE);
+  m.loft(tip,axis,X,[[3.8,2.22],[3.95,2.17]],TEAL);
+  m.loft([-29,13.7,0],[.97,-.24,0],Z,[[-1,8.01],[1.4,8.54]],TEAL);
+  m.ball([17,-6,14.5],6,4,1.45,OCEAN);
+  m.ball([54,-20,17.21],19,13.1,4.4,SATIN);
+  m.box([54,-20,20.7],25,15,2.67,INK,1.12);
+  for(let i=0;i<3;i++)m.box([47+i*4,-23+i*1.25,22.15],2.03,3.8+i*2.5,.44,MINT,.18);
+  m.box([61,-20,22.1],5.6,9.1,.4,colorStart+1,.15);
+  for(const x of [48,54,60])m.ball([x,-29,19.6],2.06,1.23,.9,SLATE);
+  return m.finish([[...tip],[54,-20,22],[2,3,9]],[-65,-9,0],66,[18,16,7],[-80,-15,5],[17,48,4]);
+}
+
 function make(item){
   const m=new Mesh(),id=item.id;
+  switch(id){
+    case 'crown-scissors':return scissors(m);
+    case 'contour-pliers':case 'temp-forceps':case 'trial-remover':return crownPliers(m,id,item.alt);
+    case 'tray-anterior':case 'tray-quadrant':return sectionTray(m,id==='tray-quadrant',item.alt);
+    case 'tray-triple':case 'tray-bite':return screenTray(m,id==='tray-triple');
+    case 'polish-point':return polishing(m);
+    case 'scanner':case 'shade-meter':return digitalInstrument(m,id==='scanner');
+  }
   if(id.startsWith('tray-'))return tray(m,id==='tray-upper');
   if(id.startsWith('bur-'))return bur(m,id);
   switch(id){
