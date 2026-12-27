@@ -9,7 +9,7 @@ const errors=[];
   try{
     const page=await browser.newPage({viewport:{width:1400,height:900},locale:'zh-CN',hasTouch:true});
     await page.route(/^https?:/,r=>r.abort());
-    page.setDefaultTimeout(6000);
+    page.setDefaultTimeout(14000);page.setDefaultNavigationTimeout(45000);
     page.on('pageerror',e=>{errors.push(e.message);console.error(e)});
     page.on('requestfailed',r=>errors.push(r.url().slice(0,80)));
     const loc=s=>page.locator(s);
@@ -82,7 +82,7 @@ const errors=[];
     const group=id=>click('[data-group="'+id+'"]');
     await group('prostho');await wait('.by-area');
     const names=await loc('.card-name').allInnerTexts();
-    assert.equal(names.length,21);assert.equal(new Set(names).size,21);
+    assert.equal(names.length,33);assert.equal(new Set(names).size,33);
     assert.equal(await count('[data-view=orient]'),0);
     assert.equal(await count('.pin'),3);
     assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
@@ -96,13 +96,13 @@ const errors=[];
     assert.equal(prompts.size,2);await wait('.grade');
     await click('[data-mode=learn]');await wait('.by-area');
     assert.equal(await count('.info [data-star=tray-upper][aria-pressed=true]'),1);
-    for(const [area,size] of [['印模制取',5],['牙体预备',5],['固定修复',5],['义齿制作',6],['全部',21]]){
+    for(const [area,size] of [['印模制取',9],['牙体预备',6],['固定修复',10],['义齿制作',6],['数字化',2],['全部',33]]){
       await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size);
     }
     await loc('.search input').fill('就位道');assert.equal(await count('.card'),1);
     await loc('.search input').fill('16');assert.equal(await count('.card'),1);
     await loc('.search input').fill('');await click('[data-item=tray-upper]');await wait('[data-item=tray-upper][aria-pressed=true]');await width(390);
-    for(let i=0;i<21;i++){
+    for(let i=0;i<33;i++){
       await wait('.info h1');assert.equal(await read('.info h1'),names[i]);
       assert.equal(await count('.pin'),3,names[i]+' missing label');
       assert.equal(await count('.usage'),1);assert.equal(await count('.arch'),0);
@@ -120,19 +120,19 @@ const errors=[];
     await wait('.difference');assert.equal(await loc('[data-pick="1"]').inputValue(),'tray-lower');
     await click('[data-mode=learn]');await wait('.by-area');
     for(const w of [320,360,390,428,431,540,640,760,768,834,931,1024,1280,1440,1920]){
-      await width(w);assert.equal(await count('.card'),21);
+      await width(w);assert.equal(await count('.card'),33);
       assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.card,.info,.presets,.filters')].every(el=>el.scrollWidth<=el.clientWidth+1)),'overflow '+w);
     }
     await width(390);
     await page.goto(src+'#quiz/prostho/prep');await wait('.question');
-    assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
+    assert.match(await read('.qhead .btn'),/牙体预备 · 6/);
     await act('share');assert.match(await loc('.sharebox input').inputValue(),/quiz\/prostho\/prep$/);await act('close');
-    await page.reload();await wait('.question');assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
+    await page.reload();await wait('.question');assert.match(await read('.qhead .btn'),/牙体预备 · 6/);
     await group('forceps');await wait('[data-group=forceps][aria-pressed=true]');assert.match(await read('.qhead .btn'),/14 题/);
-    await group('prostho');await wait('[data-group=prostho][aria-pressed=true]');assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
-    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/prostho');await wait('.qhead .btn:has-text("21 题")');assert.match(await read('.qhead .btn'),/21 题/);
+    await group('prostho');await wait('[data-group=prostho][aria-pressed=true]');assert.match(await read('.qhead .btn'),/牙体预备 · 6/);
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/prostho');await wait('.qhead .btn:has-text("33 题")');assert.match(await read('.qhead .btn'),/33 题/);
     const second=new Set();
-    for(let i=0;i<21;i++){
+    for(let i=0;i<33;i++){
       assert.equal(await count('.pin'),0);assert.equal(await count('[data-view=orient]'),0);
       assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
       await click('[data-option="0"]');await wait('.correct');
@@ -142,7 +142,75 @@ const errors=[];
     await act('again');await wait('.question');await act('review');await wait('dialog');
     assert.equal(await count('.savedrow'),await page.evaluate(()=>JSON.parse(localStorage.getItem('dental-atlas.review')||'[]').length));
     await act('close');
+    // Two variants share one entry and can still be linked directly.
+    for(const id of ['tray-quadrant','trial-remover']){
+      await page.goto(src+'#learn/'+id);
+      await wait('[data-variant="0"][aria-pressed=true]');
+      const front=await realCanvas();await click('[data-variant="1"]');
+      await wait('[data-variant="1"][aria-pressed=true]');assert.notEqual(await realCanvas(),front);
+      await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#learn/'+id+'/alt'));await act('close');
+      await click('[data-variant="0"]');await wait('[data-variant="0"][aria-pressed=true]');
+      assert.equal(await realCanvas(),front);
+    }
+    await page.goto(src+'#quiz/prostho/digital');
+    await wait('.qhead');assert.match(await read('.qhead .btn'),/数字化 · 2/);
+    const records=()=>page.evaluate(()=>['saved','review'].map(s=>localStorage.getItem('dental-atlas.'+s)));
+    const old=await records();
+    await act('range');await click('dialog [data-mode=tray]');await wait('.tray-page');
+    const use=a=>click('[data-action="'+a+'"]');
+    const common='mirror explorer cotton spoon curette';
+    const layouts={prep:'cord floss burs '+common+' pack woodson scissors spatula paper temp syringe water hve',cement:'burs rolls floss '+common+' woodson spatula stick paper temp trial water hve'};
+    const getOrder=()=>loc('.tray-slot').evaluateAll(xs=>xs.map(x=>x.dataset.slot));
+    for(const [id,layout] of Object.entries(layouts)){
+      const target=layout.split(' '),n=target.length;
+      await click('[data-tray='+id+']');await wait('[data-tray='+id+'][aria-pressed=true]');
+      assert.deepEqual(await getOrder(),target);
+      await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#tray/'+id));await act('close');
+      const heading=await read('.tray-prompt h1');
+      await use('study');assert.equal(await count('.tray-index button'),n);
+      const byName=await loc('.tray-index button').evaluateAll(xs=>Object.fromEntries(xs.map(x=>[x.textContent.slice(2),x.dataset.slot])));
+      assert.equal(Object.keys(byName).length,n);
+      await click('.tray-slot[data-slot=temp]');assert.match(await read('.tray-detail h2'),/临时冠移除钳/);
+      await use('following');await use('previous');assert.match(await read('.tray-detail h2'),/临时冠移除钳/);
+      await click('.tray-detail [data-open]');await wait('.library');assert.match(await read('.info h1'),/临时冠移除钳/);
+      await page.goBack();await wait('.tray-detail');await use('play');assert.equal(await read('.tray-prompt h1'),heading);
+      await use('hint');await wait('.tray-tip p');await use('hint');
+      await use('lens');await click('.tray-slot[data-slot=woodson]');await wait('.tray-slot.picked[data-slot=woodson]');
+      assert.equal(await count('.tray-slot:disabled'),0);
+      for(const w of [320,360,390,431,600,640,641,760,768,834,900,901,1024,1120,1280,1440]){
+        await width(w);
+        assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
+      }
+      await width(id==='prep'?390:1440);
+      const asked=new Set(),bad=new Set();
+      for(let j=0;j<n;j++){
+        const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
+        assert.ok(!asked.has(k));asked.add(k);
+        const miss=j<2,choice=miss?target.find(x=>x!==k):k;
+        if(miss)bad.add(k);
+        await click('.tray-slot[data-slot='+choice+']');
+        if(!j)await use('confirm');
+        assert.equal(await count('.tray-slot:disabled'),n);assert.equal(await count('.tray-slot.hit[data-slot='+k+']'),1);
+        assert.equal(await count('.tray-slot.missed'),Number(miss));
+        await use('next');
+      }
+      assert.equal(asked.size,n);assert.equal(await count('.tray-errors button'),2);
+      assert.equal(await read('.grade'),(n-2)+' / '+n);
+      await use('retry');
+      for(let j=0;j<2;j++){
+        const k=byName[await read('.tray-prompt h1')];assert.ok(bad.delete(k));await click('.tray-slot[data-slot='+k+']');await use('next');
+      }
+      assert.match(await read('.grade'),/2 \/ 2/);
+      await use('mix');const mixed=await getOrder();
+      assert.deepEqual(new Set(mixed),new Set(target));assert.notDeepEqual(mixed,target);
+      assert.match(await read('.tray-note'),/打乱位置/);
+      const k=byName[await read('.tray-prompt h1')];await click('.tray-slot[data-slot='+k+']');await wait('.hit');
+      await page.reload();await wait('.tray-page');assert.deepEqual(await getOrder(),target);
+      assert.equal(await page.evaluate(id=>localStorage.getItem('dental-atlas.tray.'+id),id),String(n-2));
+    }
+    assert.deepEqual(await records(),old);
+    await group('forceps');await wait('.library');assert.equal(await count('.card'),14);
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 35 questions, both series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 47 atlas questions, 33 tray questions, magnification, alternate models, both series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

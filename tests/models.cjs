@@ -12,6 +12,13 @@ for(const group of ATLAS)for(const it of group.items){
   assert.equal(it.points.length,2);
   assert.ok(fs.readFileSync(path.resolve(__dirname,'..','images',it.id+'.webp')).length>1000);
   const o=window[group.model].make(it);
+  if(it.variants){
+    assert.equal(it.variants.length,2);
+    const alt=window[group.model].make({...it,alt:true});
+    assert.ok(alt.vertices.every(Number.isFinite));
+    assert.notDeepEqual(o.vertices,alt.vertices);
+    assert.ok(alt.faces.every(i=>i*9<alt.vertices.length));
+  }
   assert.ok(o.vertices.every(Number.isFinite));
   assert.ok(o.faces.every(i=>i*9<o.vertices.length));assert.equal(o.faces.length%3,0);
   assert.equal(o.parts.length,3);
