@@ -78,7 +78,71 @@ const errors=[];
       await width(w);assert.equal(await count('.card'),14);
       assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.card,.info,.presets')].every(el=>el.scrollWidth<=el.clientWidth+1)),'component overflow '+w);
     }
+    // Second collection, lesson links, mixed saved sets and per-topic quizzes.
+    const group=id=>click('[data-group="'+id+'"]');
+    await group('prostho');await wait('.by-area');
+    const names=await loc('.card-name').allInnerTexts();
+    assert.equal(names.length,21);assert.equal(new Set(names).size,21);
+    assert.equal(await count('[data-view=orient]'),0);
+    assert.equal(await count('.pin'),3);
+    assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
+    await click('.star');await act('saved');assert.equal(await count('.savedrow'),2);
+    await click('[data-pool=saved]');await wait('.question');
+    const prompts=new Set();
+    for(let i=0;i<2;i++){
+      prompts.add(await read('.question h2'));
+      await click('[data-option="0"]');await act('continue');
+    }
+    assert.equal(prompts.size,2);await wait('.grade');
+    await click('[data-mode=learn]');await wait('.by-area');
+    assert.equal(await count('.info [data-star=tray-upper][aria-pressed=true]'),1);
+    for(const [area,size] of [['印模制取',5],['牙体预备',5],['固定修复',5],['义齿制作',6],['全部',21]]){
+      await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size);
+    }
+    await loc('.search input').fill('就位道');assert.equal(await count('.card'),1);
+    await loc('.search input').fill('16');assert.equal(await count('.card'),1);
+    await loc('.search input').fill('');await click('[data-item=tray-upper]');await wait('[data-item=tray-upper][aria-pressed=true]');await width(390);
+    for(let i=0;i<21;i++){
+      await wait('.info h1');assert.equal(await read('.info h1'),names[i]);
+      assert.equal(await count('.pin'),3,names[i]+' missing label');
+      assert.equal(await count('.usage'),1);assert.equal(await count('.arch'),0);
+      await click('.pin[data-view=detail]');await pressed('.presets [data-view=detail]');
+      assert.ok(await realCanvas()>1e5);
+      await click('[data-step="1"]');await wait('.presets [data-view=iso][aria-pressed=true]');
+    }
+    await click('.quick');await wait('.difference');assert.match(await read('.difference'),/腭部/);
+    await click('#pane0 [data-view=detail]');await pressed('#pane1 [data-view=detail]');
+    await click('[data-duo="bur-round/bur-flat"]');await page.waitForURL('**/bur-flat');
+    for(const w of [320,360,390,430,640,768,1024,1440])await width(w);
+    await group('forceps');await wait('#pane0 [data-view=orient]');
+    await group('prostho');await wait('[data-group=prostho][aria-pressed=true]');await wait('#pane0 [data-view=detail]');assert.equal(await count('[data-view=orient]'),0);
+    await page.goto(src+'#compare/tray-upper/upper-molar-r');
+    await wait('.difference');assert.equal(await loc('[data-pick="1"]').inputValue(),'tray-lower');
+    await click('[data-mode=learn]');await wait('.by-area');
+    for(const w of [320,360,390,428,431,540,640,760,768,834,931,1024,1280,1440,1920]){
+      await width(w);assert.equal(await count('.card'),21);
+      assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.card,.info,.presets,.filters')].every(el=>el.scrollWidth<=el.clientWidth+1)),'overflow '+w);
+    }
+    await width(390);
+    await page.goto(src+'#quiz/prostho/prep');await wait('.question');
+    assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
+    await act('share');assert.match(await loc('.sharebox input').inputValue(),/quiz\/prostho\/prep$/);await act('close');
+    await page.reload();await wait('.question');assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
+    await group('forceps');await wait('[data-group=forceps][aria-pressed=true]');assert.match(await read('.qhead .btn'),/14 题/);
+    await group('prostho');await wait('[data-group=prostho][aria-pressed=true]');assert.match(await read('.qhead .btn'),/牙体预备 · 5/);
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/prostho');await wait('.qhead .btn:has-text("21 题")');assert.match(await read('.qhead .btn'),/21 题/);
+    const second=new Set();
+    for(let i=0;i<21;i++){
+      assert.equal(await count('.pin'),0);assert.equal(await count('[data-view=orient]'),0);
+      assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
+      await click('[data-option="0"]');await wait('.correct');
+      second.add((await read('.correct')).slice(1).trim());await act('continue');
+    }
+    assert.deepEqual(second,new Set(names));await wait('.grade');
+    await act('again');await wait('.question');await act('review');await wait('dialog');
+    assert.equal(await count('.savedrow'),await page.evaluate(()=>JSON.parse(localStorage.getItem('dental-atlas.review')||'[]').length));
+    await act('close');
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 14 questions, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 35 questions, both series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
