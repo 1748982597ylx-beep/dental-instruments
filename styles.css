@@ -623,3 +623,67 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .tray-aids{flex-direction:column;gap:2px}
  .tray-aids .text{min-height:24px}
 }
+
+/* 正畸器械与摆盘 */
+.series button strong,.series button i{font-weight:inherit;font-style:normal}
+.atlas-pages{font-size:12px;line-height:1.6;display:flex;align-items:center;color:#596c89;gap:6px;margin-top:10px}
+.tray-slot .sprite,.tray-close .sprite,.lens-view .sprite{overflow:hidden}
+.top-0{display:none}
+.ortho-page .tray-tabs{display:grid;grid-template-columns:repeat(4,auto);gap:7px}
+.ortho-page .tray-tabs button{font-size:15px;padding:10px 14px}
+.ortho-page .tray-tools .sprite{filter:drop-shadow(1px 3px 1.6px #23395034)}
+.ortho-page .tray-accessories{gap:2%;padding-inline:3%}
+.ortho-page .tray-tools.count-10 .instrument{height:clamp(205px,21vw,305px)}
+.ortho-page .tray-slot[data-slot=lip-retractor] .sprite{transform:scale(.85)}
+.ortho-page .tray-task h1{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .ortho-page .tray-tabs button{font-size:14px;padding:8px 9px}
+ .ortho-page .tray-tabs small{font-size:12px}
+ .ortho-page .tray-toggle button{font-size:13px;padding:7px 9px}
+ .ortho.by-area .filters button{padding-inline:8px}
+ .ortho-page .tray-accessories{gap:2px;padding-inline:0}
+ .ortho-page .tray-accessories .tray-slot{gap:6px}
+}
+@media(max-width:880px){
+ .ortho-page .tray-head{align-items:stretch;flex-direction:column;gap:8px}
+ .ortho-page .tray-toggle{width:100%}
+ .ortho-page .tray-toggle button{flex:1;padding:5px}
+ .ortho-page .tray-tabs button{padding:7px;gap:4px}
+}
+@media(max-width:760px){
+ .series button{padding-inline:8px;gap:5px}
+ .ortho.by-area .filters{max-width:none;gap:2px}
+ .ortho.by-area .filters button{padding-inline:4px}
+ .atlas-pages{margin-top:7px}
+}
+@media(max-width:640px){
+ body:has(.tray-page) .series{display:flex}
+ .ortho-page .tray-tools.count-9,.ortho-page .tray-tools.count-10{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ortho-page .tray-tools.count-12{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ortho-page .tray-tools.count-10 .instrument{height:clamp(125px,35vw,172px)}
+ .ortho-page .tray-tabs{gap:5px;grid-template-columns:repeat(2,1fr)}
+ .ortho-page .tray-tabs button{padding:5px 4px;font-size:13px;gap:7px}
+ .ortho-page .tray-tabs small{font-size:11px}
+ .ortho-page .tray-head{gap:5px;margin-bottom:7px}
+ .ortho-page .tray-toggle button{font-size:13px;padding:3px}
+ .ortho-page .tray-accessories .tray-slot{gap:2px}
+ .ortho-page .tray-accessories.top-4 .tray-slot{flex-direction:column}
+ .ortho-page .tray-accessories.top-4 .instrument{height:36px;max-width:95%}
+ .ortho-page .tray-note{flex-wrap:wrap}
+ .ortho-page .tray-slot .instrument{height:clamp(105px,29vw,168px)}
+ .ortho-page .tray-accessories .instrument{height:clamp(42px,11vw,71px)}
+}
+@media(max-width:470px){
+ .series button i{display:none}
+ .series button{font-size:13px;padding-inline:6px;gap:4px;flex:1}
+ .series button:first-of-type{flex:.85}
+ .series button span{min-width:20px}
+ .ortho.by-area .filters{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-start}
+ .ortho.by-area .filters button{flex:auto;padding-inline:3px;font-size:12px}
+}
+@media(max-width:365px){
+ .series button{font-size:12px;padding-inline:4px}
+ .series{gap:2px}
+ .ortho.by-area .filters button{font-size:11px;padding-inline:2px}
+ .atlas-pages{font-size:11px}
+}

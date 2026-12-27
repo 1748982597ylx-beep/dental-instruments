@@ -9,11 +9,13 @@ const groupOf=item=>ATLAS.find(g=>g.items.includes(item));
 const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let trayId='prep',alt=false;
+const lastTrays={prostho:'prep',ortho:'separate'};
 let filter='全部',search='',subset=[],stored=true;
 const facet=item=>item.area||item.jaw;
 const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
 const visited=new Map(),sessions=new Map();
-const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression','牙体预备':'prep','固定修复':'fixed','义齿制作':'denture','数字化':'digital'};
+const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression','牙体预备':'prep','固定修复':'fixed','义齿制作':'denture','数字化':'digital',
+  '弓丝钳':'wire','分牙带环':'bands','托槽粘接':'bond','结扎':'ligate','拆除':'removal','矫治附件':'parts'};
 function quizPath(group,scope='全部'){
   const part=topicCodes[scope];
   if(group===ATLAS[0]&&!part)return 'quiz';
@@ -22,6 +24,10 @@ function quizPath(group,scope='全部'){
 function switchSeries(id){
   const group=ATLAS.find(g=>g.id===id);
   if(!group||group===groupOf(current)&&mode!=='tray')return;
+  if(mode==='tray'&&lastTrays[id]){
+    if(group!==groupOf(current))send('tray/'+lastTrays[id]);
+    return;
+  }
   const item=visited.get(group)||group.items[0];
   send(mode==='quiz'?quizPath(group,sessions.get(group)?.scope):
     mode==='compare'?'compare/'+item.id+'/'+item.pair:'learn/'+item.id);
@@ -53,10 +59,10 @@ function utilities(){
   $('#utils').innerHTML=`<button data-do="saved" title="我的收藏" aria-label="我的收藏">${icon('star',18)}<span>我的收藏</span>${favorites.size?`<b>${favorites.size}</b>`:''}</button><i></i><button data-do="share" title="分享" aria-label="分享">${icon('share',19)}</button><button data-do="help" title="使用说明" aria-label="使用说明">${icon('help',20)}</button>`;
 }
 function navigation(){
-  const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习'],['tray','scan','冠桥摆盘']];
+  const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习'],['tray','scan','摆盘练习']];
   $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,19)}${text}</button>`).join('');
   const group=groupOf(current);
-  $('#series').innerHTML=ATLAS.map(g=>`<button data-group="${g.id}" aria-pressed="${group===g}">${g.name}<span>${g.items.length}</span></button>`).join('');
+  $('#series').innerHTML=ATLAS.map(g=>`<button data-group="${g.id}" aria-pressed="${group===g}"><strong>${mode==='tray'&&lastTrays[g.id]?(g.id==='ortho'?'正畸摆盘':'冠桥摆盘'):g.name.replace('口腔','<i>口腔</i>')}</strong><span>${mode==='tray'&&lastTrays[g.id]?(g.id==='ortho'?4:2):g.items.length}</span></button>`).join('');
   utilities();
 }
 function send(path){
@@ -65,7 +71,7 @@ function send(path){
 }
 function gotoMode(v){
   if(v===mode)return;
-  if(v==='tray'){send('tray/'+trayId);return}
+  if(v==='tray'){send('tray/'+(lastTrays[groupOf(current).id]||trayId));return}
   send(v==='quiz'?quizPath(groupOf(current),sessions.get(groupOf(current))?.scope):v==='learn'?'learn/'+current.id:'compare/'+current.id+'/'+(current.pair||vs.id));
 }
 function jump(id,reset=false){
@@ -81,10 +87,11 @@ function route(){
   mode=['compare','quiz','tray'].includes(page)?page:'learn';
   alt=false;
   if(mode==='tray'){
-    trayId=id==='cement'?'cement':'prep';
-    const g=ATLAS.find(g=>g.id==='prostho');
+    trayId=TrayPractice.valid(id)?id:'prep';
+    const g=ATLAS.find(g=>g.id===TrayPractice.group(trayId));
+    lastTrays[g.id]=trayId;
     if(groupOf(current)!==g){filter='全部';search=''}
-    current=visited.get(g)||find('crown-scissors');
+    current=visited.get(g)||(g.id==='ortho'?g.items[0]:find('crown-scissors'));
     navigation();
     document.title=TrayPractice.title(trayId)+' · 口腔器械图鉴';
     TrayPractice.mount(main,trayId,send,shuffle);
@@ -117,6 +124,7 @@ function points(v){
 function context(v,compare=false){
   if(!v.use)return dentition(v);
   return `<section class="usage"><h3>${icon('book')}主要用途</h3><p>${v.use}</p>
+    ${v.eng&&!compare?`<div class="atlas-pages">${icon('book',14)}图谱　${v.cn?'中译 5 版 p.'+v.cn+'　':''}英文 6 版 PDF p.${v.eng}</div>`:''}
     ${compare?'':`<button class="text quick" data-duo="${v.id}/${v.pair}">${icon('compare',16)}与${find(v.pair).name}对比${icon('right',15)}</button>`}
   </section>`;
 }
@@ -132,8 +140,8 @@ function learn(){
       <div class="pager"><button data-step="-1" class="btn">${icon('left',18)}上一${g.unit}</button><span id="count" aria-live="polite"></span><button data-step="1" class="btn primary">下一${g.unit}${icon('right',18)}</button></div>
     </div>
   </article>
-  <section class="library ${v.use?'by-area':''}"><div class="libhead">
-      <div class="libtitle"><h2>${v.use?'修复器械图鉴':g.name+'图鉴'}</h2><span class="total"></span></div>
+  <section class="library ${g.id} ${v.use?'by-area':''}"><div class="libhead">
+      <div class="libtitle"><h2>${g.name.replace('口腔','')}图鉴</h2><span class="total"></span></div>
       <div class="filters">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
       <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
     </div><div class="grid" id="cards"></div>
@@ -279,7 +287,7 @@ function ranges(){
   modal('选择练习范围',`<p>选择后会开始一轮新练习。收藏和错题可跨分类复习。</p><div class="ranges">${ranges.map(([k,name])=>{
     const n=pool(k).length;
     return `<button class="btn" data-pool="${k}" ${!n?'disabled':''}>${name}<span>${n} 题</span>${icon('next',16)}</button>`;
-  }).join('')}${group.id==='prostho'?'<button class="btn" data-mode="tray">冠桥整盘识别<span>2 套</span>'+icon('next',16)+'</button>':''}</div>`);
+  }).join('')}${group.id==='ortho'?'<button class="btn" data-mode="tray">正畸整盘识别<span>4 套</span>'+icon('next',16)+'</button>':group.id==='prostho'?'<button class="btn" data-mode="tray">冠桥整盘识别<span>2 套</span>'+icon('next',16)+'</button>':''}</div>`);
 }
 function start(pool,name){
   if(!pool.length)return;
@@ -293,12 +301,16 @@ function help(){
     <p>拖动旋转，滚轮或双指缩放。按住 Shift 拖动或用双指平移，双击复位。选中模型后可用方向键旋转、加减键缩放，Home 键复位。</p>
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
     <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作和数字化筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
-    <h3>冠桥摆盘</h3>
-    <p>切换冠桥预备或冠桥粘接，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。两套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
+    <h3>摆盘练习</h3>
+    <p>正畸图鉴包括弓丝钳、分牙带环、托槽粘接、结扎、拆除和矫治附件。切换到正畸分类再选「摆盘练习」，可以选择正畸分牙、托槽粘接、弓丝结扎及带环托槽拆除。正畸和冠桥摆盘可以互相切换。</p>
+    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。六套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
     <h3>牙位和编号</h3>
     <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版展示 14 把成人拔牙钳和 33 件口腔修复器械。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <p>本版展示 14 把成人拔牙钳、33 件口腔修复器械、34 件正畸器械及附件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <h3>正畸器械参考资料</h3><ul>
+      <li>Boyd《口腔器械图谱》中译第 5 版第 14 章，第 210–244 页。英文第 6 版 Dental Instruments: A Pocket Guide 第 14 章，PDF 第 242–280 页。单件页标明对应页码，支抗钉按英文版补入。口内扫描仪可在修复图鉴查看。</li>
+      <li>另对照 HuFriedyGroup 的<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page18.html">末端切断钳</a>、<a href="https://catalog.hu-friedy.com/product/files/basic-html/page386.html">正畸多用钳</a>、<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page21.html">托槽拆除钳</a>和<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page28.html">带环推压器</a>。同名器械有不同设计，外形只代表本例。</li></ul>
     <h3>口腔修复器械参考资料</h3><ul>
       <li>Boyd《口腔器械图谱》中译第 5 版，第 71、78、133–136、138–139、142–143、326、328、331 页。英文第 6 版 Dental Instruments: A Pocket Guide，PDF 第 104–105、112–113、173、175–180、182–184、363–366、369–370 页。</li>
       <li>《口腔修复学》第 9 版，第 34、38 页，第 126–127 页，第 196、200 页和第 292–295、305、335–337 页。重点参考图 3-5-1、图 5-3-1、图 6-5-14、图 6-5-22、图 6-5-23 和表 9-0-1。</li>

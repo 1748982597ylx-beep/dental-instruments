@@ -74,11 +74,58 @@ const graphics={
  hve:rect(15,39,26,166,ivory,4)+path('M15 40V18L41 44V65H15Z',ivory,'none')+'<ellipse cx="28" cy="31" rx="18.75" ry="6.3" transform="rotate(45 28 31)" fill="#83959e" stroke="white" stroke-width="3"/>'+rect(15,187,26,4,'#e1e9ea')+oval(28,204,12.6,2,'#fff','#9aafc4'),
  stick:rect(21,18,14,190,'url(#oak)',6)+line('M25 27Q24 81 26 112M31 55L29 158M24 137L25 181','#b18851',.81)
 };
+// Working ends on these trays are orthographic views of the atlas models.
+// Slots that are shared with the crown setups reuse their original artwork.
+const upright=['separator-pliers','ortho-scaler','mathieu','bite-stick','band-remover','anterior-tweezer','posterior-tweezer','ligature-director','coon','bird-beak','arch-bender','distal-cutter','howe','ligature-cutter','lip-retractor'];
+const flat=['elastic-separator','spring-separator','bracket-card','molar-band','archwire','elastic-tie','wire-tie'];
+const sheet='ortho-tray.webp';
+const sheetTop=Math.ceil(upright.length/5)*760;
+const sheetHeight=sheetTop+Math.ceil(flat.length/3)*300;
+const ortho=ATLAS.find(g=>g.id==='ortho');
+for(const k of [...upright,...flat]){
+  const v=ortho.items.find(x=>x.id===k);
+  items[k]=[v.name,v.points.join(''),v.en,k];
+}
+Object.assign(items,{
+  saliva:['弱吸管','细长管身末端带有多孔吸头，比强吸管轻细。','Saliva ejector'],
+  paste:['抛光膏','图示为小杯装抛光膏，圆杯内为膏状材料。','Polishing paste'],
+  prophy:['抛光弯机头及抛光杯','短机头向一侧折出，前端带杯形的橡胶头。','Prophy angle with polishing cup'],
+  brush:['微型涂药刷','细长塑料刷柄一端收细，末端有一小团短绒毛。也称小毛刷。','Microbrush'],
+  universal:['通用刮治器','双头细颈有转折，刃部较窄，两端都有圆钝的弯刃。','Universal curette']
+});
+graphics.saliva=rect(23,25,10,180,ivory,4)+rect(20,12,16,31,'#346c97',6)+times(3,i=>rect(22+i*4.5,16,2.6,16,'#dbeaf9',1))+rect(22,37,12,4,'#5084af');
+graphics.brush=rect(23,64,9,147,'#9584cf',4)+line('M27.5 72V37L21 20','#9685ce',4)+oval(20,16,4,8,'#fcfafb','#9379ab')+times(9,i=>line('M16 '+(10+i*1.42)+'h8','#d4cde4',.7));
+graphics.universal=ends(metal('M28 52V36L35 26L25 15',4)+path('M26 16Q17 15 13 7Q18 9 26 11Z'),metal('M28 52V26L17 17',4)+path('M17 18Q24 8 32 9Q27 14 18 21Z'));
+graphics.paste=path('M20 22L27 46Q50 66 73 46L80 22Z',ivory,'#8197a8')+oval(50,22,31,15,ivory)+oval(50,22,26,12,'#d9af8f')+line('M36 22q11 -9 25 -3Q46 16 50 23Q59 24 58 21','#faead9',2);
+graphics.prophy=rect(17,9,71,21,'#5394c1',6)+rect(17,12,19,33,'#4b8fb5',5)+rect(20,40,13,6)+path('M20 45L12 60H41L33 45Z','#b28cbb','#7f678a')+oval(26.5,59,14.6,4,'#836b97','#c6adcd',2.3)+times(5,i=>rect(53+5*i,11,1.5,17,'#89bdd8'));
+const basic=['mirror','explorer','cotton','ortho-scaler'];
+Object.assign(sets,{
+  separate:{name:'正畸分牙',top:['elastic-separator','spring-separator','floss'],tools:[...basic,'separator-pliers','mathieu','water','saliva','hve']},
+  bond:{name:'托槽粘接',top:['bracket-card','molar-band','paste','prophy'],tools:[...basic,'bite-stick','band-remover','anterior-tweezer','posterior-tweezer','spatula','saliva','hve','brush','lip-retractor','water']},
+  tie:{name:'弓丝结扎',top:['archwire','elastic-tie','wire-tie'],tools:[...basic,'ligature-director','mathieu','coon','bird-beak','arch-bender','distal-cutter','howe','ligature-cutter']},
+  debond:{name:'带环托槽拆除',top:[],tools:[...basic,'band-remover','bird-beak','universal','saliva','hve','water']}
+});
+const valid=id=>Object.hasOwn(sets,id);
+const group=id=>['prep','cement'].includes(id)?'prostho':'ortho';
+const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
+  <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
+  <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
 const title=id=>sets[id].name+' · 整盘识别';
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
-const draw=(k,zoom=false)=>`<svg aria-hidden="true" class="instrument" viewBox="${['cord','floss','burs','rolls'].includes(k)?'0 0 100 68':zoom?(['trial','syringe','scissors','temp','paper'].includes(k)?'0 0 56 98':'0 1 56 55'):'0 0 56 228'}" stroke-linecap="round" stroke-linejoin="round">${graphics[k]}</svg>`;
+function draw(k,zoom=false){
+  const vertical=upright.indexOf(k),small=flat.indexOf(k);
+  if(vertical>=0||small>=0){
+    const wide=small>=0,i=wide?small:vertical;
+    const x=wide?i%3*430:i%5*260,y=wide?sheetTop+Math.floor(i/3)*300:Math.floor(i/5)*760;
+    const height=wide?300:zoom&&k!=='lip-retractor'?315:760;
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${wide?430:260} ${height}"><svg overflow="hidden" width="${wide?430:260}" height="${height}" viewBox="${x} ${y} ${wide?430:260} ${height}"><image href="${sheet}" width="1300" height="${sheetHeight}"/></svg></svg>`;
+  }
+  const horizontal=['cord','floss','burs','rolls','paste','prophy'].includes(k);
+  return `<svg aria-hidden="true" class="instrument" viewBox="${horizontal?'0 0 100 68':zoom?(['trial','syringe','scissors','temp','paper'].includes(k)?'0 0 56 98':'0 1 56 55'):'0 0 56 228'}" stroke-linecap="round" stroke-linejoin="round">${graphics[k]}</svg>`;
+}
 function mount(main,id,go,shuffle){
+  const isOrtho=group(id)==='ortho';
   const set=sets[id],keys=set.top.concat(set.tools);
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
@@ -91,23 +138,23 @@ function mount(main,id,go,shuffle){
     return state;
   };
   let state=history.get(id)||start();
-  main.innerHTML=`<section class="tray-page">${defs}
+  main.innerHTML=`<section class="tray-page ${isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
-      <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${p.tools.length+p.top.length} 题</small></button>`).join('')}</div>
+      <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${p.tools.length+p.top.length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
-        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div></div></div>
+        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories top-${set.top.length}" style="--cols:${set.top.length}"></div><div class="tray-tools count-${set.tools.length}"></div></div></div>
         <div class="tray-note"></div>
       </div>
       <div class="tray-task" aria-live="polite" aria-atomic="true"></div>
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      <p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
-      <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>
+      <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
   </section>`;
   const root=main.querySelector('.tray-page'),el=s=>root.querySelector(s);
@@ -193,5 +240,5 @@ function mount(main,id,go,shuffle){
   });
   render();
 }
-window.TrayPractice={mount,title};
+window.TrayPractice={mount,title,valid,group,sprites:{upright,flat}};
 })();

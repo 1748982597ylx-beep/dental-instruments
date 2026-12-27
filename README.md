@@ -2,7 +2,37 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-收录 **33 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **81 件器械及附件**，包括 **34 件正畸器械及附件**、**33 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+
+## 口腔正畸器械
+
+[从鸟嘴钳开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/bird-beak) · [全部 34 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho) · [图鉴二维码](docs/qr-ortho.png) · [识图练习二维码](docs/qr-ortho-quiz.png)
+
+[![正畸器械的三维标注和图鉴](docs/ortho.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/bird-beak)
+
+可以先看[鸟嘴钳与弯丝钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bird-beak/arch-bender)的钳喙，再比较[切断钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/distal-cutter/ligature-cutter)、[前后牙托槽镊](https://1748982597ylx-beep.github.io/dental-instruments/#compare/anterior-tweezer/posterior-tweezer)和[普通金属托槽与自锁托槽](https://1748982597ylx-beep.github.io/dental-instruments/#compare/metal-bracket/self-bracket)。每件器械均标注图谱页码，支持中英文和别名检索。
+
+| 专题 | 收录的器械及附件 | 识图练习 |
+| --- | --- | ---: |
+| 弓丝钳 | 鸟嘴钳、弯丝钳、梯形钳、三喙钳、霍氏钳、温氏钳、末端切断钳 | [7 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/wire) |
+| 分牙带环 | 分牙圈放置钳、压带环器、带刮治器的压带环器、带环就位器、弹性分牙圈、不锈钢弹簧分牙圈、黄铜线分牙圈、正畸带环 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/bands) |
+| 托槽粘接 | 前牙托槽放置镊、后牙托槽放置镊、正畸刮治器、唇颊牵开器、托槽放置卡、自锁托槽开闭器 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/bond) |
+| 结扎 | 正畸结扎丝钳、Coon 结扎钳、结扎丝末端推进器、结扎丝切断钳 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/ligate) |
+| 拆除 | 后牙带环拆除钳、托槽拆除钳、粘接剂去除钳 | [3 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/removal) |
+| 矫治附件 | 普通金属托槽、自锁托槽、预成弓丝、金属结扎丝、弹性结扎圈、正畸支抗钉 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/parts) |
+
+## 正畸摆盘练习
+
+[![弓丝结扎盘与钳喙特写](docs/ortho-trays.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/tie)
+
+| 点击进入练习 | 题数 | 手机扫码 |
+| --- | ---: | --- |
+| [正畸分牙](https://1748982597ylx-beep.github.io/dental-instruments/#tray/separate) | 12 | [分牙盘二维码](docs/qr-separate.png) |
+| [托槽粘接](https://1748982597ylx-beep.github.io/dental-instruments/#tray/bond) | 18 | [粘接盘二维码](docs/qr-bond.png) |
+| [弓丝结扎](https://1748982597ylx-beep.github.io/dental-instruments/#tray/tie) | 15 | [结扎盘二维码](docs/qr-tie.png) |
+| [带环托槽拆除](https://1748982597ylx-beep.github.io/dental-instruments/#tray/debond) | 10 | [拆除盘二维码](docs/qr-debond.png) |
+
+切到「看图学习」可逐项查看特写和识别要点。「整盘识别」随机提问，支持放大后作答、错题重练、打乱摆放位置和分盘计分。四套共 55 题。托槽与放置卡合为一题，抛光杯与弯机头合为一题，长短金属结扎丝合为一题。位置按屏幕调整，顺序仅供辨认。拆除盘按图谱保留鸟嘴钳，专用拆除器械另见[拆除专题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/ortho/removal)。
 
 ## 冠桥摆盘练习
 
@@ -56,6 +86,8 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 正畸部分参考 Boyd《口腔器械图谱》中译第 5 版第 14 章第 210–244 页和英文第 6 版 PDF 第 242–280 页。四套摆盘分别见中译本第 241–244 页、英文 PDF 第 277–280 页。支抗钉参考英文版，口内扫描仪沿用[修复图鉴条目](https://1748982597ylx-beep.github.io/dental-instruments/#learn/scanner)。
+- HuFriedyGroup 目录提供[末端切断钳](https://catalog.hu-friedy.com/orthodontic/files/basic-html/page18.html)、[正畸多用钳](https://catalog.hu-friedy.com/product/files/basic-html/page386.html)、[托槽拆除钳](https://catalog.hu-friedy.com/orthodontic/files/basic-html/page21.html)和[带环推压器](https://catalog.hu-friedy.com/orthodontic/files/basic-html/page28.html)的外形参考。
 - Linda Bartolomucci Boyd《口腔器械图谱》中译第 5 版，第 71、78、133–136、138–139、142–143、326、328、331 页。英文第 6 版 *Dental Instruments: A Pocket Guide*，本次核对的 PDF 第 104–105、112–113、173、175–180、182–184、363–366、369–370 页。页码按对应版本计算。页面中的三维模型、摆盘插图均为原创示意，未收录原书图像。
 - 《口腔修复学》第 9 版，第 34、38、126–127、196、200、292–295、305、335–337 页。参考印模托盘、比色板、模型观测仪、咬合平面板、面弓与咬合架的结构图，以及实习用金刚砂车针形态表。
 - Medesy 的[印模托盘](https://www.medesy.it/en/products/perforated-impression-tray-with-retention-rim/)、[排龈器](https://www.medesy.it/en/products/gingival-cord-packer/)、[咬合纸夹](https://www.medesy.it/en/products/miller-paper-tweezers/)、[印模材调拌刀](https://www.medesy.it/en/products/plaster-and-alginate-spatula/)、[水门汀调拌刀](https://www.medesy.it/en/products/cement-spatula/)和[蜡刀](https://www.medesy.it/en/products/wax-knife/)。另见 [Solventum 分配器](https://www.solventum.com/en-us/home/v/v000182947/)和 [Osung 垂直距离测量尺](https://osungusa.com/products/willis-gauge-premium-osung-dental-wlg1)。
@@ -72,5 +104,5 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理两种冠桥摆盘的分组、矢量图、位置、辨认要点和练习状态。摆盘题目与三维图鉴分开计数。
+5. [trays.js](trays.js) 管理四套正畸、两套冠桥摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
 6. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
