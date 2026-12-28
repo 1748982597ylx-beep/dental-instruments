@@ -105,8 +105,23 @@ Object.assign(sets,{
   tie:{name:'弓丝结扎',top:['archwire','elastic-tie','wire-tie'],tools:[...basic,'ligature-director','mathieu','coon','bird-beak','arch-bender','distal-cutter','howe','ligature-cutter']},
   debond:{name:'带环托槽拆除',top:[],tools:[...basic,'band-remover','bird-beak','universal','saliva','hve','water']}
 });
+const implant=ATLAS.find(g=>g.id==='implant');
+const implantIds=implant?.items.map(v=>v.id)||[];
+for(const v of implant?.items||[])items[v.id]=[v.name,v.points.join(''),v.en,v.id];
+const implantSheet='implant-tray.webp';
+const implantSets={
+  site:{name:'种植窝预备',top:['implant-kit','implant-motor','surgical-guide','drill-stop'],
+    tools:['implant-handpiece','drill-extender','round-drill','needle-drill','pilot-drill','tapered-drill','profile-drill','bone-tap','align-pin','depth-gauge']},
+  placement:{name:'植入与愈合',top:['distance-indicator','implant-body','cover-screw','healing-abutment'],
+    tools:['implant-handpiece','implant-driver','ratchet-adapter','hex-driver','ratchet','torque-wrench']},
+  transfer:{name:'修复与维护',top:['straight-abutment','angled-abutment','abutment-screw','scanbody'],
+    tools:['healing-abutment','open-transfer','closed-transfer','implant-analog','hex-driver','torque-wrench','implant-probe','implant-scaler']}
+};
+Object.assign(sets,implantSets);
+const implantSources=`<p>参考 Boyd《口腔器械图谱》中译第 5 版第 52、183、262、293–294 页和英文第 6 版 PDF 第 85–86、219、299–300、333–335 页，并对照 Straumann 器械与组件资料。各件的参考资料见三维图鉴。</p>
+  <p>这三套练习按辨认主题自行编排，共 32 件，部分器械在不同盘中重复出现，合计 36 题。器械位置、大小和色环仅作示意。请勿按练习盘准备临床器械、判断操作顺序或选择匹配组件。</p>`;
 const valid=id=>Object.hasOwn(sets,id);
-const group=id=>['prep','cement'].includes(id)?'prostho':'ortho';
+const group=id=>Object.hasOwn(implantSets,id)?'implant':['prep','cement'].includes(id)?'prostho':'ortho';
 const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
   <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
   <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
@@ -114,6 +129,16 @@ const title=id=>sets[id].name+' · 整盘识别';
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
 function draw(k,zoom=false){
+  const index=implantIds.indexOf(k);
+  if(index>=0){
+    const wide=['implant-kit','implant-motor','surgical-guide','distance-indicator'].includes(k);
+    const compact=wide||Object.values(implantSets).some(set=>set.top.includes(k));
+    const close=zoom&&['implant-handpiece','round-drill','needle-drill','pilot-drill','tapered-drill','profile-drill','bone-tap','implant-probe','implant-scaler','drill-extender','implant-driver','hex-driver','ratchet'].includes(k);
+    const broad=['ratchet-adapter','hex-driver','torque-wrench','open-transfer','closed-transfer','implant-analog'].includes(k);
+    const w=compact||broad&&!close?300:166,h=close?224:wide?236:compact?300:510;
+    const x=index%8*300+(300-w)/2,y=Math.floor(index/8)*510+(close?0:(510-h)/2);
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${w} ${h}"><svg overflow="hidden" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="${implantSheet}" width="2400" height="2040"/></svg></svg>`;
+  }
   const vertical=upright.indexOf(k),small=flat.indexOf(k);
   if(vertical>=0||small>=0){
     const wide=small>=0,i=wide?small:vertical;
@@ -125,7 +150,7 @@ function draw(k,zoom=false){
   return `<svg aria-hidden="true" class="instrument" viewBox="${horizontal?'0 0 100 68':zoom?(['trial','syringe','scissors','temp','paper'].includes(k)?'0 0 56 98':'0 1 56 55'):'0 0 56 228'}" stroke-linecap="round" stroke-linejoin="round">${graphics[k]}</svg>`;
 }
 function mount(main,id,go,shuffle){
-  const isOrtho=group(id)==='ortho';
+  const isOrtho=group(id)==='ortho',isImplant=group(id)==='implant';
   const set=sets[id],keys=set.top.concat(set.tools);
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
@@ -138,7 +163,7 @@ function mount(main,id,go,shuffle){
     return state;
   };
   let state=history.get(id)||start();
-  main.innerHTML=`<section class="tray-page ${isOrtho?'ortho-page':''}">${defs}
+  main.innerHTML=`<section class="tray-page ${isImplant?'implant-page':isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
       <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${p.tools.length+p.top.length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
@@ -152,7 +177,7 @@ function mount(main,id,go,shuffle){
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      ${isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
       <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
@@ -241,5 +266,5 @@ function mount(main,id,go,shuffle){
   });
   render();
 }
-window.TrayPractice={mount,title,valid,group,sprites:{upright,flat}};
+window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{upright,flat}};
 })();
