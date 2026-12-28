@@ -2,16 +2,15 @@
 // or high quality WebP at the same dimensions. Keep the catalog order.
 const fs=require('node:fs'),path=require('node:path'),{PNG}=require('pngjs');
 global.window=global;
-for(const f of ['catalog','implant-catalog','instrument-mesh','studio','implant'])require(path.resolve(f+'.js'));
-const items=ATLAS.find(g=>g.id==='implant').items;
+for(const f of ['catalog','implant-catalog','prostho-catalog','ortho-catalog','instrument-mesh','studio','implant','prostho','trays'])require(path.resolve(f+'.js'));
+const {modelIds,landscape,cellHeight}=TrayPractice.sprites;
 const cols=8,w=300,h=510;
-const out=new PNG({width:cols*w,height:Math.ceil(items.length/cols)*h});
-const landscape=['implant-kit','implant-motor','surgical-guide','distance-indicator'];
-const square=['drill-stop','implant-body','cover-screw','healing-abutment','straight-abutment','angled-abutment','abutment-screw','scanbody'];
-items.forEach((item,i)=>{
-  const obj=Implant.make(item),id=item.id,wide=landscape.includes(id);
-  const m=wide?Studio.pose(obj,'iso'):Studio.rotate(...obj.angles.iso.slice(0,2),-90);
-  const height=wide?236:square.includes(id)?w:h;
+const out=new PNG({width:cols*w,height:Math.ceil(modelIds.length/cols)*h});
+modelIds.forEach((id,i)=>{
+  const group=ATLAS.find(g=>g.items.some(v=>v.id===id));
+  const obj=window[group.model].make({id});
+  const m=landscape.includes(id)?Studio.pose(obj,'iso'):Studio.rotate(...obj.angles.iso.slice(0,2),-90);
+  const height=cellHeight(id);
   const camera=Studio.camera(obj,m,w,height,{width:.95,height:.95});
   const destX=i%cols*w,destY=Math.floor(i/cols)*h+(h-height)/2;
   const ctx={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),

@@ -82,7 +82,7 @@ const errors=[];
     const group=id=>click('[data-group="'+id+'"]');
     await group('prostho');await wait('.by-area');
     const names=await loc('.card-name').allInnerTexts();
-    assert.equal(names.length,33);assert.equal(new Set(names).size,33);
+    assert.equal(names.length,41);assert.equal(new Set(names).size,41);
     assert.equal(await count('[data-view=orient]'),0);
     assert.equal(await count('.pin'),3);
     assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
@@ -96,13 +96,13 @@ const errors=[];
     assert.equal(prompts.size,2);await wait('.grade');
     await click('[data-mode=learn]');await wait('.by-area');
     assert.equal(await count('.info [data-star=tray-upper][aria-pressed=true]'),1);
-    for(const [area,size] of [['印模制取',9],['牙体预备',6],['固定修复',10],['义齿制作',6],['数字化',2],['全部',33]]){
+    for(const [area,size] of [['印模制取',9],['牙体预备',6],['固定修复',14],['义齿制作',7],['数字化',2],['桩道预备',3],['全部',41]]){
       await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size);
     }
     await loc('.search input').fill('就位道');assert.equal(await count('.card'),1);
     await loc('.search input').fill('16');assert.equal(await count('.card'),1);
     await loc('.search input').fill('');await click('[data-item=tray-upper]');await wait('[data-item=tray-upper][aria-pressed=true]');await width(390);
-    for(let i=0;i<33;i++){
+    for(let i=0;i<41;i++){
       await wait('.info h1');assert.equal(await read('.info h1'),names[i]);
       assert.equal(await count('.pin'),3,names[i]+' missing label');
       assert.equal(await count('.usage'),1);assert.equal(await count('.arch'),0);
@@ -120,7 +120,7 @@ const errors=[];
     await wait('.difference');assert.equal(await loc('[data-pick="1"]').inputValue(),'tray-lower');
     await click('[data-mode=learn]');await wait('.by-area');
     for(const w of [320,360,390,428,431,540,640,760,768,834,931,1024,1280,1440,1920]){
-      await width(w);assert.equal(await count('.card'),33);
+      await width(w);assert.equal(await count('.card'),41);
       assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.card,.info,.presets,.filters')].every(el=>el.scrollWidth<=el.clientWidth+1)),'overflow '+w);
     }
     await width(390);
@@ -130,9 +130,9 @@ const errors=[];
     await page.reload();await wait('.question');assert.match(await read('.qhead .btn'),/牙体预备 · 6/);
     await group('forceps');await wait('[data-group=forceps][aria-pressed=true]');assert.match(await read('.qhead .btn'),/14 题/);
     await group('prostho');await wait('[data-group=prostho][aria-pressed=true]');assert.match(await read('.qhead .btn'),/牙体预备 · 6/);
-    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/prostho');await wait('.qhead .btn:has-text("33 题")');assert.match(await read('.qhead .btn'),/33 题/);
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/prostho');await wait('.qhead .btn:has-text("41 题")');assert.match(await read('.qhead .btn'),/41 题/);
     const second=new Set();
-    for(let i=0;i<33;i++){
+    for(let i=0;i<41;i++){
       assert.equal(await count('.pin'),0);assert.equal(await count('[data-view=orient]'),0);
       assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
       await click('[data-option="0"]');await wait('.correct');
@@ -143,7 +143,7 @@ const errors=[];
     assert.equal(await count('.savedrow'),await page.evaluate(()=>JSON.parse(localStorage.getItem('dental-atlas.review')||'[]').length));
     await act('close');
     // Two variants share one entry and can still be linked directly.
-    for(const id of ['tray-quadrant','trial-remover']){
+    for(const id of ['tray-quadrant','trial-remover','onegloss']){
       await page.goto(src+'#learn/'+id);
       await wait('[data-variant="0"][aria-pressed=true]');
       const front=await realCanvas();await click('[data-variant="1"]');
@@ -182,7 +182,7 @@ const errors=[];
           await width(w);
           assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
         }
-        await width(['prep','tie','bond','site','transfer'].includes(id)?390:1440);
+        await width(['prep','tie','bond','site','transfer','restoration','crestal','lateral'].includes(id)?390:1440);
         const asked=new Set(),bad=new Set();
         for(let j=0;j<n;j++){
           const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
@@ -264,9 +264,9 @@ const errors=[];
     // Implant entries, sources, labels, saved items and quiz.
     await group('implant');await wait('[data-item=implant-kit][aria-pressed=true]');
     const implantNames=await loc('.card-name').allInnerTexts();
-    assert.equal(new Set(implantNames).size,32);
+    assert.equal(new Set(implantNames).size,56);
     await click('.star');await act('saved');assert.equal(await count('.savedrow'),4);await act('close');
-    for(const [area,size] of [['设备导向',5],['备洞器械',6],['测量维护',5],['连接驱动',6],['种植组件',6],['印模转移',4],['全部',32]]){
+    for(const [area,size] of [['设备导向',5],['备洞器械',6],['测量维护',5],['连接驱动',6],['种植组件',6],['印模转移',4],['骨与软组织',4],['窦内提升',12],['窦外提升',8],['全部',56]]){
       await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size,area);
     }
     await loc('.search input').fill('平行杆');assert.equal(await read('.card-name'),'方向指示杆');
@@ -289,9 +289,9 @@ const errors=[];
     await click('#pane0 [data-view=side]');await pressed('#pane1 [data-view=side]');
     await page.goto(src+'#quiz/implant/components');await wait('.question');
     assert.match(await read('.qhead .btn'),/种植组件 · 6/);
-    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/implant');await wait('.qhead .btn:has-text("32 题")');
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/implant');await wait('.qhead .btn:has-text("56 题")');
     const fourth=new Set();
-    for(let i=0;i<32;i++){
+    for(let i=0;i<56;i++){
       assert.equal(await count('.pin'),0);
       assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
       await click('[data-option="0"]');await wait('.correct');
@@ -309,7 +309,30 @@ const errors=[];
       placement:'distance-indicator implant-body cover-screw healing-abutment implant-handpiece implant-driver ratchet-adapter hex-driver ratchet torque-wrench',
       transfer:'straight-abutment angled-abutment abutment-screw scanbody healing-abutment open-transfer closed-transfer implant-analog hex-driver torque-wrench implant-probe implant-scaler'
     },'torque-wrench',/种植扭矩扳手/,'hex-driver');
+    await checkTrays({augmentation:'surgical-guide titanium-mesh round-drill pineapple-bur tissue-punch profile-drill cortical-perforator pilot-drill'},'tissue-punch',/牙龈环切钻/,'pineapple-bur');
+    await checkTrays({
+      crestal:'drill-stop hydraulic-lifter lift-tube lift-connector crestal-guide pilot-drill crestal-drill sinus-gauge membrane-lifter bone-funnel bone-condenser bone-spreader sinus-osteotome bone-mallet',
+      lateral:'dome-drill core-drill side-cutter drill-stop bone-separator sinus-elevator oblique-elevator recurved-elevator graft-applicator bone-condenser'
+    },'bone-condenser',/双头骨粉充填器/,'drill-stop');
+    await group('prostho');await wait('[data-tray=restoration]');
+    await checkTrays({restoration:'thickness-gauge plaster-shears splitter-straight splitter-angled post-drill peeso gates onegloss'},'peeso',/P 钻/,'gates');
+    for(const [key,scope,n] of [['implant','augmentation',4],['implant','crestal',12],['implant','lateral',8],['prostho','post',3]]){
+      const path='quiz/'+key+'/'+scope;
+      await page.goto(src+'#'+path);await wait('.question');assert.ok((await read('.qhead .btn')).includes(n+' 题'));
+      await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#'+path));await act('close');
+    }
+    for(const [id,query,n] of [['pineapple-bur','骨皮质穿孔钻',1],['crestal-drill','上颌窦提升工具包',20],['gates','矽离子',1],['onegloss','破冠挺',2]]){
+      await page.goto(src+'#learn/'+id);await wait('.library');await loc('.search input').fill(query);
+      assert.equal(await count('.card'),n,query);await loc('.search input').fill('');
+    }
+    for(const [id,tray,n] of [['titanium-mesh','augmentation',8],['crestal-drill','crestal',14],['core-drill','lateral',10],['thickness-gauge','restoration',8]]){
+      await page.goto(src+'#learn/'+id);await wait('.kit-links');
+      const url='#tray/'+tray+'/study';await click('.kit-links a[href="'+url+'"]');
+      await wait('.study-tray');assert.equal(await count('.tray-index button'),n);
+      await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith(url));await act('close');
+      await use('play');await wait('.tray-prompt');assert.ok(page.url().endsWith('#tray/'+tray));
+    }
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 113 atlas questions, 124 tray questions, magnification, alternate models, four series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 145 atlas questions, 164 tray questions, magnification, alternate models, four series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
