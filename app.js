@@ -10,14 +10,15 @@ const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let trayId='prep',alt=false;
 const lastTrays={prostho:'prep',ortho:'separate',implant:'site'};
-const trayLabels={prostho:'冠桥',ortho:'正畸',implant:'种植'};
+const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植'};
 let filter='全部',search='',subset=[],stored=true;
 const facet=item=>item.area||item.jaw;
 const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
 const visited=new Map(),sessions=new Map();
 const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression','牙体预备':'prep','固定修复':'fixed','义齿制作':'denture','数字化':'digital',
   '弓丝钳':'wire','分牙带环':'bands','托槽粘接':'bond','结扎':'ligate','拆除':'removal','矫治附件':'parts',
-  '设备导向':'equipment','备洞器械':'drills','测量维护':'measures','连接驱动':'drivers','种植组件':'components','印模转移':'impression'};
+  '设备导向':'equipment','备洞器械':'drills','测量维护':'measures','连接驱动':'drivers','种植组件':'components','印模转移':'impression',
+  '骨与软组织':'augmentation','窦内提升':'crestal','窦外提升':'lateral','桩道预备':'post'};
 function quizPath(group,scope='全部'){
   const part=topicCodes[scope];
   if(group===ATLAS[0]&&!part)return 'quiz';
@@ -100,7 +101,7 @@ function route(){
     current=visited.get(g)||(g.id==='prostho'?find('crown-scissors'):g.items[0]);
     navigation();
     document.title=TrayPractice.title(trayId)+' · 口腔器械图鉴';
-    TrayPractice.mount(main,trayId,send,shuffle);
+    TrayPractice.mount(main,trayId,send,shuffle,other==='study');
     window.scrollTo(0,0);return;
   }
   const group=mode==='quiz'?(ATLAS.find(g=>g.id===id)||ATLAS[0]):groupOf(find(id)||all[0]);
@@ -131,9 +132,20 @@ function context(v,compare=false){
   if(!v.use)return dentition(v);
   return `<section class="usage"><h3>${icon('book')}主要用途</h3><p>${v.use}</p>
     ${v.eng&&!compare?`<div class="atlas-pages">${icon('book',14)}图谱　${v.cn?'中译 5 版 p.'+v.cn+'　':''}英文 6 版 PDF p.${v.eng}</div>`:''}
-    ${v.source&&!compare?`<div class="atlas-pages">${icon('book',14)}<a target="_blank" rel="noopener" href="${v.source[1]}">参考图 · Straumann ${v.source[0]} ↗</a></div>`:''}
+    ${v.source&&!compare?`<div class="atlas-pages">${icon('book',14)}<a target="_blank" rel="noopener" href="${v.source[1]}">参考资料 · ${v.source[0]} ↗</a></div>`:''}
     ${compare?'':`<button class="text quick" data-duo="${v.id}/${v.pair}">${icon('compare',16)}与${find(v.pair).name}对比${icon('right',15)}</button>`}
   </section>`;
+}
+function lessons(group){
+  if(group.id==='implant')return `<div class="kit-links" aria-label="种植专题">
+    <strong>${icon('book',17)}上颌窦提升工具包</strong>
+    <a href="#tray/crestal/study">内提升 · 14 件${icon('next',14)}</a><a href="#tray/lateral/study">外提升 · 10 件${icon('next',14)}</a>
+    <a href="#tray/augmentation/study">骨与软组织 · 8 件${icon('next',14)}</a></div>`;
+  if(group.id==='prostho')return `<div class="kit-links" aria-label="修复专题">
+    <strong>${icon('book',17)}修复器械辨认</strong><a href="#tray/restoration/study">看图学习 · 8 件${icon('next',14)}</a>
+    <a href="#compare/splitter-straight/splitter-angled">直、弯破冠挺${icon('next',14)}</a>
+    <a href="#compare/peeso/gates">P 钻与 G 钻${icon('next',14)}</a></div>`;
+  return '';
 }
 function learn(){
   const v=current,g=groupOf(v);
@@ -151,7 +163,7 @@ function learn(){
       <div class="libtitle"><h2>${g.name.replace('口腔','')}图鉴</h2><span class="total"></span></div>
       <div class="filters">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
       <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
-    </div><div class="grid" id="cards"></div>
+    </div>${lessons(g)}<div class="grid" id="cards"></div>
   </section>`;
   const view=new Viewer($('#model'),alt?{...v,alt}:v,g,{labels,onLabels:value=>{labels=value}});
   viewers.push(view);
@@ -302,27 +314,32 @@ function start(pool,name){
   const dest=quizPath(groupOf(current),name);
   if(mode!=='quiz'||location.hash!=='#'+dest)send(dest);else{practice();scrollTo(0,0)}
 }
+function sourcesFor(id){
+  return Object.values(ATLAS.find(g=>g.id===id).sources)
+    .map(([label,url])=>`<a target="_blank" rel="noopener" href="${url}">${label}</a>`).join('、');
+}
 function help(){
   modal('使用说明与资料来源',`<div class="docs">
     <h3>怎样观察</h3>
     <p>拖动旋转，滚轮或双指缩放。按住 Shift 拖动或用双指平移，双击复位。选中模型后可用方向键旋转、加减键缩放，Home 键复位。</p>
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
-    <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作和数字化筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
+    <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作、数字化和桩道预备筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
     <h3>摆盘练习</h3>
     <p>正畸图鉴包括弓丝钳、分牙带环、托槽粘接、结扎、拆除和矫治附件。切换到正畸分类再选「摆盘练习」，可以选择正畸分牙、托槽粘接、弓丝结扎及带环托槽拆除。</p>
-    <p>种植图鉴分为设备导向、备洞器械、测量维护、连接驱动、种植组件和印模转移。种植摆盘包括种植窝预备、植入与愈合、修复与维护三套自编练习，按辨认主题编排。</p>
-    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。九套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
+    <p>种植图鉴分为设备导向、备洞器械、测量维护、连接驱动、种植组件、印模转移、骨与软组织、窦内提升和窦外提升。点「上颌窦提升工具包」下的内提升或外提升，可按编号看图学习。手用器械与机用工具按辨认目的组合，名称和配置可能因系统而异。</p>
+    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。十三套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
     <h3>牙位和编号</h3>
     <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版共 113 件，包括 14 把成人拔牙钳、33 件口腔修复器械、34 件正畸器械及附件、32 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <p>本版共 145 件，包括 14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
     <h3>种植器械参考资料</h3><ul>
       <li>Boyd《口腔器械图谱》中译第 5 版第 52、183、262、293–294 页，英文第 6 版 PDF 第 85–86、219、299–300、333–335 页。整盒器械另参考厂商图解拆分学习。</li>
-      <li>Straumann 的${Object.values(ATLAS.find(g=>g.id==='implant').sources).map(([label,url])=>`<a target="_blank" rel="noopener" href="${url}">${label}</a>`).join('、')}。不同系统的组件接口、规格和标识可能不同。</li></ul>
+      <li>参考资料包括${sourcesFor('implant')}。上颌窦提升参考 Hiossen 第 90–95 页及 devemed 第 6–9 页。不同系统的接口与色标可能不同。</li></ul>
     <h3>正畸器械参考资料</h3><ul>
       <li>Boyd《口腔器械图谱》中译第 5 版第 14 章，第 210–244 页。英文第 6 版 Dental Instruments: A Pocket Guide 第 14 章，PDF 第 242–280 页。单件页标明对应页码，支抗钉按英文版补入。口内扫描仪可在修复图鉴查看。</li>
       <li>另对照 HuFriedyGroup 的<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page18.html">末端切断钳</a>、<a href="https://catalog.hu-friedy.com/product/files/basic-html/page386.html">正畸多用钳</a>、<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page21.html">托槽拆除钳</a>和<a href="https://catalog.hu-friedy.com/orthodontic/files/basic-html/page28.html">带环推压器</a>。同名器械有不同设计，外形只代表本例。</li></ul>
     <h3>口腔修复器械参考资料</h3><ul>
+      <li>修复专题另参考${sourcesFor('prostho')}。G 钻见中译第 5 版第 158 页、英文第 6 版 PDF 第 197 页。P 钻、G 钻与成套纤维桩钻按不同结构辨认。</li>
       <li>Boyd《口腔器械图谱》中译第 5 版，第 71、78、133–136、138–139、142–143、326、328、331 页。英文第 6 版 Dental Instruments: A Pocket Guide，PDF 第 104–105、112–113、173、175–180、182–184、363–366、369–370 页。</li>
       <li>《口腔修复学》第 9 版，第 34、38 页，第 126–127 页，第 196、200 页和第 292–295、305、335–337 页。重点参考图 3-5-1、图 5-3-1、图 6-5-14、图 6-5-22、图 6-5-23 和表 9-0-1。</li>
       <li>Medesy 的<a href="https://www.medesy.it/en/products/perforated-impression-tray-with-retention-rim/">有孔托盘</a>、<a href="https://www.medesy.it/en/products/plaster-and-alginate-spatula/">调拌刀</a>、<a href="https://www.medesy.it/en/products/gingival-cord-packer/">排龈器</a>、<a href="https://www.medesy.it/en/products/miller-paper-tweezers/">咬合纸夹</a>、<a href="https://www.medesy.it/en/products/cement-spatula/">水门汀调拌刀</a>和<a href="https://www.medesy.it/en/products/wax-knife/">蜡刀</a>。</li>
@@ -338,10 +355,11 @@ function help(){
     </div>`,'help');
 }
 function share(){
-  const path=mode==='tray'?'tray/'+trayId:mode==='learn'?'learn/'+current.id+(alt?'/alt':''):mode==='compare'?'compare/'+current.id+'/'+vs.id:quizPath(groupOf(current),quiz.scope);
+  const study=mode==='tray'&&!!$('.study-tray');
+  const path=mode==='tray'?'tray/'+trayId+(study?'/study':''):mode==='learn'?'learn/'+current.id+(alt?'/alt':''):mode==='compare'?'compare/'+current.id+'/'+vs.id:quizPath(groupOf(current),quiz.scope);
   const url=(location.protocol==='https:'?location.href.split('#')[0].split('?')[0]:publicBase)+'#'+path;
   const qr=qrcode(0,'M');qr.addData(url);qr.make();
-  modal('分享学习页',`<div class="sharebox"><p>${mode==='tray'?TrayPractice.title(trayId):mode==='quiz'?groupOf(current).name+' · '+(topicCodes[quiz.scope]?quiz.scope:'识图练习'):current.name+(alt?' · '+current.variants[1]:'')+(mode==='compare'?' 与 '+vs.name:'')}</p>
+  modal('分享学习页',`<div class="sharebox"><p>${mode==='tray'?TrayPractice.title(trayId).replace('整盘识别',study?'看图学习':'整盘识别'):mode==='quiz'?groupOf(current).name+' · '+(topicCodes[quiz.scope]?quiz.scope:'识图练习'):current.name+(alt?' · '+current.variants[1]:'')+(mode==='compare'?' 与 '+vs.name:'')}</p>
     ${qr.createSvgTag(5,20)}<p class="tiny">用手机扫码打开，或复制链接发给同学。</p>
     <input readonly aria-label="页面链接"><button class="btn primary wide" data-do="copy">${icon('copy',17)}复制链接</button></div>`,'share');
   $('.sharebox input').value=url;

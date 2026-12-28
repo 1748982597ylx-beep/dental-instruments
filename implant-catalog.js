@@ -4,18 +4,29 @@
 const items=[];
 const base='https://www.straumann.com/content/dam/media-center/straumann/';
 const sources={
-  basic:['外科器械图解',base+'en-us/documents/brochure/product-information/USLIT.1017-Basic-Information-on-the-Surgical-Procedures.pdf'],
-  box:['工具盒配置图',base+'en/documents/brochure/technical-information/490.070-en_low.pdf#page=6'],
-  blt:['锥形植体器械图解',base+'en/documents/brochure/technical-information/702167-en_low.pdf'],
-  drive:['种植驱动器械目录','https://www.straumann.com/en/discover/straumann-modular-cassette/blc-freehand-surgery.html'],
-  torque:['棘轮与扭矩装置图解',base+'en-us/documents/letter/NAMLIT-074-Ratchet-and-Torque-V2-PMR.pdf'],
-  restore:['种植修复组件图解',base+'en-us/documents/brochure/product-information/USLIT232-Technical-Info-on-Bone-Level-Prosthetic-Procedures.pdf'],
-  scan:['数字化印模图解',base+'en-us/documents/brochure/USLIT-1205-BLX-Step-by-Step.pdf#page=46']
+  pine:['LZQ · 菠萝形修骨钻','https://www.lzqtools.com/product/dental-pineapple-lab-burs-coarse-bone-trimmer-kit'],
+  bone:['Cowellmedi · 骨修整钻','https://www.cowellmedi.com/upload/COWELL%C2%AE%20Implant%20Solution_V.32_Expert%20instruments_30c26.pdf#page=29'],
+  punch:['Straumann · 牙龈环切钻',base+'en/documents/brochure/technical-information/702526-en_low.pdf'],
+  cortical:['Bionnovation · 骨皮质穿孔钻','https://biomedent.com.au/wp-content/uploads/2022/09/BT-2022-ENG-Corticale-Drill.pdf'],
+  terms:['中国口腔种植学杂志 · 滋养孔','https://zgkqzzxzz.cndent.com/CN/article/downloadArticleFile.do?attachType=PDF&id=305#page=4'],
+  mesh:['Salvin · 钛网','https://salvin.com/product/salvin-ti-mesh-main-salvin-mesh-ti-titanium-mesh'],
+  hiossen:['Hiossen · CAS 与 LAS 器械图解','https://hiossen.com/wp-content/uploads/2026/01/Hiossen-Surgical-Kits_PC26HSKLTR1.0_V1.pdf'],
+  mazor:['devemed · 窦提升手用器械','https://devemed.de/wp-content/uploads/17_Flyer_Mazor.pdf'],
+  basic:['Straumann · 外科器械图解',base+'en-us/documents/brochure/product-information/USLIT.1017-Basic-Information-on-the-Surgical-Procedures.pdf'],
+  box:['Straumann · 工具盒配置图',base+'en/documents/brochure/technical-information/490.070-en_low.pdf#page=6'],
+  blt:['Straumann · 锥形植体器械图解',base+'en/documents/brochure/technical-information/702167-en_low.pdf'],
+  drive:['Straumann · 种植驱动器械目录','https://www.straumann.com/en/discover/straumann-modular-cassette/blc-freehand-surgery.html'],
+  torque:['Straumann · 棘轮与扭矩装置图解',base+'en-us/documents/letter/NAMLIT-074-Ratchet-and-Torque-V2-PMR.pdf'],
+  restore:['Straumann · 种植修复组件图解',base+'en-us/documents/brochure/product-information/USLIT232-Technical-Info-on-Bone-Level-Prosthetic-Procedures.pdf'],
+  scan:['Straumann · 数字化印模图解',base+'en-us/documents/brochure/USLIT-1205-BLX-Step-by-Step.pdf#page=46']
 };
 let area='设备导向';
 function add(id,name,en,type,feature,alias,parts,use,p1,p2,clue,pair,difference,ref,cn,eng){
   const [key,page]=(ref||'').split('/');
-  const source=key?[sources[key][0],sources[key][1]+(page?'#page='+page:'')]:null;
+  const source=key?[sources[key][0]+(page?' p.'+page:''),sources[key][1]+(page?'#page='+page:'')]:null;
+  if(area==='窦内提升'||area==='窦外提升'){
+    alias+=' 上颌窦提升工具包 上颌窦底提升术 上颌窦'+area+(area==='窦内提升'?' 内提 经嵴顶':' 外提 侧窗');
+  }
   items.push({id,name,en,area,type,feature,alias,parts:parts.split(' '),use,points:[p1,p2],clue,pair,difference,source,cn,eng,no:String(items.length+1).padStart(2,'0')});
 }
 const power='种植机有显示面板、泵和连接口。工具盒有成排插孔，取出器械后仍能看到分区。';
@@ -129,8 +140,95 @@ add('implant-analog','种植体替代体','Implant analog','工作模型','固�
 add('scanbody','种植扫描杆','Implant scanbody','数字印模','不对称扫描面','口扫杆 扫描体 扫描棒 数字化转移杆 扫描基台 scan body','扫描平面 螺丝通道 连接底座',
  '数字化印模时为软件提供种植体或基台的位置和方向信息。图示为聚合物扫描部配金属底座的一型。',
  '较高的柱形扫描部有一侧被削平，旋转时可见不对称轮廓。','顶部有螺丝通道，下方是较短的连接底座。颜色仅为示意。','旋转找出柱体上的平面和顶端通道。','open-transfer','扫描杆依靠可识别的几何表面传递方向。开窗式转移杆靠固位槽嵌入印模，顶部有长导引螺丝。','scan');
+// Named teaching examples. CAS and LAS describe approaches from one system.
+// Hand instruments from a second catalog are grouped here by learning goal.
+area='骨与软组织';
+add('pineapple-bur','骨修整菠萝钻','Pineapple-shaped bone trimming bur','骨修整','交叉切纹','菠萝形钻 菠萝车针 菠萝头 骨修整钻 修骨钻 骨整形钻 骨修整车针 菠萝铣刀 bone trimmer','交叉切纹 卵圆钻头 卡槽柄',
+ '用于修整牙槽骨外形。图示为卵圆头、交叉切纹的一型。',
+ '钻头中部膨大，向圆钝的顶端和细颈两侧逐渐收窄。','两组方向不同的切槽交叉，形成一排排菱形小齿。','先看头部是否拉长，再找交叉的齿纹。','round-drill','菠萝钻有较长的卵圆头和交叉切纹。种植球钻的头部更接近球形，本例刃沟沿球面排列。','pine');
+add('tissue-punch','牙龈环切钻','Rotary tissue punch','软组织','中空环刃','环切器 牙龈环切刀 牙龈打孔器 黏膜环切钻 粘膜环切钻 软组织环切钻 牙龈冲切器 mucosa punch','环形刃 中空腔 卡槽柄',
+ '用于环形切取牙龈软组织。图示为机用环切钻。',
+ '端面中央空，筒壁很薄，口缘形成连续的圆环。','从侧面看，短筒经收窄的肩部接入机用柄。','把开口转向自己，观察刃缘是否平整连续。','core-drill','牙龈环切钻是一圈薄而连续的环刃。取芯开窗钻有分段的切削刃和较粗的筒壁，本例另有侧窗。','punch/22');
+add('cortical-perforator','骨滋养孔钻','Cortical perforation drill','骨皮质穿孔','短钻尖与挡肩','骨皮质穿孔钻 皮质骨穿孔钻 骨皮质打孔钻 滋养孔钻 营养孔钻 去皮质钻 骨皮质穿通钻 decortication bur','短钻尖 限深肩 卡槽柄',
+ '用于在骨皮质制备滋养孔。图示为带固定限深肩的一型。',
+ '细短的螺旋工作端从粗肩中央伸出，直径变化很明显。','沿柄轴看，限深肩与钻身连成一体。','找粗肩前端露出的短小钻尖。','pilot-drill','骨滋养孔钻的细钻尖紧邻粗大的限深肩。先导钻的螺旋工作段更长，常能看到多道深度标记。','cortical');
+add('titanium-mesh','种植钛网','Titanium mesh for ridge augmentation','骨增量材料','多孔薄片','钛网 钛膜 钛屏障膜 钛网片 骨增量钛网 GBR 植骨网 数字化钛网','贯通网孔 网缘 弧形网面',
+ '骨增量时用于支撑和维持植骨空间。图中为带弧度的有孔钛网示意。',
+ '薄片上分布着成排贯通的网孔，孔与孔之间由细窄的金属相连。','转到侧面，可看到网面的弧度和很薄的边缘。','找一整片连续的小孔和弯曲的薄边。','surgical-guide','钛网的孔密布于薄片上。种植手术导板有与牙列相应的较厚基体，本例有单独的导向套筒。','mesh');
+area='窦内提升';
+add('crestal-guide','内提升定位钻','Crestal guide drill','嵴顶入路','尖端与锥形侧刃','CAS定位钻 内提引导钻 窦底定位钻 guide drill','尖端 锥形侧刃 挡肩',
+ '经牙槽嵴顶入路器械中的定位钻。图示为具有侧切刃的型式。',
+ '尖端较细，沿轴向逐渐变粗，形成狭长的锥形工作段。','近柄端有清楚的环形肩部，侧刃沿锥面延伸。','看细尖后面是否有一段带纵刃的长锥。','crestal-drill','定位钻从尖端逐渐变粗。内提升钻工作段接近柱形，顶端有圆钝刃缘和中央浅凹。','hiossen/91');
+add('crestal-drill','上颌窦内提升钻','Crestal approach sinus drill','嵴顶入路','圆钝刃缘与浅凹','CAS钻 CAS drill 内提钻 内提升钻 上颌窦底提升钻 窦底钻','内凹端面 切削槽 挡肩',
+ '用于嵴顶入路的窦底骨预备。图示参考 CAS 钻头的一型。',
+ '工作部近圆柱形，几条切削槽一直延伸到端面。','转向顶端能看见外围的圆钝刃缘，中央略低。','找端面的浅凹，再看外周的切削槽。','membrane-lifter','内提升钻有切削槽和内凹端面。机用窦膜提升头表面平滑，前端为圆钝的无刃头。','hiossen/91');
+add('sinus-gauge','窦底深度探针','Sinus depth gauge','探测','弯颈与刻度','窦底探针 内提升测深尺 上颌窦深度尺 窦底测量杆 内提探针 窦底深度规','刻度探端 折弯颈 扁柄',
+ '用于经嵴顶入路的深度探测。刻度仅供识别外形。',
+ '细直的探测段带多道标记，顶端圆钝。','探测段通过折弯颈与扁长手柄相连，弯折处有小挡肩。','寻找带环形标记的斜向细探端。','depth-gauge','窦底深度探针是折角单端，手柄较长。种植窝深度尺的两端沿同一轴线延伸，中间是短握持段。','hiossen/93');
+add('hydraulic-lifter','液压窦膜提升器','Hydraulic membrane lifter','液压组件','密封头与管接头','水压提升器 水压内提 液压提升头 水压窦底提升器 水压接头','密封头 通液孔 接管尾端',
+ '在液压提升组件中连接管路与骨孔，提供液体通路。图中单独展示接头主体。',
+ '一端是带凸缘的锥形密封头，顶端可见通液小孔。','另一端逐级变细，有与管路连接的环形凸棱。','找两端不同的接口和前端小孔。','membrane-lifter','液压提升器有通液孔和接管端。机用提升头为实心圆钝头，尾端有手机卡槽。','hiossen/91');
+add('lift-tube','液压提升连接管','Hydraulic lifter tubing','液压组件','柔性中空管','水压管 连接软管 窦提升水管 液压导管','管口 管壁 弯曲管身',
+ '连接液压窦膜提升器与供液端。此处只展示连接软管。',
+ '管身细长、柔软，弯曲各处粗细大致相同。','放大端部，可见管壁围成的圆形空腔。','看两端是否都是单一管口，管身有没有分叉。','lift-connector','连接管是两端开口的长软管，Y 形接头有一个单口端和两个并列出口。','hiossen/92');
+add('lift-connector','液压分流接头','Hydraulic Y-connector','液压组件','一端分成双口','Y形接头 Y型接头 三通 水压分流器 双通道接头','双管口 分流体 单管口',
+ '用于连接分支液压管路。图示为一端双口的分流配件。',
+ '从一端看，两个小管口平行并排，另一端为单管口。','中部较宽，管接头有防滑凸棱。','把两端的管口分别数一数。','hydraulic-lifter','分流接头共三个管口。液压窦膜提升器只有一个接管尾端，另一端有锥形密封头。','hiossen/93');
+add('bone-funnel','植骨漏斗','Bone graft carrier with funnel','植骨','敞口储料槽','植骨器 骨粉漏斗 骨粉输送器 骨粉导入器 输骨器 骨粉载体 bone carrier','漏斗出口 储料槽 连接柄',
+ '用于承载和导入颗粒状植骨材料。图示为带手柄的漏斗型输送器。',
+ '工作端一侧敞开，有较宽的储料槽，向前逐渐收为细管。','漏斗宽端与长握柄连接，旋转后可看到槽底和细出口。','看有没有由宽槽收成细管的出口。','graft-applicator','植骨漏斗有细管状出口。植骨匙的槽延伸至宽阔的匙缘，对端另有压头。','hiossen/92');
+add('bone-condenser','双头骨粉充填器','Double-ended bone condenser','植骨','双端细推杆','骨粉充填器 骨粉压实器 植骨充填器 骨粉推送器 骨粉推入器 送骨棒 骨挤压器','细推杆 折弯颈 另一端推杆',
+ '用于推送和填入植骨材料。图示双端的粗细有所区别。',
+ '握柄两端经折弯后各伸出一支细直推杆。','两端都没有匙槽，端面小而平钝。','找一对细长、方向相反的推杆。','bone-spreader','双头骨粉充填器为手持双端器械。骨粉分布器只有一个工作端，端部侧向伸出短翼。','hiossen/92');
+add('bone-spreader','骨粉分布器','Rotary bone spreader','植骨','末端短横翼','骨粉散布器 骨粉铺展器 植骨材料分布器 骨粉布散器 骨粉扩散器','末端横翼 细杆 卡槽柄',
+ '用于分布植骨材料。图示为内提升工具中的机用型。',
+ '杆身细直，末端向一侧伸出短翼，侧看近似小直角。','挡肩另一侧是卡槽式机用柄。旋转模型可看清偏向一侧的翼片。','转动末端，寻找偏向一侧的小横翼。','side-cutter','骨粉分布器的短翼只向一侧伸出。侧壁修整钻的薄盘环绕杆轴一周。','hiossen/93');
+add('membrane-lifter','机用窦膜提升头','Rotary membrane lifter','嵴顶入路','光滑圆钝头','窦膜提升头 机用内提升头 无刃窦膜提升器 窦黏膜提升头','圆钝头 光滑杆身 卡槽柄',
+ '在配套的嵴顶入路系统中用于辅助提升窦膜。图示为无切削刃的机用头。',
+ '末端稍膨大，端面圆钝，表面光滑连续。','工作段无切削槽，后方有挡肩与机用卡槽柄。','观察钝头表面有没有切削刃或通液孔。','crestal-drill','机用窦膜提升头的工作端平滑无刃。内提升钻有纵向刃沟，端面外周形成切削缘。','hiossen/92');
+add('sinus-osteotome','弯柄窦底提升骨凿','Bayonet sinus osteotome','手用骨凿','偏置凹头','内提升骨凿 内提骨凿 骨挤压器 骨凿 骨冲 骨挤压凿 上颌窦提升器 骨冲子 Summers 骨凿','凹形端面 偏置弯颈 粗握柄',
+ '经嵴顶入路的手用窦底提升器械之一。图示为弯颈、凹头型。',
+ '带标记的工作端粗而短，端面中央浅凹。','颈部呈两次反向弯折，工作段相对粗握柄平行偏移。','看粗柄和前端是否平行错开。','sinus-gauge','弯柄骨凿的工作端较粗，与握柄平行错位。窦底深度探针末段细长，与扁柄成角。','mazor/9');
+add('bone-mallet','种植骨锤','Surgical bone mallet','手用配件','横向双面锤头','骨锤 骨凿锤 手术锤 骨槌 敲击锤','端面 横向锤头 握柄',
+ '与手用骨凿等配套的敲击器械。图示为双端面型。',
+ '短粗圆柱形锤头横跨长柄，两端各有一个平坦端面。','细颈逐渐过渡到较宽的圆角握柄，整体呈 T 形。','寻找横放的粗圆柱与两个宽端面。','sinus-osteotome','骨锤的横向锤头有两个宽端面。弯柄骨凿只有一根带刻度的偏置工作杆。','mazor/8');
+area='窦外提升';
+add('dome-drill','穹顶开窗钻','Dome drill','侧壁开窗','实心穹顶','圆顶钻 外提升球顶钻 球顶开窗钻 LAS dome 外提钻','穹顶端面 放射状刃 挡肩',
+ '用于侧壁开窗。图示为顶部有切削刃的穹顶型。',
+ '短粗的钻头呈圆顶状，刃沟从外周向顶点集中。','沿轴向观察，中央有实心顶面，后方有明显挡肩。','转向端面，找汇向中心的放射状刃沟。','core-drill','穹顶钻的刃沟从周边延续到中心。取芯开窗钻的刃围成环，中央留有容纳骨片的空腔。','hiossen/95');
+add('core-drill','取芯开窗钻','Sinus core drill','侧壁开窗','环刃与侧窗','环形开窗钻 取骨芯钻 外提取芯钻 环钻 环形钻 LAS core 骨窗环钻','环状切削刃 侧窗 挡肩',
+ '用于侧壁开窗时形成骨盖。图示为筒壁带侧窗的型式。',
+ '工作端呈短筒状，分段的切削刃围成环，环内有较深的空腔。','侧面有长圆形开口，可从侧窗看到内腔。','找端部的环形刃和筒壁侧窗。','dome-drill','取芯钻中央有空腔，刃集中在筒口。穹顶钻的整个圆顶都有刃沟。','hiossen/95');
+add('side-cutter','侧壁修整钻','Side wall drill','骨窗修整','细轴末端薄盘','侧壁钻 侧切钻 侧向切削钻 扩窗钻 侧壁开窗修整钻 LAS side wall','盘缘刃 细颈 挡肩',
+ '用于扩大或修整侧壁骨窗的边缘。图示为末端盘状侧切型。',
+ '工作杆细，末端突然变宽为一枚很薄的小圆盘。','侧向刃位于盘缘，沿轴向看工作头环绕细杆一周。','从侧面找细杆前端的一片薄盘。','bone-spreader','侧壁修整钻的圆盘绕杆轴一周。骨粉分布器的短翼只伸向一侧。','hiossen/95');
+add('bone-separator','骨片分离器','Bone lid separator','骨盖分离','短折角尖','骨盖分离器 骨窗分离器 取骨片器 取芯分离器 LAS bone separator','折角尖 短颈 扁柄',
+ '用于分离取芯开窗钻内的骨盖。图示为单端手用型。',
+ '扁柄前方是一小段细颈，末端急转成短尖。','工作端集中在一头，尖端窄，另一头是平钝的柄尾。','看扁柄前方有没有短而尖的折角。','sinus-gauge','骨片分离器是短折角尖。窦底深度探针的末段较长，带多道刻度。','hiossen/95');
+const reflect='用于在侧壁入路中分离、抬起上颌窦黏膜。';
+add('sinus-elevator','窦膜剥离器（弯角型）','Angled sinus membrane elevator','窦膜分离','圆端弯角','上颌窦黏膜剥离器 上颌窦粘膜剥离子 窦膜刮匙 外提剥离子 窦膜分离器 Mazor 1','圆钝薄片 弯角颈 对端薄片',
+ reflect+'本例以弯角形薄片为辨认特征。',
+ '两端都是边缘圆滑的扁薄工作片，呈不同程度的弯角。','从侧面追踪弯折，末端向外伸展，端部没有明显回钩。','找向外伸展的弯角和圆钝片端。','recurved-elevator','弯角型的薄片向外伸展。回弯型的末段继续弯向柄侧，从侧面能看到回钩。','mazor/6');
+add('oblique-elevator','窦膜剥离器（斜面型）','Oblique sinus membrane elevator','窦膜分离','斜置宽片','上颌窦剥离子 斜向剥离器 窦黏膜剥离器 斜面刮匙 Mazor 2','斜置工作面 扭转颈 对端斜面',
+ reflect+'此处按扁片的朝向命名。',
+ '扁薄工作片在弯颈处向侧方扭转，斜向展开。','从同一方向观察两端，可以看到宽面朝向不同，柄尾也有工作片。','转动长柄，看薄片是否沿弯颈斜向扭出。','sinus-elevator','斜面型的宽片绕细颈扭转，在正面容易看见较宽的工作面。弯角型在相同方向主要露出薄边。','mazor/6');
+add('recurved-elevator','窦膜剥离器（回弯型）','Recurved sinus membrane elevator','窦膜分离','向柄侧回弯','回钩剥离器 回弯窦膜刮匙 窦底黏膜剥离子 上颌窦膜剥离器 反角型 Mazor 3','回弯片端 圆弧颈 对端长弯片',
+ reflect+'本例以末段向柄侧回弯的轮廓命名。',
+ '工作片先向侧方弯折，末段又向柄侧回转，呈弧钩状。','旋转后可见回弯处仍为圆钝薄片，两端的弯片长短有别。','沿细颈看到最末端，观察它有没有折回。','sinus-elevator','回弯型的末端朝向握柄，形成弧钩。弯角型末端继续向外伸展。','mazor/6');
+add('graft-applicator','植骨匙与压实器','Bone graft applicator and compactor','植骨','匙槽与压头','骨粉匙 植骨勺 骨粉压实器 植骨材料输送匙 上颌窦植骨匙 Mazor 8','匙槽 圆形压头 细推杆',
+ '用于承载、转移及压实植骨材料。图示为两种工作端共用一柄的组合器械。',
+ '一端像细长的小铲，边缘稍卷起，形成纵向开放的浅槽。','另一端为折角结构，可见短粗的压头和细推杆。','看一端是否是敞槽，另一端是否有压头。','bone-funnel','植骨匙的浅槽一直开放到前缘，对端有折角压头。植骨漏斗的前端收成细管。','mazor/7');
 ATLAS.push({id:'implant',name:'口腔种植器械',unit:'件',model:'Implant',detail:'局部',quizPrompt:'这是哪件种植器械或组件？',items,sources,
  suggestions:[
+ ['pineapple-bur','round-drill','菠萝钻与球钻'],['tissue-punch','core-drill','环切钻与取芯开窗钻'],
+ ['cortical-perforator','pilot-drill','骨滋养孔钻与先导钻'],['titanium-mesh','surgical-guide','钛网与手术导板'],
+ ['crestal-guide','crestal-drill','内提升定位钻与内提升钻'],['crestal-drill','membrane-lifter','有刃钻与无刃提升头'],
+ ['sinus-gauge','depth-gauge','两种深度测量器'],['hydraulic-lifter','membrane-lifter','液压与机用提升头'],
+ ['lift-tube','lift-connector','连接管与分流接头'],['sinus-osteotome','bone-mallet','弯柄骨凿与骨锤'],
+ ['bone-condenser','bone-spreader','骨粉充填与分布'],['bone-funnel','graft-applicator','植骨漏斗与植骨匙'],
+ ['dome-drill','core-drill','穹顶与取芯开窗钻'],['side-cutter','bone-spreader','盘缘刃与单侧横翼'],
+ ['bone-separator','sinus-gauge','骨片分离器与窦底探针'],['sinus-elevator','oblique-elevator','弯角与斜面剥离器'],
+ ['sinus-elevator','recurved-elevator','弯角与回弯剥离器'],
  ['cover-screw','healing-abutment','覆盖螺丝与愈合基台'],['implant-body','implant-analog','种植体与替代体'],['straight-abutment','angled-abutment','直基台与角度基台'],
  ['open-transfer','closed-transfer','开窗与闭窗转移杆'],['scanbody','open-transfer','扫描杆与转移杆'],['pilot-drill','tapered-drill','先导钻与锥形扩孔钻'],
  ['round-drill','needle-drill','两种定位钻'],['profile-drill','tapered-drill','轮廓钻与扩孔钻'],['bone-tap','implant-body','攻丝锥与种植体'],

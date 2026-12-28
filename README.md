@@ -2,15 +2,19 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-现有 **113 件器械及组件**，包括 **32 件口腔种植器械及组件**、**34 件正畸器械及附件**、**33 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **145 件器械及组件**，包括 **56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+
+署名 **呼伦贝尔新羊羊**。全站有 145 道识图题和 13 套摆盘练习（共 164 题）。
 
 ## 口腔种植器械
 
-[从种植工具盒开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/implant-kit) · [全部 32 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant) · [图鉴二维码](docs/qr-implant.png) · [识图练习二维码](docs/qr-implant-quiz.png)
+[骨修整菠萝钻](https://1748982597ylx-beep.github.io/dental-instruments/#learn/pineapple-bur) · [牙龈环切钻](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tissue-punch) · [骨滋养孔钻](https://1748982597ylx-beep.github.io/dental-instruments/#learn/cortical-perforator) · [种植钛网](https://1748982597ylx-beep.github.io/dental-instruments/#learn/titanium-mesh) · [新增图鉴二维码](docs/qr-implant-update.png)
 
-[![种植工具盒分区与三维标注](docs/implant.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/implant-kit)
+[从种植工具盒开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/implant-kit) · [全部 56 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant) · [图鉴二维码](docs/qr-implant.png) · [识图练习二维码](docs/qr-implant-quiz.png)
 
-先从侧面比较[覆盖螺丝与愈合基台](https://1748982597ylx-beep.github.io/dental-instruments/#compare/cover-screw/healing-abutment)的高度，再转动[方向指示杆与深度尺](https://1748982597ylx-beep.github.io/dental-instruments/#compare/align-pin/depth-gauge)看中段和两端。还可对照[开窗与闭窗式转移杆](https://1748982597ylx-beep.github.io/dental-instruments/#compare/open-transfer/closed-transfer)、[种植体与替代体](https://1748982597ylx-beep.github.io/dental-instruments/#compare/implant-body/implant-analog)。共设 14 组易混对比。
+[![骨修整菠萝钻及工作端标注](docs/implant.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/pineapple-bur)
+
+先从侧面比较[覆盖螺丝与愈合基台](https://1748982597ylx-beep.github.io/dental-instruments/#compare/cover-screw/healing-abutment)的高度，再转动[方向指示杆与深度尺](https://1748982597ylx-beep.github.io/dental-instruments/#compare/align-pin/depth-gauge)看中段和两端。还可对照[开窗与闭窗式转移杆](https://1748982597ylx-beep.github.io/dental-instruments/#compare/open-transfer/closed-transfer)、[种植体与替代体](https://1748982597ylx-beep.github.io/dental-instruments/#compare/implant-body/implant-analog)。共设 31 组易混对比。
 
 | 专题 | 收录的器械及组件 | 识图练习 |
 | --- | --- | ---: |
@@ -20,18 +24,31 @@
 | 连接驱动 | 种植钻延长杆、机用种植体携带器、棘轮扳手适配器、手用六角螺丝刀、棘轮扳手、种植扭矩扳手 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/drivers) |
 | 种植组件 | 种植体、覆盖螺丝、愈合基台、直基台、角度基台、基台螺丝 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/components) |
 | 印模转移 | 开窗式转移杆、闭窗式转移杆、种植体替代体、种植扫描杆 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/impression) |
+| 骨与软组织 | 骨修整菠萝钻、牙龈环切钻、骨滋养孔钻、种植钛网 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/augmentation) |
+| 窦内提升 | 内提升定位钻、上颌窦内提升钻、窦底深度探针、液压窦膜提升器、液压提升连接管、液压分流接头、植骨漏斗、双头骨粉充填器、骨粉分布器、机用窦膜提升头、弯柄窦底提升骨凿、种植骨锤 | [12 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/crestal) |
+| 窦外提升 | 穹顶开窗钻、取芯开窗钻、侧壁修整钻、骨片分离器、窦膜剥离器（弯角型）、窦膜剥离器（斜面型）、窦膜剥离器（回弯型）、植骨匙与压实器 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/implant/lateral) |
+
+## 上颌窦提升工具包
+
+- [内提升 · 看图学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/crestal/study)（[扫码](docs/qr-sinus-in.png)）共 14 件，含上表的 12 件及先导钻、种植钻限深环。
+- [外提升 · 看图学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/lateral/study)（[扫码](docs/qr-sinus-out.png)）共 10 件，含上表的 8 件及种植钻限深环、双头骨粉充填器。
+
+点编号查看名称和工作端，再切换到「整盘识别」自测。两盘汇集不同器械系统的常见外形，弯角型、斜面型和回弯型按本图鉴展示的工作端命名。厂商套装的具体配置及型号请查阅对应产品图册。
 
 ## 种植摆盘练习
 
-[![在种植窝预备盘中观察先导钻](docs/implant-trays.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/site)
+[![上颌窦外提升器械与回弯型窦膜剥离器](docs/implant-trays.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/lateral/study)
 
 | 点击进入练习 | 题数 | 手机扫码 |
 | --- | ---: | --- |
 | [种植窝预备](https://1748982597ylx-beep.github.io/dental-instruments/#tray/site) | 14 | [预备盘二维码](docs/qr-site.png) |
 | [植入与愈合](https://1748982597ylx-beep.github.io/dental-instruments/#tray/placement) | 10 | [植入盘二维码](docs/qr-placement.png) |
 | [修复与维护](https://1748982597ylx-beep.github.io/dental-instruments/#tray/transfer) | 12 | [修复盘二维码](docs/qr-transfer.png) |
+| [骨与软组织](https://1748982597ylx-beep.github.io/dental-instruments/#tray/augmentation) | 8 | [练习二维码](docs/qr-augmentation.png) |
+| [上颌窦内提升](https://1748982597ylx-beep.github.io/dental-instruments/#tray/crestal) | 14 | [练习二维码](docs/qr-crestal.png) |
+| [上颌窦外提升](https://1748982597ylx-beep.github.io/dental-instruments/#tray/lateral) | 10 | [练习二维码](docs/qr-lateral.png) |
 
-选择「看图学习」可点击编号对照名称、辨认特征与三维模型。切到「整盘识别」后，可先放大观察，再点选答案。三套练习按辨认主题自编，覆盖 32 件，其中 4 件跨盘复现，共 36 题。摆放位置与比例为适应屏幕而调整。请勿据此判断操作顺序、准备手术器械或选配组件。
+选择「看图学习」可点击编号对照名称、辨认特征与三维模型。切到「整盘识别」后，可先放大观察，再点选答案。六套练习按辨认主题自编，覆盖 56 件，部分器械跨盘复现，合计 68 题。摆放位置与比例为适应屏幕而调整。请勿据此判断操作顺序、准备手术器械或选配组件。
 
 ## 口腔正畸器械
 
@@ -75,21 +92,30 @@
 
 ## 口腔修复器械
 
+[新增 8 件 · 看图学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/restoration/study) · [整盘识别](https://1748982597ylx-beep.github.io/dental-instruments/#tray/restoration) · [学习二维码](docs/qr-new-prostho.png) · [练习二维码](docs/qr-restoration.png)
+
+[![修复器械辨认与 P 钻工作端](docs/restoration.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/restoration/study)
+
+- [厚度测量尺](https://1748982597ylx-beep.github.io/dental-instruments/#learn/thickness-gauge)采用 Iwanson 式。对比[直型与弯型破冠挺](https://1748982597ylx-beep.github.io/dental-instruments/#compare/splitter-straight/splitter-angled)时，看扁刃与握柄的夹角。
+- [纤维桩配套扩孔钻](https://1748982597ylx-beep.github.io/dental-instruments/#learn/post-drill)、[P 钻和 G 钻](https://1748982597ylx-beep.github.io/dental-instruments/#compare/peeso/gates)各自独立成题。可扫码打开[双钻对比](docs/qr-p-g.png)或[桩道预备识图](docs/qr-post.png)。
+- 矽离子抛光头以松风 OneGloss 为例，可切换[杯形](https://1748982597ylx-beep.github.io/dental-instruments/#learn/onegloss)和[倒锥形](https://1748982597ylx-beep.github.io/dental-instruments/#learn/onegloss/alt)。[石膏剪](https://1748982597ylx-beep.github.io/dental-instruments/#learn/plaster-shears)可与[冠桥剪对比](https://1748982597ylx-beep.github.io/dental-instruments/#compare/plaster-shears/crown-scissors)。
+
 [新增 22–33 号，从冠桥剪开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/crown-scissors) · [临时冠移除钳与试戴冠取出器](https://1748982597ylx-beep.github.io/dental-instruments/#compare/temp-forceps/trial-remover) · [两种带网托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-triple/tray-bite) · [平头柱形与平头锥形](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-cylinder/bur-flat) · [口扫与电子比色仪](https://1748982597ylx-beep.github.io/dental-instruments/#compare/scanner/shade-meter)
 
 试戴冠取出器可切换[上颌型](https://1748982597ylx-beep.github.io/dental-instruments/#learn/trial-remover)和[下颌型](https://1748982597ylx-beep.github.io/dental-instruments/#learn/trial-remover/alt)。[四分之一颌印模托盘](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-quadrant)可切换两种镜像。两型归入同一件器械，沿用同一条收藏和识图记录。
 
-[从上颌印模托盘开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper) · [对比上下颌托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-upper/tray-lower) · [对比圆头与平头车针](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-round/bur-flat) · [练习全部 33 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho) · [手机扫码进入](docs/qr-prostho.png)
+[从上颌印模托盘开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper) · [对比上下颌托盘](https://1748982597ylx-beep.github.io/dental-instruments/#compare/tray-upper/tray-lower) · [对比圆头与平头车针](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bur-round/bur-flat) · [练习全部 41 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho) · [手机扫码进入](docs/qr-prostho.png)
 
-[![修复器械三维图鉴与目录](docs/prostho.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tray-upper)
+[![厚度测量尺的三维模型与标注](docs/prostho.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/thickness-gauge)
 
 | 学习场景 | 收录的器械 | 随机练习 |
 | --- | --- | --- |
 | 印模制取 | 上、下颌有孔印模托盘，橡皮调拌碗，印模材调拌刀，印模材料注射枪，前牙区、四分之一颌、三合一印模托盘，咬合记录托盘 | [9 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/impression) |
 | 牙体预备 | 圆头锥形、平头锥形、平头柱形、球形、轮状及火焰状金刚砂车针 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/prep) |
-| 固定修复 | 双头排龈器，牙科比色板，咬合纸夹，水门汀调拌刀，滑锤式去冠器，冠桥剪，冠成形钳，临时冠移除钳，试戴冠取出器，橡胶抛光尖 | [10 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/fixed) |
-| 义齿制作 | 蜡刀，模型观测仪，咬合平面板，垂直距离测量尺，耳式面弓，半可调咬合架 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/denture) |
+| 固定修复 | 双头排龈器，牙科比色板，咬合纸夹，水门汀调拌刀，滑锤式去冠器，冠桥剪，冠成形钳，临时冠移除钳，试戴冠取出器，橡胶抛光尖，厚度测量尺，直型和弯型破冠挺，矽离子抛光头 | [14 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/fixed) |
+| 义齿制作 | 蜡刀，模型观测仪，咬合平面板，垂直距离测量尺，耳式面弓，半可调咬合架，石膏剪 | [7 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/denture) |
 | 数字化 | 口内扫描仪，电子比色仪 | [2 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/digital) |
+| 桩道预备 | 纤维桩扩孔钻，P 钻（Peeso），G 钻（GG 钻） | [3 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/prostho/post) |
 
 可以按名称、别名、结构或主要用途搜索。例如，输入「就位道」找到模型观测仪，输入「咬合叉」找到耳式面弓。学习场景是为了组织练习，部分器械可以跨场景使用。
 
@@ -115,6 +141,10 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 骨与软组织器械的外形与命名参考[LZQ · 菠萝形修骨钻](https://www.lzqtools.com/product/dental-pineapple-lab-burs-coarse-bone-trimmer-kit)、[Cowellmedi · 骨修整钻](https://www.cowellmedi.com/upload/COWELL%C2%AE%20Implant%20Solution_V.32_Expert%20instruments_30c26.pdf#page=29)、[Straumann · 牙龈环切钻](https://www.straumann.com/content/dam/media-center/straumann/en/documents/brochure/technical-information/702526-en_low.pdf)、[Bionnovation · 骨皮质穿孔钻](https://biomedent.com.au/wp-content/uploads/2022/09/BT-2022-ENG-Corticale-Drill.pdf)、[中国口腔种植学杂志 · 滋养孔](https://zgkqzzxzz.cndent.com/CN/article/downloadArticleFile.do?attachType=PDF&id=305#page=4)、[Salvin · 钛网](https://salvin.com/product/salvin-ti-mesh-main-salvin-mesh-ti-titanium-mesh)。
+- 上颌窦提升器械参考[Hiossen · CAS 与 LAS 器械图解](https://hiossen.com/wp-content/uploads/2026/01/Hiossen-Surgical-Kits_PC26HSKLTR1.0_V1.pdf)（PDF 第 90–95 页）及[devemed · 窦提升手用器械](https://devemed.de/wp-content/uploads/17_Flyer_Mazor.pdf)（PDF 第 6–9 页）。
+- G 钻见 Boyd《口腔器械图谱》中译第 5 版第 158 页和英文第 6 版 PDF 第 197 页。桩道预备器械另参考[3M · 纤维桩配套钻](https://multimedia.3m.com/mws/media/1011041O/relyx-fiber-post-technical-product-profile.pdf#page=6)、[FKG · Peeso 扩孔钻](https://fkg.ch/peeso/)、[DiaDent · Gates Glidden 钻](https://diadent.com/products/gates-glidden-drills-28mm-1)。
+- 测量、拆冠、抛光和技工器械参考[Medesy · Iwanson 测厚尺](https://www.medesy.it/en/products/iwanson-caliper/)、[HuFriedy · 直型破冠挺](https://www.hufriedygroup.com/en/crown-removers/christensen-crown-remover-straight)、[HuFriedy · 弯型破冠挺](https://www.hufriedygroup.com/en/crown-removers/christensen-crown-remover-90deg)、[松风 · OneGloss 抛光头](https://www.shofu.com/wp-content/uploads/OneGloss-OneGloss-PS-Chart.pdf)、[Medesy · 石膏剪](https://www.medesy.it/en/products/plaster-shears/)。
 - 种植部分参考 Boyd《口腔器械图谱》中译第 5 版第 52、183、262、293–294 页及英文第 6 版 PDF 第 85–86、219、299–300、333–335 页。将整盒器械分开建模以便辨认，单件可在图鉴里查看页码或厂商资料。
 - 对照 Straumann 的[外科器械图解](https://www.straumann.com/content/dam/media-center/straumann/en-us/documents/brochure/product-information/USLIT.1017-Basic-Information-on-the-Surgical-Procedures.pdf)、[工具盒配置图](https://www.straumann.com/content/dam/media-center/straumann/en/documents/brochure/technical-information/490.070-en_low.pdf#page=6)、[锥形植体器械图解](https://www.straumann.com/content/dam/media-center/straumann/en/documents/brochure/technical-information/702167-en_low.pdf)、[种植驱动器械目录](https://www.straumann.com/en/discover/straumann-modular-cassette/blc-freehand-surgery.html)、[棘轮与扭矩装置图解](https://www.straumann.com/content/dam/media-center/straumann/en-us/documents/letter/NAMLIT-074-Ratchet-and-Torque-V2-PMR.pdf)、[种植修复组件图解](https://www.straumann.com/content/dam/media-center/straumann/en-us/documents/brochure/product-information/USLIT232-Technical-Info-on-Bone-Level-Prosthetic-Procedures.pdf)、[数字化印模图解](https://www.straumann.com/content/dam/media-center/straumann/en-us/documents/brochure/USLIT-1205-BLX-Step-by-Step.pdf#page=46)。图示外形选取有代表性的款式，接口、色环与刻度仅作示意。
 - 正畸部分参考 Boyd《口腔器械图谱》中译第 5 版第 14 章第 210–244 页和英文第 6 版 PDF 第 242–280 页。四套摆盘分别见中译本第 241–244 页、英文 PDF 第 277–280 页。支抗钉参考英文版，口内扫描仪沿用[修复图鉴条目](https://1748982597ylx-beep.github.io/dental-instruments/#learn/scanner)。
@@ -135,6 +165,6 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理三套种植、四套正畸、两套冠桥摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
-6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
+5. [trays.js](trays.js) 管理六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
+6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。该图含 56 件种植器械与 8 件修复器械。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
 7. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

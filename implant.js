@@ -349,9 +349,249 @@ function guide(m){
   sleeve(5,10.8,-6.6,9.2,MINT);sleeve(3.65,5.82,-7,10.4,0);
   return m.finish([[0,10,3],[29,5,-8],[-17,-6,3]],O,38,[39,14,-7],[-62,-8,0],[61,-6,7]);
 }
+// Bone / soft tissue and sinus elevation. Each cutting surface has real relief.
+function fluted(m,a,b,r,n,twist,depth,rows=40,teeth=0){
+  m.patch(rows,n*10,(u,v)=>{
+    const t=TAU*(v+twist*u),land=.5+.5*cos(n*TAU*v);
+    const notch=teeth?pow(.5+.5*cos(teeth*TAU*u-t*n),3):0;
+    return at(linear(a,b,u),r(u)*(1-depth*land*land-.16*notch),t);
+  },0,true,(u,v)=>.82-.18*cos(n*TAU*v));
+}
+// Parametric annulus around a through-hole. Adjacent units meet at their square edges.
+function aperture(m,point,rx,ry,n=24){
+  const border=(v,inside)=>{
+    const c=cos(v*TAU),s=sin(v*TAU),d=.5/max(abs(c),abs(s));
+    return [c*(inside?rx:d),s*(inside?ry:d)];
+  };
+  for(const face of [-1,1])m.patch(1,n,(u,v)=>point(...border(v,u),face),SATIN);
+  m.patch(1,n,(u,v)=>point(...border(v,true),2*u-1),SLATE,true,.82);
+}
+function lattice(m){
+  const cols=11,rows=6,step=5.4;
+  const surface=(x,y,f)=>[x*(1-.00042*y*y),y,4-.031*y*y-.0044*x*x+f*.26];
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const point=(u,v,f)=>surface((i+u-(cols-1)/2)*step,(j+v-(rows-1)/2)*step,f);
+    const r=(i===2||i===8)&&(j===1||j===4)?.39:.323;
+    aperture(m,point,r,r,16);
+    for(const edge of [-1,1]){
+      if(i===(edge<0?0:cols-1))m.patch(1,4,(u,v)=>point(edge*.5,v-.5,u*2-1),SATIN,false);
+      if(j===(edge<0?0:rows-1))m.patch(1,4,(u,v)=>point(v-.5,edge*.5,u*2-1),SATIN,false);
+    }
+  }
+  return m.finish([surface(-16.2,2.7,1),surface(27,-16.2,0),surface(8.1,0,1)],surface(-16.2,3,1),20,
+    [-31,22,13],[-78,9,0],[-23,28,17]);
+}
+function newRotary(m,id){
+  latch(m,5,26);
+  const end=[27,0,1.7],ring=(r=3.6)=>turn(m,[[.5,r-.34],[.8,r],[4.6,r],[5,r-.54],[5.1,2.19]]);
+  const drill=(a,b,x,span,detail=[20,38,12],iso=[17,24,15])=>tool(m,[a,b,end],x,span,detail,iso);
+  const cas=(a,b,x,span,detail,iso)=>tool(m,[a,b,[2.2,0,3.9]],x,span,detail,iso);
+  if(id==='pineapple-bur'){
+    turn(m,[[-18,2.06],[-12,1.85],[2,1.85],[5.15,2.28]]);
+    fluted(m,-35,-15,u=>.09+7.07*pow(sin(PI*u),.53)*(1.18-.38*u),12,.188,.18,156,10);
+    return drill([-28,1,6.73],[-20,-3,4],-25,25,[14,33,-9]);
+  }
+  if(id==='tissue-punch'){
+    wall(m,[[-30,5.28],[-30,5.47],[-28.1,6.14],[-27.5,6.2],[-15.6,6.2],[-14.3,5.85],[-11,3.04],
+      [-8,2.28],[5.1,2.27],[5.1,0],[-15.7,.01],[-16,4.9],[-17,5.28],[-30,5.28,Infinity,0,0,.54]]);
+    shaft(m,-16.39,-16.31,4.96,SLATE);
+    return drill([-30,2,5],[-30,-2,-3],-24,21,[10,61,-17],[10,34,15]);
+  }
+  if(id==='cortical-perforator'){
+    fluted(m,-27,-17.6,t=>1.53*min(1,t*6+.04),2,.56,.56);
+    turn(m,[[-18,4.61],[-17.5,5.03],[-15.8,5.03],[-15.36,4.54],[-12,4.36],[-7,3.26],[-2,2.26],[5.1,2.26]]);
+    shaft(m,-14.8,-13.8,4.55,SLATE);
+    return drill([-24,0,1.4],[-17,2,4.4],-21,19,[15,30,-7]);
+  }
+  if(id==='crestal-guide'){
+    ring(4);fluted(m,-29,.64,t=>min(1,t*7+.02)*(1.62+t*1.37),4,.069,.28);
+    shaft(m,-25,-24.49,1.86,INK);
+    return cas([-28,0,.5],[-12,1,2.03],-20,25,[14,21,10]);
+  }
+  if(id==='crestal-drill'||id==='dome-drill'){
+    const dome=id==='dome-drill',r=dome?7.65:4.59,a=dome?-18:-31,n=dome?12:4;
+    ring(r+.69);
+    // A radial face with a central depression on the crestal drill and a convex dome on the window bur.
+    const section=(u,v)=>{
+      const t=v*TAU,z=n*t,g=pow(.5+.5*cos(z+.55*sin(z)),2);
+      const arc=min(1,u*(dome?1.73:6.8));
+      const b=dome?sin(arc*PI/2):min(1,arc*1.17);
+      const length=dome?6.4:0;
+      const x=arc===1?linear(a+length,1,(u-1/(dome?1.73:6.8))/(1-1/(dome?1.73:6.8))):
+        dome?a+length*(1-cos(arc*PI/2))+.32*g*sin(arc*PI):a+1.66*(1-arc)**2+.31*g*sin(arc*PI);
+      const depth=dome?.18:.25;
+      return at(x,max(.05,b*r*(1-depth*g)),t+.45*u+.18*arc);
+    };
+    m.patch(72,n*14,section,0,true,(u,v)=>.84-.16*cos(v*TAU*n));
+    if(!dome)shaft(m,2,3.31,r+.8,TEAL);
+    return cas([a+(dome?1:1.66),0,0],[a+(dome?7:13),1,r*.89],dome?-11:-25,dome?24:18,[19,dome?52:67,-11],[21,29,15]);
+  }
+  if(id==='core-drill'){
+    ring(8.27);
+    const r=7.44,ri=5.58,n=12;
+    // Recessed lumen with segmented rim and four true openings in the side wall.
+    const rim=t=>-16.6+.72*cos(n*t);
+    for(const [u0,u1,r0,r1] of [[0,1,r,r],[0,1,ri,ri],[0,0,r,ri]]){
+      m.patch(2,n*10,(u,v)=>{
+        const t=v*TAU;
+        return at(linear(rim(t),-12.6,linear(u0,u1,u)),linear(r0,r1,u),t);
+      },0,true,r0===ri?.53:1);
+    }
+    for(let i=0;i<4;i++)aperture(m,(u,v,f)=>at(-7.7+9.8*u,linear(ri,r,(f+1)/2),TAU*(i+v)/4),.335,.18,32);
+    tube(m,-2.8,1.09,r,ri);shaft(m,.2,.56,ri,SLATE);
+    return cas([-16.7,0,6.72],[-7.7,0,7.44],-11,24,[16,47,-11],[13,28,15]);
+  }
+  if(id==='side-cutter'||id==='bone-spreader'){
+    const disc=id==='side-cutter',x=disc?-17:-28;
+    ring(4.08);shaft(m,x,1,disc?1.34:1.45);
+    if(disc){
+      fluted(m,x-1.1,x+.69,t=>4.53,14,.033,.19,8);
+      shaft(m,x-1.29,x+.86,3.77,SATIN);
+      return cas([x,3.9,1.98],[-10,0,1.32],-14,16,[19,40,7]);
+    }
+    m.box([x+.03,2.1,0],3.61,6.99,2.78,SATIN,.59);
+    return drill([x,4.84,1.38],[-14,0,1.34],-26,15,[22,24,24]);
+  }
+  if(id==='membrane-lifter'){
+    ring(4.84);
+    turn(m,[[-30,.11],[-29.78,1.44],[-29.35,2.25],[-28.59,3.24],[-27.15,3.66],[-24,3.66],[-18,3.05],[-7,2.71],[1,2.7]],SATIN);
+    return drill([-29,0,2.6],[-14,1,2.61],-24,19,[17,40,14]);
+  }
+}
+function nipple(m,x,y,s){
+  const segment=prof=>m.loft([x,y,0],[s,0,0],Y,prof);
+  segment([[0,2.45],[3,2.38],[3.3,2.86],[4.78,2.36],[6,2.36],[6.2,2.85],[8,2.31]]);
+  m.rod([x+7.96*s,y,0],[x+8.04*s,y,0],1.44,INK);
+}
+function hydraulic(m,id){
+  if(id==='lift-connector'){
+    m.loft(O,X,Y,[[-8,7,3.6],[-7.55,7.45,4.1],[1,7.45,4.1],[6.5,3.28,3.22],[7,3.06,3.02]],SATIN,.36);
+    nipple(m,-7.84,4,-1);nipple(m,-7.84,-4,-1);nipple(m,6.89,0,1);
+    return tool(m,[[-15.8,4,0],[0,1,4.1],[12,0,2.2]],-11,21,[28,52,-12],[21,23,12]);
+  }
+  if(id==='lift-tube'){
+    // A continuous U-shaped tube with an open wall on both ends.
+    const p=pathOf(56,u=>{const a=-PI/2+u*PI;return [12+14*cos(a),14*sin(a),2.4*sin(2*a)]});
+    const points=[...pathOf(32,u=>[-34+46*u,-14+3*cos(u*PI*1.46)*(1-u),4*(1-u)]).slice(0,-1),...p,
+      ...pathOf(31,u=>[12-41*u,14-6*(1-cos(PI*u))/2,5*sin(PI*.59*u)]).slice(1)];
+    for(const [r,c] of [[2.52,MINT],[1.64,OCEAN]])m.bend(points.map(p=>[...p,r]),Z,c,1,32,false);
+    for(const i of [0,points.length-1]){
+      const first=i===0,ax=InstrumentMesh.norm(InstrumentMesh.sub(points[i],points[first?1:i-1]));
+      const f=InstrumentMesh.norm(InstrumentMesh.cross(ax,Z)),w=InstrumentMesh.cross(f,ax);
+      m.patch(1,32,(u,v)=>add(add(points[i],f,(1.64+.88*u)*cos(v*TAU)),w,(1.64+.88*u)*sin(v*TAU)),WHITE);
+    }
+    return m.finish([points[0],points[12],points[60]],points[0],16,[28,18,9],[-70,1,0],[1,45,-7]);
+  }
+  wall(m,[[-18,1.38],[-18,2.52],[-17.5,2.86],[-15,3.42],[-12,6.59],[-11.16,6.59],[-10.59,4.8],
+    [-3,4.8],[-3,1.37],[-18,1.38,Infinity,0,0,.58]],TEAL);
+  for(let k=-10;k<-3;k+=2)tube(m,k,k+1.13,5.09,4.51,TEAL);
+  turn(m,[[-3.1,5.12],[-2.74,5.47],[8,5.47],[8.41,4.09],[11,4.08],[11.1,2.4]]);
+  nipple(m,11,0,1);
+  return tool(m,[[-12,2,6],[-18,0,0],[16,0,2.61]],-12,17,[17,55,-9],[14,21,18]);
+}
+// Hand instruments. The blade width is perpendicular to the bend unless a twist is specified.
+function grip(m){
+  turn(m,[[-46,1.7],[-40,2.13],[-36,4.38],[-33,4.85],[33,4.85],[36,4.38],[40,2.13],[46,1.7]]);
+  for(const s of [-1,1]){
+    m.rod([s*15,0,0],[s*33,0,0],4.95,0,40,22);
+    m.rod([s*11,0,0],[s*13,0,0],4.98,OCEAN);
+  }
+}
+function handInstruments(m,id){
+  if(id==='bone-mallet'){
+    m.loft([-36,0,0],Y,X,[[-16,6.8],[-15.5,7.18],[15.5,7.18],[16,6.8]]);
+    for(const s of [-1,1])m.rod([-36,15*s,0],[-36,19.66*s,0],7.24,WHITE);
+    m.loft(O,X,Y,[[-30,2.33,2.33],[-19,2.33,2.33],[-10,4,3.25],[3,7,4.5],[38,7,4.5],[42,6.36,4.04],[44,4.2,2.6],[45,.35,.35]],SATIN,.72);
+    return tool(m,[[-36,19,1],[-36,0,7],[24,0,4.5]],-35,53,[27,10,-11],[19,19,12]);
+  }
+  if(id==='sinus-osteotome'){
+    m.loft(O,X,Y,[[-12,4.95,4.95],[-8,6.25,5.98],[12,8,6.9],[48,8,6.9],[53,6.4,5.42],[55,4.4,4.21],[55.6,2,1.9]],SATIN,.6);
+    shaft(m,-20,-11,5.7,GOLD);cuts(m,-19,-13,6.33,12,.62,GOLD);
+    m.bend([[-18,0,0,3],[-24,0,0,3],[-26,.52,0,3],[-29,2,0,3],[-36,8.03,0,3],[-39,9.44,0,3],[-42,10,0,3],[-57.08,10,0,2.73]],Z);
+    for(let i=0;i<5;i++)m.rod([-56+2.86*i,10,0],[-55.32+2.86*i,10,0],2.88+i*.042,SLATE);
+    const head=new Mesh();
+    wall(head,[[-57.09,.05],[-57.67,1.56],[-59.34,2.53],[-59.35,2.87],[-58.93,3.19],[-56.9,2.84],[-56.9,.05]]);
+    for(let i=1;i<head.v.length;i+=9)head.v[i]+=10;
+    m.f.push(...head.f.map(i=>i+m.v.length/9));m.v.push(...head.v);
+    return m.finish([[-59,10,0],[-32,5,2.8],[22,0,6.9]],[-53,10,0],22,[16,19,12],[90,2,0],[23,50,8]);
+  }
+  if(id==='sinus-gauge'||id==='bone-separator'){
+    const gauge=id==='sinus-gauge';
+    m.loft(O,X,Y,[[-28,1.5,1.52],[-21,4.4,2.1],[41,4.4,2.1],[43,3.44,1.8],[43.3,1.3,1.4]],SATIN,.32);
+    if(gauge){
+      const p=[-38,-3,0],dir=[-.47,-.883,0],mark=(a,b,r,c)=>m.rod(add(p,dir,a),add(p,dir,b),r,c,24);
+      m.bend([[-27.5,0,0,1.61],[-33,0,0,1.48],[-36,-.66,0,1.35],[-38,-3,0,1.32],[-41,-8.6,0,1.19]],Z);
+      mark(3,6.4,2.5);mark(6,24,1.05,SATIN);m.ball(add(p,dir,24),1.03,1.03,1.03,SATIN);
+      for(let i=0;i<6;i++)mark(8+2.6*i,9+2.6*i,1.12,INK);
+      for(let i=0;i<10;i++)m.box([-14+i*4,2.66,2.12],.52,i%5?1.7:3,.23,SLATE,.05);
+      return m.finish([[-48,-21,0],[-36,-.6,1],[24,0,2]],[-43,-12,0],34,[-13,18,-9],[75,0,6],[3,9,-15]);
+    }
+    m.bend([[-26,0,0,1.57],[-37,0,0,1.34],[-39,-.47,0,1.29],[-40.6,-2.2,0,1.29],[-42.28,-7,0,1.23,.92],[-44,-12,0,.34,.26]],Z,0,.71);
+    return m.finish([[-43,-9,0],[-34,0,1.44],[13,1,2]],[-39,-4,0],22,[-13,21,9],[73,0,0],[21,12,9]);
+  }
+  if(id==='bone-funnel'){
+    turn(m,[[-27.18,1.9],[-14,1.9],[-11,3.58],[-9,3.91],[37,3.91],[38,3.44],[39,2.2],[45,2.2],[46,3.91],[57,3.91],[58,3.14]]);
+    cuts(m,46,57,4.18,20,.34);
+    // Trough open towards +Z, narrowing into an annular delivery spout.
+    for(const [a,b,r,s] of [[-47,-43,2,3.8],[-43,-36,3.8,7.7],[-36,-32,7.7,8.45],[-32,-27,8.45,8.45]]){
+      for(const inset of [0,.66])m.patch(6,36,(u,v)=>at(linear(a,b,u),linear(r,s,u)-inset,PI*(v+1)),0,false,inset?.76:1);
+      for(const side of [-1,1])m.patch(3,1,(u,v)=>[linear(a,b,u),side*(linear(r,s,u)-v*.66),0],SATIN,false);
+    }
+    m.bend([[-27.65,0,0,7.25,.56],[-26.52,0,0,7.25,.56]],Y,SATIN,.4);
+    // Close the underside at the base of the open trough.
+    for(const x of [-27.65,-26.52])m.patch(1,32,(u,v)=>at(x,.02+8.42*u,PI*(v+1)),SATIN,false);
+    tube(m,-57,-46.9,2.05,1.29);
+    return tool(m,[[-57,0,0],[-37,2,-6],[23,0,3.9]],-42,37,[17,30,-12],[13,23,12]);
+  }
+  grip(m);
+  if(id==='bone-condenser'){
+    for(const s of [-1,1]){
+      const p=[63*s,2*s,0],r=s===-1?.91:1.24;
+      m.bend([[45*s,0,0,1.78],[53*s,-1.7*s,0,1.31],[58*s,-1.68*s,0,1.25],[61*s,-.87*s,0,1.2],[...p,r],[72*s,18*s,0,r]],Z);
+      m.rod([61*s,-.87*s,0],[63.25*s,2.4*s,0],2.18);
+    }
+    return m.finish([[-69,-13,0],[-59,1.5,1.25],[69,13,0]],[-64,-7,0],32,[20,6,-7],[67,5,7],[12,16,-8]);
+  }
+  if(id==='graft-applicator'){
+    // Concave open spoon and a small angled plunger at the opposite end.
+    for(const h of [0,.65])m.patch(20,28,(u,v)=>{
+      const a=PI*(v+1),w=1.56+3.01*min(1,u*4);
+      return [-45-23*u-1.46*sin(PI*v),cos(a)*(w-h),.78+sin(a)*(w-h)*.8];
+    },0,false,h?.78:1);
+    m.bend([[45,0,0,1.7],[52,0,0,1.21],[55,-.45,0,1.29],[66,-6.8,0,1.33]],Z);
+    m.rod([64,-10,0],[68,-3,0],2.72);
+    m.rod([64,-10,0],[57.2,-22.14,0],.93,SATIN);
+    return m.finish([[-59,0,-2],[66,-7,2.68],[59,-19,0]],[-58.3,0,0],29,[17,18,9],[78,6,0],[26,23,7]);
+  }
+  // The three forms differ in terminal curvature and blade rotation, not colour.
+  const twisted=id==='oblique-elevator',back=id==='recurved-elevator';
+  for(const side of [-1,1]){
+    const base=back?65:twisted?60:64,len=side===1?18:14;
+    const [slope,bow]=back?[.09,-.39]:twisted?[.55,0]:[.38,-.13];
+    const blade=[[45,0,0,1.74,1.74],[51,0,0,1.35,1.35],[base-4,0,0,1.12,1.12],[base-1,0,0,1.22,1],[base,.43,0,1.32,.91]];
+    for(let i=0;i<=22;i++){
+      const u=i/22,w=1.4+1.52*sin(PI*u*.74),round=u>.84?Math.sqrt(max(.001,1-((u-.84)/.16)**2)):1;
+      blade.push([base+.79+len*(slope*u+bow*u*u),1.36+len*u,0,w*round,(.68-u*.24)*round]);
+    }
+    const angle=twisted?side*.97:(side===1?.06:-.13);
+    m.bend(blade.map(([x,y,z,r,h])=>[x*side,y*side,z,r,h]),[0,sin(angle),cos(angle)],0,.65,32);
+  }
+  const offset=basePos=>basePos+(back?-3:twisted?6.5:3.6);
+  const x=offset(back?65:twisted?60:64);
+  return m.finish([[-x,-13,0],[back?-64:twisted?-59:-63,0,1],[x,16,0]],[-x,-8,0],29,
+    [twisted?15:28,9,-5],[90,0,-4],[twisted?7:37,18,-8]);
+}
 function make({id}){
   const m=new Mesh();
   switch(id){
+    case 'titanium-mesh':return lattice(m);
+    case 'pineapple-bur':case 'tissue-punch':case 'cortical-perforator':case 'crestal-guide':
+    case 'crestal-drill':case 'dome-drill':case 'core-drill':case 'side-cutter':
+    case 'bone-spreader':case 'membrane-lifter':return newRotary(m,id);
+    case 'lift-connector':case 'hydraulic-lifter':case 'lift-tube':return hydraulic(m,id);
+    case 'sinus-gauge':case 'bone-separator':case 'bone-funnel':case 'bone-mallet':case 'bone-condenser':
+    case 'sinus-osteotome':case 'sinus-elevator':case 'oblique-elevator':case 'recurved-elevator':
+    case 'graft-applicator':return handInstruments(m,id);
     case 'implant-kit':return cassette(m);
     case 'implant-motor':return motor(m);
     case 'implant-handpiece':return handpiece(m);

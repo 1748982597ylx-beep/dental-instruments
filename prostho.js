@@ -495,9 +495,90 @@ function digitalInstrument(m,scan){
   return m.finish([[...tip],[54,-20,22],[2,3,9]],[-65,-9,0],66,[18,16,7],[-80,-15,5],[17,48,4]);
 }
 
+function thicknessGauge(m){
+  hinge(m,5.84,2.99);
+  for(const s of [-1,1]){
+    const jaw=[[0,0,1.49,5.1],[-7,4.5,1.2,3.84],[-13,9.25,.45,2.81],[-20,12.34,0,2.27],[-26,12.46,0,1.87],
+      [-30,10.34,0,1.53],[-32.1,7.35,0,1.26],[-32.65,4.12,0,.87],[-32.65,1.27,0,.28]];
+    m.bend(jaw.map(([x,y,z,r])=>[x,s*y,s*z,min(1.5,r),r]),Z,0,.48);
+    const arm=[[0,0,1.47,4.86],[8,4.56,1.29,3.2],[20,7.86,1.22,2.81],[31,10.52,1.14,2.46],[39,12.42,1.01,2.27]];
+    m.bend(arm.map(([x,y,z,w])=>[x,s*y,s*z,1.49,w]),Z,SATIN,.41);
+  }
+  m.bend(pathOf(38,u=>[10+u*23,-5.6+u*15.9+5.15*sin(u*PI),0,1.3,.61]),Z,SLATE,.43);
+  const arc=(r,t,z)=>[r*cos(t),r*sin(t),z];
+  for(const z of [-1.76,-.18])m.patch(2,60,(u,v)=>arc(39+11.8*u,-.45+v*.93,z),SATIN,false);
+  for(const r of [39,50.8])m.patch(1,60,(u,v)=>arc(r,-.45+v*.93,-1.76+1.58*u),0,false);
+  for(const t of [-.45,.48])m.patch(1,1,(u,v)=>arc(39+u*11.8,t,-1.76+1.58*v),0,false);
+  for(let i=0;i<=40;i++){
+    const a=-.415+.0215*i;
+    m.rod(arc(i%5?47:44.6,a,-.09),arc(50,a,-.09),i%5?.136:.221,INK,10);
+  }
+  m.bend([[31,10.5,1.14,1.49,2.46],[40,12.72,1,1.16,2.06],[46,13.72,.69,.55,.87],[50,14,.42,.19,.21]],Z,0,.58);
+  m.rod([40.32,-12.65,-1],[40.32,-12.65,.66],1.25,SLATE);
+  return m.finish([[-32.65,1.27,0],[0,0,3],[47,-5,0]],[30,1,0],57,[16,-9,-14],[-63,13,7],[13,-6,-5]);
+}
+function crownSplitter(m,bent){
+  m.loft(O,X,Y,[[-4,3,3],[-2,5,5],[6,7.58,6.58],[17,8.44,7.25],[43,8.44,7.25],[49,7.32,6.5],[51.46,4.7,4.29],[52,.35,.35]],SATIN,.62,44);
+  for(let i=0;i<6;i++)m.loft(O,X,Y,[[14+i*4.22,8.5,7.36],[15.26+i*4.22,8.5,7.36]],0,.64,36);
+  m.rod([-6,0,0],[-1.7,0,0],3.7,SLATE);
+  m.loft(O,X,Y,[[-37,1.89],[-29,2.04],[-12,2.71],[-5,3.01]]);
+  const blade=bent?[[-35,0,0,2.04,1.85],[-37,0,0,2.07,1.87],[-39,.85,0,2.15,1.86],[-40.1,3,0,2.23,1.78],[-40.1,9,0,2.54,1.34],[-40.1,13,0,2.69,.54],[-40.1,14.65,0,2.72,.28]]:
+    [[-35,0,0,1.95,1.86],[-39,0,0,2.26,1.76],[-46,0,0,2.53,1.34],[-50,0,0,2.69,.54],[-51.6,0,0,2.72,.28]];
+  m.bend(blade,Z,0,.39,36);
+  return m.finish([bent?[-40,13,1.68]:[-50,0,1.72],bent?[-38,1,1.8]:[-21,0,2.2],[30,0,7.3]],
+    bent?[-39,6,0]:[-45,0,0],bent?25:20,[25,17,12],[-61,18,7],[bent?27:57,21,7]);
+}
+function postInstrument(m,id,alt){
+  const g=id==='gates',p=id==='peeso',polish=id==='onegloss';
+  m.loft(O,X,Y,[[2,2.01],[4,2.77],[30,2.77],[30.14,2.04],[32,2.04],[32.1,2.77],[34.2,2.77],[34.74,2.28]]);
+  if(polish){
+    m.loft(O,X,Y,[[-7,3.01],[-5,3.06],[-4.7,2.26],[3,2.26]]);
+    const profile=alt?[[-20,.01],[-20,7.15],[-19.72,7.46],[-6,4.2],[-5.96,2.04],[-5.96,.01]]:
+      [[-11,.01],[-11.6,2.52],[-13,4.14],[-17,5.37],[-20,5.62],[-20,7.14],[-19.66,7.53],[-11,6.37],[-6.97,5.18],[-6.42,4.71],[-6.42,.01]];
+    for(let i=1;i<profile.length;i++){
+      const [x,r]=profile[i-1],[y,d]=profile[i];
+      m.patch(2,64,(u,v)=>[x+(y-x)*u,(r+(d-r)*u)*cos(v*TAU),(r+(d-r)*u)*sin(v*TAU)],WHITE,true,alt||i>4?1:.58+.08*i);
+    }
+    return m.finish([[alt?-20:-17,0,alt?1.5:5.57],[-6,0,3],[15,0,2.77]],[-14,0,0],23,[20,32,19],[20,63,0],[18,54,-4]);
+  }
+  const tip=-37.9,neck=g?-27.5:p?-15:1.4;
+  if(p||g){
+    m.loft(O,X,Y,[[neck-1,1.02],[-4,1.02],[.6,1.53],[2.11,2.05]]);
+    for(const i of [0,1,2])m.rod([18+2.83*i,0,0],[18.86+2.83*i,0,0],2.82,SLATE);
+  }else{
+    m.loft(O,X,Y,[[-1,2.03],[3.57,2.56],[4.23,2.68]]);
+    m.rod([5,0,0],[8.1,0,0],2.91,BLUE);
+  }
+  m.patch(111,54,(u,v)=>{
+    const a=TAU*(v+u*(g?.27:p?.73:.97)),flute=.5+.5*cos(TAU*v*3);
+    const r=(g?2.21*pow(sin(PI*u),.73):p?2.05*min(1,u*9+.16,(1-u)*11+.39):
+      min(1,u*19+.12)*(1.22+1.32*min(1,u*1.72)))*(1-.54*flute*flute);
+    return [tip+u*(neck-tip),r*cos(a),r*sin(a)];
+  },0,true,(u,v)=>.82-.18*cos(TAU*v*3));
+  m.loft(O,X,Y,[[tip-1.32,.1],[tip-.32,.58],[tip+.93,.58]]);
+  return m.finish([[g?-32.7:p?-29:-34,0,1.82],[p||g?-9:-10,0,p||g?1:2.37],[p||g?21:6,0,2.81]],
+    [g?-33:p?-26:-23,0,0],g?16:p?29:36,[12,10,13],[70,9,0],[19,14,7]);
+}
+function plasterShears(m){
+  hinge(m,6.46,3.18);
+  for(const s of [-1,1]){
+    m.bend([[0,0,1.48*s,1.73,5.73],[9,s*3.86,s*1.23,2.05,4.72],[15,s*8.2,0,2.44,3.88],[26,s*14.12,0,2.63,3.51],[41,s*18,0,2.88,3.28]],Z,0,.48);
+    m.bend([[27,14.4*s,0,3,3.91],[29,14.91*s,0,4.18,5.08],[42,18.34*s,0,4.26,5.33],[64,21.21*s,0,4.39,5.63],[83,21.87*s,0,4.42,5.71],[94,19.88*s,0,4.11,5.35],[98,17.86*s,0,3.5,4.58],[99,17.36*s,0,1.87,2.75]],Z,OCEAN,.7);
+    const edge=(u,v)=>[-u*29.8,s*(u*(14.4-9.6*u)+v*(6.05+4.45*sin(PI*u)-5.37*u)),s*(.08+min(v*3,1)*(2.9-1.3*u))];
+    for(const z of [0,1])m.patch(33,6,(u,v)=>{const p=edge(u,v);p[2]*=z;return p},z?0:SATIN,false);
+    m.patch(33,2,(u,v)=>{const p=edge(u,1);p[2]*=v;return p},0,false);
+    m.bend(pathOf(24,u=>[...edge(u,0),.23]),Z,SATIN);
+  }
+  return m.finish([[-18,8,2.1],[0,0,3.23],[69,-20,4.08]],[-14,0,0],48,[16,11,14],[76,-14,6],[25,9,11]);
+}
+
 function make(item){
   const m=new Mesh(),id=item.id;
   switch(id){
+    case 'thickness-gauge':return thicknessGauge(m);
+    case 'splitter-straight':case 'splitter-angled':return crownSplitter(m,id==='splitter-angled');
+    case 'post-drill':case 'gates':case 'peeso':case 'onegloss':return postInstrument(m,id,item.alt);
+    case 'plaster-shears':return plasterShears(m);
     case 'crown-scissors':return scissors(m);
     case 'contour-pliers':case 'temp-forceps':case 'trial-remover':return crownPliers(m,id,item.alt);
     case 'tray-anterior':case 'tray-quadrant':return sectionTray(m,id==='tray-quadrant',item.alt);

@@ -137,6 +137,61 @@ entry('shade-meter','电子比色仪','Digital shade-measuring device',digital,'
  '弯曲的细颈末端有一个小圆形测色头。','握柄逐渐变宽，较粗的一端带有显示测量结果的窗口。',
  '观察圆形小探头与另一端的显示屏。','shade-guide','电子比色仪有测色头和显示屏。牙科比色板由排列在底座上的多枚牙形色片组成。');
 
-ATLAS.push({id:'prostho',name:'口腔修复器械',unit:'件',quizPrompt:'这是哪件修复器械？',model:'Prostho',detail:'局部',items,
-  suggestions:[['temp-forceps','trial-remover','移除钳与试戴冠取出器'],['crown-scissors','contour-pliers','冠桥剪与冠成形钳'],['tray-anterior','tray-quadrant','两种局部托盘'],['tray-triple','tray-bite','两种网层托盘'],['bur-cylinder','bur-flat','平头柱形与锥形'],['polish-point','bur-flame','抛光尖与火焰状车针'],['scanner','shade-meter','口扫与电子比色仪'],['tray-upper','tray-lower','上下颌印模托盘'],['bur-round','bur-flat','圆头与平头锥形车针'],['bur-ball','bur-wheel','球形与轮状车针'],['mix-spatula','cement-spatula','两种调拌刀'],['fox-plane','facebow','平面板与面弓'],['articulator','surveyor','咬合架与观测仪']]});
+const post='桩道预备';
+const sources={
+  gauge:['Medesy · Iwanson 测厚尺','https://www.medesy.it/en/products/iwanson-caliper/'],
+  straight:['HuFriedy · 直型破冠挺','https://www.hufriedygroup.com/en/crown-removers/christensen-crown-remover-straight'],
+  angled:['HuFriedy · 弯型破冠挺','https://www.hufriedygroup.com/en/crown-removers/christensen-crown-remover-90deg'],
+  fiber:['3M · 纤维桩配套钻','https://multimedia.3m.com/mws/media/1011041O/relyx-fiber-post-technical-product-profile.pdf#page=6'],
+  peeso:['FKG · Peeso 扩孔钻','https://fkg.ch/peeso/'],
+  gates:['DiaDent · Gates Glidden 钻','https://diadent.com/products/gates-glidden-drills-28mm-1'],
+  onegloss:['松风 · OneGloss 抛光头','https://www.shofu.com/wp-content/uploads/OneGloss-OneGloss-PS-Chart.pdf'],
+  shears:['Medesy · 石膏剪','https://www.medesy.it/en/products/plaster-shears/']
+};
+function extra(ref,...args){
+  entry(...args);
+  items.at(-1).source=sources[ref];
+  items.at(-1).tray='restoration';
+}
+extra('gauge','thickness-gauge','厚度测量尺','Iwanson spring caliper',fixed,'测量','弧形刻度板','测厚尺 测厚卡尺 测厚规 厚度规 厚度计 测厚仪 厚度测量器 金属测厚尺 测厚钳 伊万松卡尺','测量尖 转轴 弧形刻度板',
+ '用于测量修复体局部厚度。图示为 Iwanson 弹簧式测厚尺，刻线仅表示结构。',
+ '一对弯曲的短臂向内收拢，末端是相对的细测量尖。','长臂末端有弧形刻度板和指针，转轴旁有弹簧。',
+ '看一端的相对测量尖和另一端的扇形刻度。','willis','厚度测量尺有短而内弯的测量尖，刻度沿弧线排列。垂直距离测量尺的两臂沿直尺相对移动。');
+const splitDiff='沿金属杆的长轴看，直型的扁刃向前伸出。弯型的末段向侧方转折，本例接近直角。';
+extra('straight','splitter-straight','直型破冠挺','Straight crown splitter',fixed,'冠拆除','同轴扁刃','直破冠挺 破冠挺直 直头破冠挺 直型开冠挺 破冠器 拆冠挺 去冠挺 直头 crown remover Christensen','扁刃 直杆 粗握柄',
+ '用于辅助撑开已切开的人造冠。图示为单端直型。',
+ '工作端是扁平楔形，最前方是一道窄刃。','从侧面看，刃端、直杆和粗柄的长轴方向一致。',
+ '顺着粗柄朝前看，刃端是否沿原方向延伸。','splitter-angled',splitDiff);
+extra('angled','splitter-angled','弯型破冠挺','Angled crown splitter',fixed,'冠拆除','折角扁刃','弯破冠挺 破冠挺弯 弯头破冠挺 破冠器 拆冠挺 去冠挺 弯头 直角型 90度 crown remover Christensen','折角扁刃 转折处 粗握柄',
+ '用于辅助撑开已切开的人造冠。图示为近直角的一型。',
+ '金属杆先沿柄轴向前，近末端向一侧弯折。','转动模型可见短臂末端的扁刃，手柄中没有滑锤。',
+ '看杆的末段有没有转向侧方。','splitter-straight',splitDiff);
+extra('fiber','post-drill','纤维桩扩孔钻','Matched fiber post drill',post,'桩道成形','长刃与锥度','纤维桩钻 纤维桩专用扩孔钻 纤维桩配套钻 桩道钻 纤维桩预备钻 定径钻 玻璃纤维桩 fibre post drill','锥形前段 长刃段 标识环',
+ '用于与相应纤维桩系统匹配的桩道成形。图示为前段带锥度的一型，规格以具体系统为准。',
+ '较长的切削部靠尖端逐渐变细，近柄段直径较均匀。','工作部与机用柄交界处有标识环。不同系统的色标含义可能不同。',
+ '先看长刃段向前是否逐渐变细。','peeso','图示纤维桩钻前段具有明显锥度。P 钻的长刃段两侧近乎平行。相似外形不能说明与某种纤维桩匹配。');
+const pg='看切削头占细杆的长度。P 钻是较长的近圆柱形刃段，G 钻在细颈前只有一小段火焰形或椭圆形刃部。';
+extra('peeso','peeso','P 钻（Peeso）','Peeso reamer',post,'根管扩大','长柱状刃','P钻 P型扩孔钻 P型扩孔器 长柄扩孔钻 P扩孔钻 Peeso钻 拉戈钻 Largo 纤维桩扩孔P钻 桩道预备钻','长柱状刃 细颈 卡槽柄',
+ '用于根管冠方扩大或桩道预备。学习时与 G 钻、纤维桩专用扩孔钻分别辨认。',
+ '前端是一段细长的螺旋切削部，中段两侧轮廓近乎平行。','切削部后方收成细颈，柄尾可见机用卡槽。',
+ '找近乎等粗的长切削头。','gates',pg);
+extra('gates','gates','G 钻（GG 钻）','Gates Glidden drill',post,'根管口扩大','短火焰形刃','G钻 GG钻 G型扩孔钻 G型扩孔器 G扩孔钻 盖茨钻 盖茨格利登钻 纤维桩扩孔G钻 Gates-Glidden','短切削头 长细颈 柄部环槽',
+ '主要用于根管口和根管冠方扩大。此处收入修复专题，方便与桩道预备器械对照。',
+ '长细颈的最前端有一个短小、两端收窄的椭圆形或火焰形切削头。','图示金属柄靠近尾端处有环形标记，尾部带卡槽。',
+ '比较刃部与细颈的长度，寻找短小的火焰形头。','peeso',pg);
+Object.assign(items.at(-1),{cn:158,eng:197});
+extra('onegloss','onegloss','矽离子抛光头','OneGloss finisher and polisher',fixed,'树脂抛光','可换抛光头','矽离子 硅离子 矽离子抛光杯 矽粒子 松风 白色橡胶抛光头 研磨材料 橡皮杯 抛光杯 OneGloss','抛光面 连接座 金属柄',
+ '用于复合树脂修复体的修整与抛光。此处按常见商品叫法展示松风 OneGloss 杯形和倒锥形。',
+ '杯形前端内凹，边缘成环。切换到倒锥形，可见平坦的宽端面。','抛光头接在细金属柄上，表面没有金属切削刃。',
+ '观察工作端是宽口或平面，还是逐渐收成尖端。','polish-point','本例矽离子抛光头为杯形或倒锥形，工作端较宽。图鉴中的橡胶抛光尖向远端逐渐收窄。');
+items.at(-1).variants=['杯形','倒锥形'];
+extra('shears','plaster-shears','石膏剪','Dental plaster shears',denture,'模型修整','厚弯刃','石膏钳 石膏剪刀 石膏模型剪 技工石膏剪 石膏修整钳 石膏修剪钳','厚弯刃 粗转轴 长钳柄',
+ '用于技工室石膏模型的粗修整。图示为长钳柄型。',
+ '剪头短厚，两片宽弯刃相向，转轴较粗大。','关节后方是两条分开的长握柄，外面包有防滑握套。',
+ '看短厚的弯刃和没有指环的长钳柄。','crown-scissors','石膏剪为粗转轴、厚弯刃和长钳柄。冠桥剪的剪刃较薄，柄尾有两个指环。');
+
+ATLAS.push({id:'prostho',sources,name:'口腔修复器械',unit:'件',quizPrompt:'这是哪件修复器械？',model:'Prostho',detail:'局部',items,
+  suggestions:[['splitter-straight','splitter-angled','直型与弯型破冠挺'],['peeso','gates','P 钻与 G 钻'],['post-drill','peeso','纤维桩钻与 P 钻'],
+    ['thickness-gauge','willis','厚度尺与垂直距离尺'],['onegloss','polish-point','矽离子与橡胶抛光尖'],['plaster-shears','crown-scissors','石膏剪与冠桥剪'],
+    ['temp-forceps','trial-remover','移除钳与试戴冠取出器'],['crown-scissors','contour-pliers','冠桥剪与冠成形钳'],['tray-anterior','tray-quadrant','两种局部托盘'],['tray-triple','tray-bite','两种网层托盘'],['bur-cylinder','bur-flat','平头柱形与锥形'],['polish-point','bur-flame','抛光尖与火焰状车针'],['scanner','shade-meter','口扫与电子比色仪'],['tray-upper','tray-lower','上下颌印模托盘'],['bur-round','bur-flat','圆头与平头锥形车针'],['bur-ball','bur-wheel','球形与轮状车针'],['mix-spatula','cement-spatula','两种调拌刀'],['fox-plane','facebow','平面板与面弓'],['articulator','surveyor','咬合架与观测仪']]});
 })();
