@@ -145,7 +145,7 @@ function mount(main,id,go,shuffle){
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
-        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories top-${set.top.length}" style="--cols:${set.top.length}"></div><div class="tray-tools count-${set.tools.length}"></div></div></div>
+        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories top-${set.top.length}" style="--cols:${set.top.length}"></div><div class="tray-tools count-${set.tools.length}"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
         <div class="tray-note"></div>
       </div>
       <div class="tray-task" aria-live="polite" aria-atomic="true"></div>
@@ -158,6 +158,7 @@ function mount(main,id,go,shuffle){
     </details>
   </section>`;
   const root=main.querySelector('.tray-page'),el=s=>root.querySelector(s);
+  el('.tray-signature').textContent=document.getElementById('atlas-author').textContent;
   const task=el('.tray-task');
   const order=()=>state.top.concat(state.bottom);
   const position=k=>num(order().indexOf(k)+1);

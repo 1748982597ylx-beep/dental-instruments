@@ -36,6 +36,8 @@ class Viewer {
       <div class="hint">${icon('rotate',18)}<span>拖动旋转</span></div>`;
     this.stage=root.querySelector('.stage');this.canvas=root.querySelector('canvas');
     this.svg=root.querySelector('.leaders');this.labels=root.querySelector('.labels');
+    this.expand=root.querySelector('.expand');
+    this.author=document.getElementById('atlas-author').textContent;
     this.bind();
     this.refresh=new ResizeObserver(()=>this.paint(false));
     this.refresh.observe(this.stage);
@@ -164,8 +166,26 @@ class Viewer {
     const shift=this.view==='orient'&&obj.lower ? .16 : 0;
     const cam=Studio.camera(obj,this.rot,W,H,{...opts,zoom:this.zoom,panX:this.pan[0]*density,panY:this.pan[1]*density+shift*H});
     const frame=Studio.draw(el,obj,{...cam,ox:cam.ox+x0*density,oy:cam.oy+y0*density});
+    this.sign(bw,bh);
     this.project=p=>cam.project(p).map(v=>v/density);
     this.annotate((x,y)=>frame.data[(round((y+y0)*density)*el.width+round((x+x0)*density))*4+3]>0);
+  }
+  // Keep the credit in screen coordinates, including in fullscreen and canvas captures.
+  sign(width,height){
+    const el=this.canvas,ctx=el.getContext('2d'),button=this.expand;
+    const size=width<240?11:limit(round(width/48),12,16);
+    const x=button.offsetLeft-(width<240?8:14),y=button.offsetTop+button.offsetHeight/2;
+    ctx.save();
+    ctx.setTransform(el.width/width,0,0,el.height/height,0,0);
+    ctx.font='550 '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.letterSpacing='.09em';
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineJoin='round';
+    ctx.lineWidth=2.5;ctx.strokeStyle='rgba(251,253,255,.9)';ctx.fillStyle='rgba(55,83,127,.76)';
+    ctx.strokeText(this.author,x,y);
+    ctx.fillText(this.author,x,y);
+    this.signatureLeft=x-ctx.measureText(this.author).width-this.stage.offsetLeft;
+    this.signatureBottom=y+size/2-this.stage.offsetTop;
+    ctx.restore();
   }
   annotate(occupied){
     const {showLabels,view,w,h,obj,project}=this;
@@ -177,6 +197,7 @@ class Viewer {
       if(x<6||y<5||x>w-7||y>h-6)return;
       const tw=((text.includes(' · ')?text.length-1.45:text.length)*q+(w<235?8:small?14:22))*.5;
       tx=limit(tx,tw+6,w-tw-6);ty=limit(ty,22,h-17);
+      if(tx+tw>this.signatureLeft-5)ty=max(ty,this.signatureBottom+20);
       const dx=tx>x?-1:1;
       if(!sign&&Math.abs(x-tx)<tw+4&&Math.abs(y-ty)<30)return;
       const end=tx+dx*(tw-3),knee=end+dx*min(small?9:20,Math.abs(x-end)*.35);

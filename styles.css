@@ -25,6 +25,8 @@ h3 .ico{color:var(--blue);stroke-width:2}
 .head{height:73px;display:grid;align-items:center;grid-template-columns:1fr auto 1fr}
 .brand,.utils,.utils button,nav{display:flex;align-items:center}
 .brand{font-size:21px;font-weight:720;letter-spacing:.03em;gap:11px;justify-self:start;color:#122343}
+.brand span{display:grid;gap:2px;line-height:1.14}
+#atlas-author{font-size:clamp(11px,1vw,13px);font-weight:550;letter-spacing:.13em;color:#516c97}
 .brand img{filter:drop-shadow(0 3px 4px #2958cf22)}
 nav{height:100%;gap:35px}
 nav button{position:relative;gap:9px;color:#5a657b;height:100%;font-size:16px;font-weight:550;padding:0 6px}
@@ -466,7 +468,8 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
 .tray-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,28%,380px);overflow:hidden}
 .tray-stage{padding:clamp(18px,2vw,33px) clamp(15px,1.75vw,29px) 18px;background:linear-gradient(145deg,#f7faff,#eaf2fe);display:grid;grid-template-columns:100%;align-content:center}
 .tray-frame{border:1px solid #a3b9c6;background:linear-gradient(135deg,#f9feff,#a0afc3 26%,#fafcfd 48%,#a3b8ce 77%,#f7fdff);padding:10px;border-radius:32px;box-shadow:inset 1px 1px 3px #fff,0 11px 17px -9px #263f6147,0 3px 4px #1a31522b}
-.tray-inner{padding:15px 12px 17px;border-radius:23px;background:radial-gradient(#accece55 .65px,transparent 1px) 0 0/5px 5px,linear-gradient(155deg,#f2fcff,#dceef4);box-shadow:inset 1px 2px 6px #45657e66,0 1px 1px white}
+.tray-signature{text-align:center;font-size:clamp(11px,1vw,14px);line-height:1.25;letter-spacing:.12em;font-weight:550;color:#526f89;pointer-events:none;user-select:none;margin-top:5px}
+.tray-inner{padding:15px 12px 10px;border-radius:23px;background:radial-gradient(#accece55 .65px,transparent 1px) 0 0/5px 5px,linear-gradient(155deg,#f2fcff,#dceef4);box-shadow:inset 1px 2px 6px #45657e66,0 1px 1px white}
 .tray-tools,.tray-accessories{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}
 .tray-accessories{--cols:3;padding:0 7% 12px;gap:5%;border-bottom:1px dashed #a2c3cd;margin-bottom:11px}
 .tray-tools:before{content:"";position:absolute;inset:0;background:linear-gradient(#4da0b900 38%,#5297a979 38%,#98cfda 39%,#c3e1e6 41%,#a8d2dc 43%,#77b8c9 44%,#5c869638 45%,transparent 47%,transparent 64%,#66aabd 64%,#a0d0da 65%,#d4f0f3 67%,#a8d2dc 69%,#7ab9c9 70%,#6080934f 71%,transparent 73%);pointer-events:none}
