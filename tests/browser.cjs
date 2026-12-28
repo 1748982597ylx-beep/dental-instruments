@@ -182,7 +182,7 @@ const errors=[];
           await width(w);
           assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
         }
-        await width(['prep','tie','bond'].includes(id)?390:1440);
+        await width(['prep','tie','bond','site','transfer'].includes(id)?390:1440);
         const asked=new Set(),bad=new Set();
         for(let j=0;j<n;j++){
           const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
@@ -260,7 +260,56 @@ const errors=[];
       tie:'archwire elastic-tie wire-tie mirror explorer cotton ortho-scaler ligature-director mathieu coon bird-beak arch-bender distal-cutter howe ligature-cutter',
       debond:'mirror explorer cotton ortho-scaler band-remover bird-beak universal saliva hve water'
     },'ortho-scaler',/正畸刮治器/,'cotton');
+    await group('forceps');await wait('.library');assert.equal(await count('.card'),14);
+    // Implant entries, sources, labels, saved items and quiz.
+    await group('implant');await wait('[data-item=implant-kit][aria-pressed=true]');
+    const implantNames=await loc('.card-name').allInnerTexts();
+    assert.equal(new Set(implantNames).size,32);
+    await click('.star');await act('saved');assert.equal(await count('.savedrow'),4);await act('close');
+    for(const [area,size] of [['设备导向',5],['备洞器械',6],['测量维护',5],['连接驱动',6],['种植组件',6],['印模转移',4],['全部',32]]){
+      await click('[data-filter="'+area+'"]');assert.equal(await count('.card'),size,area);
+    }
+    await loc('.search input').fill('平行杆');assert.equal(await read('.card-name'),'方向指示杆');
+    await loc('.search input').fill('');
+    await click('[data-item=implant-kit]');await wait('[data-item=implant-kit][aria-pressed=true]');
+    for(const w of [320,360,390,430,471,540,640,760,768,931,1024,1280,1440,1920]){
+      await width(w);
+      assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.series,.card,.info,.presets,.filters')].every(el=>el.scrollWidth<=el.clientWidth+1)),'implant overflow '+w);
+    }
+    await width(390);
+    for(const name of implantNames){
+      assert.equal(await read('.info h1'),name);assert.equal(await count('.pin'),3,name);
+      await wait('.atlas-pages');
+      await click('.pin[data-view=detail]');await pressed('.presets [data-view=detail]');
+      assert.ok(await realCanvas()>1e5,name);
+      await click('[data-step="1"]');await wait('.presets [data-view=iso][aria-pressed=true]');
+    }
+    await click('.quick');await wait('.difference');assert.match(await read('.difference'),/工具盒/);
+    await click('[data-duo="cover-screw/healing-abutment"]');await page.waitForURL('**/healing-abutment');
+    await click('#pane0 [data-view=side]');await pressed('#pane1 [data-view=side]');
+    await page.goto(src+'#quiz/implant/components');await wait('.question');
+    assert.match(await read('.qhead .btn'),/种植组件 · 6/);
+    await act('range');await click('[data-pool=全部]');await page.waitForURL('**#quiz/implant');await wait('.qhead .btn:has-text("32 题")');
+    const fourth=new Set();
+    for(let i=0;i<32;i++){
+      assert.equal(await count('.pin'),0);
+      assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
+      await click('[data-option="0"]');await wait('.correct');
+      fourth.add((await read('.correct')).slice(1).trim());await act('continue');
+    }
+    assert.deepEqual(fourth,new Set(implantNames));await wait('.grade');
+    await act('again');await wait('.question');await act('range');await click('dialog [data-mode=tray]');
+    await wait('[data-tray=site][aria-pressed=true]');
+    await group('ortho');await wait('[data-tray=debond][aria-pressed=true]');
+    await group('implant');await wait('[data-tray=site][aria-pressed=true]');
+    await checkTrays({
+      site:'implant-kit implant-motor surgical-guide drill-stop implant-handpiece drill-extender round-drill needle-drill pilot-drill tapered-drill profile-drill bone-tap align-pin depth-gauge'
+    },'pilot-drill',/先导钻/,'depth-gauge');
+    await checkTrays({
+      placement:'distance-indicator implant-body cover-screw healing-abutment implant-handpiece implant-driver ratchet-adapter hex-driver ratchet torque-wrench',
+      transfer:'straight-abutment angled-abutment abutment-screw scanbody healing-abutment open-transfer closed-transfer implant-analog hex-driver torque-wrench implant-probe implant-scaler'
+    },'torque-wrench',/种植扭矩扳手/,'hex-driver');
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 81 atlas questions, 88 tray questions, magnification, alternate models, three series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 113 atlas questions, 124 tray questions, magnification, alternate models, four series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
