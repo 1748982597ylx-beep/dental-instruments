@@ -2,9 +2,46 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-现有 **145 件器械及组件**，包括 **56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **197 件器械、材料及组件**，包括 **52 件牙体牙髓器械及材料**、 **56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
 
-署名 **呼伦贝尔新羊羊**。全站有 145 道识图题和 13 套摆盘练习（共 164 题）。
+署名 **呼伦贝尔新羊羊**。全站有 197 道识图题和 19 套摆盘练习（共 278 题）。
+
+## 根管治疗全套器械识别
+
+[全套识别 · 41 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/rootcanal) · [分组看图学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/rootcanal/study) · [练习二维码](docs/qr-rootcanal.png) · [学习二维码](docs/qr-root-study.png)
+
+[![根管治疗全套练习中的测长与预备组](docs/rootcanal.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/rootcanal/study)
+
+全套依次展示橡皮障隔离（9 项）、检查与开髓（12 项）、测长与预备（11 项）、干燥与充填（9 项）。看图学习时可直接选分组，点编号查看中英文名称、工作端特写与相关三维模型。答题时会自动切换器械盘，每种器械只考一次。想看清细小的锉刃，可先点「放大观察」，选中器械后再确认编号。答完可查看各组成绩、重练错题或打乱位置再练。
+
+| 专项练习 | 题数 | 看图学习 | 手机扫码 |
+| --- | ---: | --- | --- |
+| [橡皮障隔离](https://1748982597ylx-beep.github.io/dental-instruments/#tray/dam) | 9 | [打开学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/dam/study) | [练习二维码](docs/qr-dam.png) |
+| [开髓辨认](https://1748982597ylx-beep.github.io/dental-instruments/#tray/access) | 16 | [打开学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/access/study) | [练习二维码](docs/qr-access.png) |
+| [测长与预备](https://1748982597ylx-beep.github.io/dental-instruments/#tray/shaping) | 14 | [打开学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/shaping/study) | [练习二维码](docs/qr-shaping.png) |
+| [根管充填](https://1748982597ylx-beep.github.io/dental-instruments/#tray/obturation) | 18 | [打开学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/obturation/study) | [练习二维码](docs/qr-obturation.png) |
+| [牙体充填](https://1748982597ylx-beep.github.io/dental-instruments/#tray/operative) | 16 | [打开学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/operative/study) | [练习二维码](docs/qr-operative.png) |
+
+开髓、根管充填两套专项盘分别对照中译本第 170、171 页及英文版 PDF 第 209、210 页。两把牙髓用锁定镊放在同一格。车针架与车针合为一项，不同规格的吸潮纸尖合为一项，牙胶尖同理。全套练习另按辨认主题整合通用器械、机用镍钛锉及热牙胶器械，复用已有的 [G 钻](https://1748982597ylx-beep.github.io/dental-instruments/#learn/gates)。各盘仅用于辨认学习，分组和位置不代表临床备物清单或操作顺序。
+
+## 牙体牙髓器械
+
+[从 K 锉开始](https://1748982597ylx-beep.github.io/dental-instruments/#learn/k-file) · [全部 52 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo) · [图鉴二维码](docs/qr-endo.png) · [练习二维码](docs/qr-endo-quiz.png)
+
+[![K 锉和 H 锉的工作部特写](docs/endo-files.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#compare/k-file/h-file)
+
+先比较 [K 锉与 H 锉](https://1748982597ylx-beep.github.io/dental-instruments/#compare/k-file/h-file)的刃缘，再看 [K 型扩孔钻与 K 锉](https://1748982597ylx-beep.github.io/dental-instruments/#compare/k-reamer/k-file)的刃纹疏密。点「局部特写」比较[牙胶侧压器与垂直加压器](https://1748982597ylx-beep.github.io/dental-instruments/#compare/spreader/plugger)的尖端和平端。也可扫码打开[锉的对比](docs/qr-k-h.png)或[加压器对比](docs/qr-spread-plug.png)。
+
+| 专题 | 收录器械与材料 | 识图练习 |
+| --- | --- | ---: |
+| 检查辅助 | 口镜、牙科探针、棉用镊、牙髓电测仪、回吸式麻醉注射器、三用枪头、强吸管头、牙科剪刀 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/exam) |
+| 橡皮障 | 橡皮障布、橡皮障支架、橡皮障夹、橡皮障夹钳、橡皮障打孔钳、橡皮障定位板、牙线、海狸尾形磨光器 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/dam) |
+| 开髓探查 | 根管探针、长柄牙髓挖匙、牙髓用锁定镊、车针架及车针、开髓球钻、安全头开髓钻、拔髓针 | [7 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/access) |
+| 测长预备 | K 锉、H 锉、K 型扩孔钻、机用镍钛锉、根管马达、根管锉架、根管锉止动片、指环式根管尺、根尖定位仪、根管冲洗注射器、吸潮纸尖 | [11 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/shaping) |
+| 根管充填 | 牙胶尖、螺旋输送器、牙胶侧压器、牙胶垂直加压器、Glick 根充器、Woodson 充填器、热牙胶加热笔、热牙胶注射枪 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/obturation) |
+| 牙体充填 | 挖匙、树脂充填器、分离环、分段成形片、牙间楔、微型涂药刷、光固化灯、邻面抛光条、成形片夹、垫底器 | [10 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/endo/operative) |
+
+[![牙体充填器械与分离环特写](docs/operative.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/operative/study)
 
 ## 口腔种植器械
 
@@ -141,6 +178,8 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 牙体牙髓器械参考 Boyd《口腔器械图谱》中译第 5 版第 7–9、11 章和英文第 6 版 *Dental Instruments: A Pocket Guide* 对应章节，另核对基础检查、注射器、吸引器和车针图例。根管器械与托盘见中译本第 146–171 页，英文 PDF 第 185–210 页。各项页码见图鉴。
+- 探查与预备另参考[AAE · 牙髓感觉测试](https://www.aae.org/wp-content/uploads/2021/05/VitalPulpTherapyPositionStatement_v2.pdf#page=2)、[Dentsply Sirona · Endo-Z](https://assets.dentsplysirona.com/master/product-procedure-brand-categories/endodontics/product-categories/access-instruments/burs-and-drills/carbide-burs/marketing-collateral-sales-tools/END-brochure-Carbide-Burs-LR-EN.pdf#page=9)、[Micro-Mega · 手用根管器械](https://www.micro-mega.com/en/products/manual-files/)。机用锉、马达及热牙胶器械另参考[Dentsply Sirona · 机用镍钛锉](https://www.dentsplysirona.com/content/dam/dentsply/pim/manufacturer/Endodontics/Glide_Path__Shaping/Rotary__Reciprocating_Files/Shaping/ProTaper_Gold_Rotary_Files/PROTAPER_GOLD_DFU_0217_MASTER_TDS_US.pdf)、[Morita · 根管马达](https://www.morita.com/cms/files/TriAutoZX2%252B_IFU_K352-80002-506_20241121_en_W.pdf?download=1#page=9)、[VDW · 热牙胶充填器械](https://hub.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/endodontics/vdw/product-categories/overarching-images/END-Catalog-VDW-2021-digital.pdf.coredownload.pdf#page=42)。
 - 骨与软组织器械的外形与命名参考[LZQ · 菠萝形修骨钻](https://www.lzqtools.com/product/dental-pineapple-lab-burs-coarse-bone-trimmer-kit)、[Cowellmedi · 骨修整钻](https://www.cowellmedi.com/upload/COWELL%C2%AE%20Implant%20Solution_V.32_Expert%20instruments_30c26.pdf#page=29)、[Straumann · 牙龈环切钻](https://www.straumann.com/content/dam/media-center/straumann/en/documents/brochure/technical-information/702526-en_low.pdf)、[Bionnovation · 骨皮质穿孔钻](https://biomedent.com.au/wp-content/uploads/2022/09/BT-2022-ENG-Corticale-Drill.pdf)、[中国口腔种植学杂志 · 滋养孔](https://zgkqzzxzz.cndent.com/CN/article/downloadArticleFile.do?attachType=PDF&id=305#page=4)、[Salvin · 钛网](https://salvin.com/product/salvin-ti-mesh-main-salvin-mesh-ti-titanium-mesh)。
 - 上颌窦提升器械参考[Hiossen · CAS 与 LAS 器械图解](https://hiossen.com/wp-content/uploads/2026/01/Hiossen-Surgical-Kits_PC26HSKLTR1.0_V1.pdf)（PDF 第 90–95 页）及[devemed · 窦提升手用器械](https://devemed.de/wp-content/uploads/17_Flyer_Mazor.pdf)（PDF 第 6–9 页）。
 - G 钻见 Boyd《口腔器械图谱》中译第 5 版第 158 页和英文第 6 版 PDF 第 197 页。桩道预备器械另参考[3M · 纤维桩配套钻](https://multimedia.3m.com/mws/media/1011041O/relyx-fiber-post-technical-product-profile.pdf#page=6)、[FKG · Peeso 扩孔钻](https://fkg.ch/peeso/)、[DiaDent · Gates Glidden 钻](https://diadent.com/products/gates-glidden-drills-28mm-1)。
@@ -165,6 +204,7 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
+5. [trays.js](trays.js) 管理六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
 6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。该图含 56 件种植器械与 8 件修复器械。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
-7. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+7. [endo-catalog.js](endo-catalog.js) 收录牙体牙髓器械及材料的资料和对比组合，[endo.js](endo.js) 建立三维模型。用 `node tests/endo-tray.cjs` 分别渲染整件和工作端，将导出图转成同尺寸的 endo-tray.webp。根管全套同一轮中每项只对应一个分组，备用镊和多种规格的材料合并计分。
+8. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

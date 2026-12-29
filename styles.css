@@ -643,7 +643,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .ortho-page .tray-tabs button{font-size:14px;padding:8px 9px}
  .ortho-page .tray-tabs small{font-size:12px}
  .ortho-page .tray-toggle button{font-size:13px;padding:7px 9px}
- :is(.ortho,.implant,.prostho).by-area .filters button{padding-inline:8px}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters button{padding-inline:8px}
  .ortho-page .tray-accessories{gap:2px;padding-inline:0}
  .ortho-page .tray-accessories .tray-slot{gap:6px}
 }
@@ -655,8 +655,8 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
 }
 @media(max-width:760px){
  .series button{padding-inline:8px;gap:5px}
- :is(.ortho,.implant,.prostho).by-area .filters{max-width:none;gap:2px}
- :is(.ortho,.implant,.prostho).by-area .filters button{padding-inline:4px}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters{max-width:none;gap:2px}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters button{padding-inline:4px}
  .atlas-pages{margin-top:7px}
 }
 @media(max-width:640px){
@@ -681,13 +681,13 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .series button{font-size:13px;padding-inline:6px;gap:4px;flex:1}
  .series button:first-of-type{flex:.85}
  .series button span{min-width:20px}
- :is(.ortho,.implant,.prostho).by-area .filters{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-start}
- :is(.ortho,.implant,.prostho).by-area .filters button{flex:auto;padding-inline:3px;font-size:12px}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-start}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters button{flex:auto;padding-inline:3px;font-size:12px}
 }
 @media(max-width:365px){
  .series button{font-size:12px;padding-inline:4px}
  .series{gap:2px}
- :is(.ortho,.implant,.prostho).by-area .filters button{font-size:11px;padding-inline:2px}
+ :is(.ortho,.implant,.prostho,.endo).by-area .filters button{font-size:11px;padding-inline:2px}
  .atlas-pages{font-size:11px}
 }
 
@@ -729,8 +729,8 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .model-page .tray-tabs button{font-size:12px}
 }
 
-:is(.implant,.prostho).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
-:is(.implant,.prostho) .libhead{row-gap:12px;margin-bottom:12px}
+:is(.implant,.prostho,.endo).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
+:is(.implant,.prostho,.endo) .libhead{row-gap:12px;margin-bottom:12px}
 .kit-links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:11px 16px;margin:0 0 16px;border:1px solid #d4e2ff;border-radius:12px;background:linear-gradient(98deg,#eaf2ff,#f5f9ff)}
 .kit-links strong,.kit-links a{display:inline-flex;align-items:center;gap:5px;line-height:1.6;font-size:14px}
 .kit-links strong{color:#243f74}
@@ -756,7 +756,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .kit-links strong{grid-column:1/-1;font-size:13px}
  .kit-links a{font-size:12px;gap:0;min-height:27px}
  .kit-links a .ico{width:12px}
- :is(.implant,.prostho).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
+ :is(.implant,.prostho,.endo).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
  .implant.by-area .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
  .implant.by-area .filters button{padding-inline:0}
 }
@@ -766,3 +766,72 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .implant.by-area .filters button{font-size:11px}
  .tray-page:not(.ortho-page) .tray-tabs button{font-size:12px}
 }
+/* Endodontic tray stages and working-end close-ups */
+.endo-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.endo-steps>*{display:flex;align-items:center;justify-content:center;gap:6px;color:#536984;font-size:13px;line-height:1.5;padding:6px 2px;border-radius:9px;font-weight:530}
+.endo-steps b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;color:#415978;background:#e1e9f6;font-size:12px}
+.endo-steps button:hover{background:#e7efff}
+.endo-steps :is([aria-pressed=true],[aria-current=step]){background:#daeeef;color:#036a70}
+.endo-steps :is([aria-pressed=true],[aria-current=step]) b{background:#087c81;color:white}
+.endo-page .tray-tools .spare-pair{display:flex;align-items:center;justify-content:center;width:100%}
+.endo-page .tray-tools .spare-pair .sprite{width:65%;flex:none;margin-inline:-8%}
+.endo-page .tray-tools .spare-pair .sprite:first-child{transform:translateY(-3%)}
+.endo-page .tray-tools .spare-pair .sprite:last-child{transform:translateY(3%)}
+.endo-page .tray-accessories.top-5{padding-inline:0;gap:2px}
+.endo-page .tray-tools .tray-slot{justify-content:end}
+.endo-page .tray-detail h2{font-size:clamp(17px,1.55vw,22px)}
+.endo-page .tray-close .instrument{height:165px}
+.endo-page .tray-tools.count-4:before{background-size:100% 100%}
+.endo-page .tray-index button{overflow-wrap:anywhere}
+@media(min-width:1160px){
+ .tray-page.endo-page .tray-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tray-page.endo-page .tray-tabs button{padding:10px 9px;gap:6px}
+}
+@media(max-width:1159px){
+ .endo-page .tray-tools:is(.count-13,.count-14,.count-12){grid-template-columns:repeat(7,minmax(0,1fr))}
+ .endo-page .tray-tools.count-12{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .endo-page .tray-tools:is(.count-13,.count-14,.count-12):before{background-size:100% 50%}
+ .endo-page .tray-tools:is(.count-13,.count-14,.count-12) .sprite{height:146px}
+}
+@media(max-width:900px){
+ .series button{padding-inline:7px;gap:5px}
+ .series button i{display:none}
+ .endo-page .tray-close{width:28%}
+ .endo-page .tray-close .instrument{height:105px}
+ .endo-page .tray-detail{gap:10px}
+ .endo-steps{gap:3px;margin-bottom:7px}
+}
+@media(max-width:640px){
+ body .series,body:has(.tray-page) .series{display:grid;grid-template-columns:1.04fr .94fr .94fr .94fr 1.44fr;gap:2px}
+ .series button{min-width:0;gap:4px;padding:1px 2px;line-height:28px;font-size:13px}
+ .series button span{font-size:10px;line-height:17px;min-width:17px}
+ .endo-page .tray-tools.count-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .endo-page .tray-tools.count-7{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .endo-page .tray-tools.count-7:before{background-size:100% 50%}
+ .endo-page .tray-tools:is(.count-13,.count-14,.count-12) .sprite{height:clamp(98px,26vw,140px)}
+ .endo-page .tray-tools:is(.count-6,.count-7,.count-10,.count-12,.count-13,.count-14){row-gap:5px}
+ .endo-steps>*{flex-direction:column;gap:2px;line-height:1.4;font-size:12px;white-space:nowrap}
+ .endo-steps b{height:16px;min-width:16px;font-size:10px}
+ .endo-page .tray-accessories.top-5 .instrument{height:clamp(35px,11.3vw,62px)}
+ .endo-links{grid-template-columns:1fr 1fr}
+ .endo-links a{justify-content:space-between;padding:0 4px}
+ .endo-page .tray-detail h2{font-size:16px}
+ .endo-page .tray-detail p{font-size:13px}
+}
+@media(max-width:410px){
+ .series button{font-size:12px;gap:2px;padding-inline:0}
+ .series button span{min-width:15px}
+ .endo-steps>*{font-size:11px;padding:5px 0}
+}
+@media(max-width:369px){
+ .series button{flex-direction:column;line-height:18px;gap:1px;padding:3px 0 2px}
+ .series button span{line-height:15px;min-width:20px}
+ .endo-steps>*{font-size:10px}
+ .endo-steps{gap:1px}
+ .endo-page .tray-close .instrument{height:80px}
+}
+.endo-grades{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:9px 0 14px;padding:12px 9px;border-radius:10px;font-size:12px;color:#415978;background:#eff6fd}
+.endo-grades span{display:flex;justify-content:space-between;gap:2px}
+.endo-grades b{color:#076f74;font-weight:650;white-space:nowrap}
+@media(max-width:900px){.endo-grades{grid-column:1/-1;margin:3px 0}}
+@media(max-width:389px){.endo-grades{font-size:11px;gap:7px 9px}}

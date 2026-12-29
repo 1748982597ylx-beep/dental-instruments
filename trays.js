@@ -137,15 +137,67 @@ const restorationSources=`<p>按测量、拆冠、桩道预备、抛光与模型
 const implantSources=`<p>参考 Boyd《口腔器械图谱》中译第 5 版第 52、183、262、293–294 页和英文第 6 版 PDF 第 85–86、219、299–300、333–335 页，并对照 Straumann 器械与组件资料。各件的参考资料见三维图鉴。</p>
   <p>上颌窦提升工具包参考 Hiossen 器械目录第 90–95 页（CAS、LAS）和 devemed Mazor 手用器械图册第 6–9 页。内提升按嵴顶入路分组，外提升按侧壁入路分组。剥离器按工作端形态命名，各型号、配件与厂家原装配置有所区别。</p>
   <p>六盘按辨认主题自编，共 56 件、68 题。相同用途的不同规格合并辨认，先导钻和限深环等通用器械沿用图鉴示意。器械位置、大小和色环仅作示意。请勿按练习盘准备临床器械、判断操作顺序或选择匹配组件。</p>`;
+// Composite practice has one question per instrument. Each page owns its
+// positions. The two textbook trays below keep their shared instruments.
+const traySet=(name,top,tools)=>({name,top:top.split(' '),tools:tools.split(' ')});
+const endoPages=[
+  traySet('橡皮障隔离','dam-sheet dam-template dam-frame dam-clamp dental-floss',
+    'dam-punch dam-forceps beavertail endo-shears'),
+  traySet('检查与开髓','pulp-tester bur-block',
+    'oral-mirror endo-explorer endo-lock endo-spoon access-round endo-z broach aspirator air-tip suction-tip'),
+  traySet('测长与预备','endo-ruler file-stop file-stand apex-locator',
+    'k-file h-file k-reamer rotary-file endo-motor gates irrigator'),
+  traySet('干燥与充填','paper-point gutta-point gutta-gun',
+    'spreader plugger glick lentulo heat-pen woodson-fill')
+];
+const endoSets={
+  rootcanal:{name:'根管全套',pages:endoPages},
+  dam:traySet('橡皮障','dam-sheet dam-template dam-frame dam-clamp dental-floss',
+    'dam-punch dam-forceps beavertail endo-shears'),
+  access:traySet('开髓辨认','endo-ruler paper-point bur-block',
+    'oral-mirror endo-explorer endo-lock endo-spoon glick woodson-fill irrigator endo-shears broach k-file aspirator air-tip suction-tip'),
+  shaping:traySet('测长预备','endo-ruler file-stop file-stand apex-locator',
+    'access-round endo-z broach k-file h-file k-reamer rotary-file endo-motor gates irrigator'),
+  obturation:traySet('根管充填','endo-ruler gutta-point paper-point bur-block',
+    'oral-mirror endo-explorer endo-lock endo-spoon spreader plugger glick woodson-fill irrigator endo-shears k-file aspirator air-tip suction-tip'),
+  operative:traySet('牙体充填','section-band section-ring wood-wedge dental-floss',
+    'oral-mirror hook-probe cotton-pliers dentin-spoon matrix-retainer microbrush liner-tool resin-instrument beavertail woodson-fill curing-light finishing-strip')
+};
+const pagesOf=set=>set.pages||[set];
+const pageKeys=p=>p.top.concat(p.tools);
+const setKeys=set=>pagesOf(set).flatMap(pageKeys);
+Object.assign(sets,endoSets);
+const endoItems=ATLAS.find(g=>g.id==='endo')?.items||[];
+const endoIds=endoItems.map(v=>v.id);
+for(const v of endoItems)items[v.id]=[v.name,v.points.join(''),v.en,v.id];
+for(const [old,key] of Object.entries({mirror:'oral-mirror',explorer:'hook-probe',cotton:'cotton-pliers',spoon:'dentin-spoon',
+  woodson:'woodson-fill',floss:'dental-floss',burs:'bur-block',syringe:'aspirator',water:'air-tip',hve:'suction-tip'})){
+  if(items[old]&&endoIds.includes(key))items[old][3]=key;
+}
+const endoTop=new Set(Object.values(endoSets).flatMap(set=>pagesOf(set).flatMap(p=>p.top)));
+const endoSheet='endo-tray.webp?v=8';
+const endoSheetHeight=Math.ceil(endoIds.length/8)*846;
+const endoWidth=k=>endoTop.has(k)||['endo-shears','dam-punch','dam-forceps','curing-light','aspirator'].includes(k)?300:
+  ['oral-mirror','endo-explorer','endo-spoon','spreader','plugger','heat-pen','glick','endo-lock','air-tip','endo-motor'].includes(k)?206:164;
+const endoSources=`<p>开髓盘、根管充填盘对照 Boyd《口腔器械图谱》中译第 5 版第 170、171 页及英文第 6 版 PDF 第 209、210 页。两把锁定镊在同一格，正用和备用合并计分。车针架及车针、各规格的纸尖或牙胶尖分别按一组辨认。剪刀按示例外形绘制。</p>
+  <p>根管全套按隔离、检查与开髓、测长与预备、干燥与充填分四组，同种器械只考一次。补入牙髓电测仪、根尖定位仪、机用镍钛锉及热牙胶器械等，详见各自图鉴。答题自动换盘，学习时可点分组切换。</p>
+  <p>橡皮障及牙体充填按中译本第 84–96、101–114、120–130 页及英文 PDF 第 117–140、149、158–170 页选编。示意图按屏幕调整了比例和摆放。不同器械系统及充填方式分开辨认，分组不表示临床操作顺序或必备物品清单。</p>`;
+
 const valid=id=>Object.hasOwn(sets,id);
-const group=id=>Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
+const group=id=>Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
 const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
   <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
   <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
-const title=id=>sets[id].name+' · 整盘识别';
+const title=id=>(id==='rootcanal'?'根管治疗全套':sets[id].name)+' · 整盘识别';
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
 function draw(k,zoom=false){
+  const row=endoIds.indexOf(k);
+  if(row>=0){
+    const w=zoom?300:endoWidth(k),h=zoom?336:endoTop.has(k)?246:510;
+    const x=row%8*300+(300-w)/2,y=Math.floor(row/8)*846+(zoom?510:(510-h)/2);
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${w} ${h}"><svg overflow="hidden" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="${endoSheet}" width="2400" height="${endoSheetHeight}"/></svg></svg>`;
+  }
   const index=modelIds.indexOf(k);
   if(index>=0){
     const compact=cellHeight(k)<510;
@@ -172,34 +224,37 @@ function draw(k,zoom=false){
 }
 function mount(main,id,go,shuffle,study=false){
   const isOrtho=group(id)==='ortho',isImplant=group(id)==='implant';
-  const set=sets[id],keys=set.top.concat(set.tools);
+  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo';
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
   try{best=Math.min(keys.length,Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0))}catch{}
   const start=(pool=keys,randomize=false)=>{
     const order=k=>randomize?shuffle(k):k.slice();
-    const state={top:order(set.top),bottom:order(set.tools),round:shuffle(pool),randomize,
-      view:'play',look:set.tools[0],index:0,answers:[],hint:false};
+    const pages=pagesOf(set).map(p=>({name:p.name,top:order(p.top),tools:order(p.tools)}));
+    const round=pages.flatMap(p=>shuffle(pageKeys(p).filter(k=>pool.includes(k))));
+    const state={pages,round,randomize,view:'play',look:multi?pages[0].top[0]:pages[0].tools[0],index:0,answers:[],hint:false};
     history.set(id,state);
     return state;
   };
   let state=history.get(id)||start();
   if(study)state.view='study';
-  main.innerHTML=`<section class="tray-page ${isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
+  else if(isEndo)state.view='play';
+  main.innerHTML=`<section class="tray-page ${isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
-      <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${p.tools.length+p.top.length} 题</small></button>`).join('')}</div>
+      <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${setKeys(p).length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
-        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories top-${set.top.length}" style="--cols:${set.top.length}"></div><div class="tray-tools count-${set.tools.length}"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
+        ${multi?'<div class="endo-steps" role="group" aria-label="根管全套分组"></div>':''}
+        <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
         <div class="tray-note"></div>
       </div>
       <div class="tray-task" aria-live="polite" aria-atomic="true"></div>
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      ${id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
       <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
@@ -207,7 +262,8 @@ function mount(main,id,go,shuffle,study=false){
   const root=main.querySelector('.tray-page'),el=s=>root.querySelector(s);
   el('.tray-signature').textContent=document.getElementById('atlas-author').textContent;
   const task=el('.tray-task');
-  const order=()=>state.top.concat(state.bottom);
+  const order=()=>state.pages.flatMap(pageKeys);
+  const pageFor=k=>state.pages.find(p=>pageKeys(p).includes(k))||state.pages[0];
   const position=k=>num(order().indexOf(k)+1);
   const misses=()=>state.round.filter((k,i)=>i<state.answers.length&&state.answers[i]!==k);
   const model=k=>items[k][3]?`<button class="text" data-open="${items[k][3]}">${icon('cube',16)}相关三维模型${icon('next',13)}</button>`:'';
@@ -218,25 +274,52 @@ function mount(main,id,go,shuffle,study=false){
     const count=round.length,t=round[index],a=answers[index],study=view==='study',end=index===count;
     const hits=answers.length-misses().length;
     const lens=state.lens;
+    const page=pageFor(study?look:t||round.at(-1));
+    if(isEndo){
+      const hash='#tray/'+id+(study?'/study':'');
+      if(location.hash!==hash)window.history.replaceState(null,'',hash);
+      document.title=title(id).replace('整盘识别',study?'看图学习':'整盘识别')+' · 口腔器械图鉴';
+    }
+    if(multi){
+      el('.endo-steps').innerHTML=state.pages.map((p,i)=>{
+        const active=p===page;
+        const label=`<b>${i+1}</b>${p.name}`;
+        return study?`<button data-part="${i}" aria-pressed="${active}">${label}</button>`:
+          `<span aria-current="${active?'step':'false'}">${label}</span>`;
+      }).join('');
+    }
     root.classList.toggle('study-tray',study);
     for(const b of root.querySelectorAll('.tray-toggle button'))b.setAttribute('aria-pressed',String(b.dataset.action===view));
     const tile=k=>{
       const status=study?look===k?'picked':'':state.lens===k?'picked':a&&k===t?'hit':a&&a===k?'missed':'';
       const name=position(k)+(study?' '+items[k][0]:status==='hit'?' 正确位置':status==='missed'?' 你的选择':'');
-      return `<button data-slot="${k}" class="tray-slot ${status}" aria-label="位置 ${name}" ${(end||a)&&!study?'disabled':''}>${draw(k)}<b>${status==='hit'?icon('check',13):status==='missed'?icon('close',13):''}${position(k)}</b></button>`;
+      const figure=k==='endo-lock'&&(id==='access'||id==='obturation')?
+        `<span class="spare-pair">${draw(k)}${draw(k)}</span>`:draw(k);
+      return `<button data-slot="${k}" class="tray-slot ${status}" aria-label="位置 ${name}" ${(end||a)&&!study?'disabled':''}>${figure}<b>${status==='hit'?icon('check',13):status==='missed'?icon('close',13):''}${position(k)}</b></button>`;
     };
-    el('.tray-accessories').innerHTML=state.top.map(tile).join('');
-    el('.tray-tools').style.setProperty('--cols',state.bottom.length);
-    el('.tray-tools').innerHTML=state.bottom.map(tile).join('');
+    const fill=(selector,kind,keys)=>{
+      const row=el('.'+selector);
+      row.className=selector+' '+kind+'-'+keys.length;
+      row.style.setProperty('--cols',keys.length);
+      row.innerHTML=keys.map(tile).join('');
+    };
+    fill('tray-accessories','top',page.top);
+    fill('tray-tools','count',page.tools);
     el('.tray-note').innerHTML=`<span>${icon('pointer',16)}${study?'点选器械或下方名称，放大看细节':end?'本轮已结束，可切换到看图学习':a?'绿色为正确位置':state.lens?'点击不同器械，放大观察后再确认':'点击器械或编号作答'}</span><span>${state.randomize?'已打乱位置':'示意摆盘'} · ${keys.length} 项</span>`;
     el('.tray-index').hidden=!study;
     el('.tray-index').innerHTML=study?order().map(k=>`<button data-slot="${k}" aria-pressed="${k===look}"><b>${position(k)}</b>${items[k][0]}</button>`).join(''):'';
     if(study){
-      task.innerHTML=`<div class="tray-nav">${action('previous',icon('prev',17)+'上一项','text')}<span>${position(look)} / ${keys.length}</span>${action('following','下一项'+icon('next',17),'text')}</div>${detail(look)}${action('play',end?'返回成绩':'继续整盘识别','btn primary')}`;
+      task.innerHTML=`<div class="tray-nav">${action('previous',icon('prev',17)+'上一项','text')}<span>${position(look)} / ${keys.length}</span>${action('following','下一项'+icon('next',17),'text')}</div>${detail(look)}${action('play',end?'返回成绩':!answers.length?'开始整盘识别':'继续整盘识别','btn primary')}`;
     }else if(end){
       const bad=misses();
+      const grades=multi?state.pages.map(p=>{
+        const active=pageKeys(p).filter(k=>round.includes(k));
+        const right=active.filter(k=>!bad.includes(k)).length;
+        return active.length?`<span>${p.name} <b>${right} / ${active.length}</b></span>`:'';
+      }).join(''):'';
       task.innerHTML=`<h2>${set.name} · ${count===keys.length?'本轮完成':'错题复习完成'}</h2>
         <div class="grade">${hits}<span> / ${count}</span></div><p>正确率 ${Math.round(100*hits/count)}%　整盘最高 ${best} / ${keys.length}</p>
+        ${grades?`<div class="endo-grades" aria-label="分组成绩">${grades}</div>`:''}
         ${bad.length?action('retry','重练错题（'+bad.length+'）','btn primary'):''}
         ${action('mix','打乱位置再练',bad.length?'btn':'btn primary')}${action('again','原位置再练','text')}
         ${bad.length?`<div class="tray-errors"><h3>需要复习</h3>${bad.map(k=>`<button data-review="${k}">${position(k)}　${items[k][0]}${icon('next',15)}</button>`).join('')}</div>`:''}`;
@@ -257,7 +340,9 @@ function mount(main,id,go,shuffle,study=false){
     const {action,review,tray}=b.dataset;
     const slot=action==='confirm'?state.lens:b.dataset.slot;
     if(tray){if(tray!==id)go('tray/'+tray);return}
-    if(review){state.look=review;state.view='study'}
+    if(b.dataset.part!==undefined){
+      state.look=state.pages[Number(b.dataset.part)].top[0];
+    }else if(review){state.look=review;state.view='study'}
     else if(slot){
       if(state.view==='study')state.look=slot;
       else if(state.lens&&action!=='confirm')state.lens=slot;
@@ -270,12 +355,16 @@ function mount(main,id,go,shuffle,study=false){
       }else return;
     }else switch(action){
       case 'play':case 'study':
+        if(multi&&action==='study'&&state.view==='play'){
+          const currentPage=pageFor(state.round[state.index]||state.round.at(-1));
+          if(pageFor(state.look)!==currentPage)state.look=currentPage.top[0];
+        }
         state.view=action;
         if(action==='play'&&location.hash.endsWith('/study'))window.history.replaceState(null,'','#tray/'+id);
         break;
       case 'previous':case 'following':{
         const list=order();state.look=list[(list.indexOf(state.look)+(action==='previous'?-1:1)+list.length)%list.length];break}
-      case 'lens':state.lens=state.lens?null:state.bottom[0];break;
+      case 'lens':state.lens=state.lens?null:pageFor(state.round[state.index]).tools[0];break;
       case 'hint':state.hint=!state.hint;break;
       case 'next':if(!state.answers[state.index])return;state.index++;state.hint=false;break;
       case 'retry':state=start(misses(),state.randomize);break;
@@ -283,7 +372,7 @@ function mount(main,id,go,shuffle,study=false){
       default:return;
     }
     render();
-    if(innerWidth<=900&&(slot||review||['next','mix','again','retry','play'].includes(action)))root.scrollIntoView({block:'start'});
+    if(innerWidth<=900&&(slot||review||b.dataset.part!==undefined||['next','mix','again','retry','play'].includes(action)))root.scrollIntoView({block:'start'});
     if(e.detail===0){
       const next=el('[data-action=next]')||el('.tray-task [data-action="'+action+'"]')||el('.tray-task button')||el('.tray-slot');
       if(next)next.focus({preventScroll:true});
@@ -291,5 +380,5 @@ function mount(main,id,go,shuffle,study=false){
   });
   render();
 }
-window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{upright,flat,modelIds,landscape,cellHeight}};
+window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
 })();
