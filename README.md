@@ -6,6 +6,12 @@
 
 署名 **呼伦贝尔新羊羊**。全站有 269 道识图题和 23 套摆盘练习（共 374 题）。
 
+[![上颌前牙钳三维图鉴](docs/interface-light.webp)](https://1748982597ylx-beep.github.io/dental-instruments/)
+
+手机上方可选科目，底部可在图鉴学习、器械对比、识图练习和摆盘练习间切换。点右上角的半黑半白圆形按钮，选择浅色、深色或跟随系统。切换外观会保留当前视角、缩放比例和答题进度。
+
+[手机界面](docs/interface-phone.webp) · [深色界面](docs/interface-dark.webp)
+
 ## 口腔颌面外科与拔牙器械
 
 [进入三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/#learn/straight-elevator) · [32 道识图题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/surgery) · [图鉴二维码](docs/qr-surgery.png) · [识图二维码](docs/qr-surgery-quiz.png)
@@ -272,4 +278,4 @@
 7. [endo-catalog.js](endo-catalog.js) 收录牙体牙髓器械及材料的资料和对比组合，[endo.js](endo.js) 建立三维模型。用 `node tests/endo-tray.cjs` 分别渲染整件和工作端，将导出图转成同尺寸的 endo-tray.webp。根管全套同一轮中每项只对应一个分组，备用镊和多种规格的材料合并计分。
 8. [perio-catalog.js](perio-catalog.js) 包含牙周条目、牙面与型号索引及对比说明。[perio.js](perio.js) 定义工作端截面、弯柄和刻度。用 `node tests/perio-tray.cjs` 输出摆盘所用的整件和特写图，按原尺寸转成 perio-tray.webp。与其他科目共用的器械沿用原图。
 9. [surgery-catalog.js](surgery-catalog.js) 收录外科器械和识别要点，[surgery.js](surgery.js) 定义三维模型。用 `node tests/surgery-tray.cjs` 渲染整件与特写，按原尺寸转成 surgery-tray.webp。已有的拔牙钳、检查器械、麻醉注射器和骨锤共用原模型。
-10. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+10. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。`node tests/browser.cjs` 检查学习和练习流程，`node tests/appearance.cjs` 检查触控导航、不同屏宽和外观切换。两项浏览器测试需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

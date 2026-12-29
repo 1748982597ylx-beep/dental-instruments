@@ -61,18 +61,35 @@ function updateStar(id){
   utilities();if(dialog.open&&dialog.dataset.type==='favorites')savedList();
   else notify((was?'已移出收藏夹':'已加入收藏夹')+(stored?'':' · 仅在本次打开时保留'));
 }
+function appearanceMenu(){
+  const choices=[['light','sun','浅色'],['dark','moon','深色'],['auto','appearance','跟随系统']];
+  modal('外观',`<div class="appearance-choices">${choices.map(([id,symbol,label])=>
+    `<button data-appearance="${id}" aria-pressed="${appearance===id}">${icon(symbol,21)}${label}${appearance===id?icon('check',19):''}</button>`).join('')}</div>`,'appearance');
+}
+function setTheme(value,remember=false){
+  applyAppearance(value);
+  if(remember){
+    try{localStorage.setItem('dental-atlas.appearance',appearance)}catch{}
+    dialog.close();
+  }
+  // Redraw only the canvas. Preserve rotation, zoom, and question progress.
+  for(const v of viewers)v.paint(false);
+}
+systemDark.addEventListener('change',()=>{if(appearance==='auto')setTheme('auto')});
+window.addEventListener('storage',e=>{if(e.key==='dental-atlas.appearance')setTheme(e.newValue)});
 function utilities(){
-  $('#utils').innerHTML=`<button data-do="saved" title="我的收藏" aria-label="我的收藏">${icon('star',18)}<span>我的收藏</span>${favorites.size?`<b>${favorites.size}</b>`:''}</button><i></i><button data-do="share" title="分享" aria-label="分享">${icon('share',19)}</button><button data-do="help" title="使用说明" aria-label="使用说明">${icon('help',20)}</button>`;
+  $('#utils').innerHTML=`<button data-do="saved" title="我的收藏" aria-label="我的收藏">${icon('star',20)}<span>我的收藏</span>${favorites.size?`<b>${favorites.size}</b>`:''}</button><button data-do="share" title="分享" aria-label="分享">${icon('share',21)}</button><button data-do="appearance" title="外观" aria-label="外观" aria-haspopup="dialog">${icon('appearance',21)}</button><button data-do="help" title="使用说明" aria-label="使用说明">${icon('help',20)}</button>`;
 }
 function navigation(){
   const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习'],['tray','scan','摆盘练习']];
-  $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,19)}${text}</button>`).join('');
+  $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,20)}<span>${text}</span></button>`).join('');
   const group=groupOf(current);
+  const titles={forceps:'拔牙钳',prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'<i>颌面</i>外科'};
   $('#series').innerHTML=ATLAS.map(g=>{
     const tray=mode==='tray'&&lastTrays[g.id];
     const label=tray?trayLabels[g.id]+'摆盘':g.name;
-    const name=label.replace('口腔','<i>口腔</i>').replace('颌面','<i>颌面</i>').replace(/器械|摆盘/,'<i class="suffix">$&</i>');
-    return `<button data-group="${g.id}" aria-label="${tray?trayLabels[g.id]+'摆盘':g.name}" aria-pressed="${group===g}"><strong>${name}</strong><span>${tray?TrayPractice.count(g.id):g.items.length}</span></button>`;
+    const count=tray?TrayPractice.count(g.id)+' 套':g.items.length+' '+g.unit;
+    return `<button data-group="${g.id}" title="${label} · ${count}" aria-label="${label}" aria-description="${count}" aria-pressed="${group===g}">${icon(g.id,29)}<strong>${titles[g.id]}</strong></button>`;
   }).join('');
   utilities();
 }
@@ -92,6 +109,10 @@ function jump(id,reset=false){
 function clean(){
   for(const v of viewers)v.close();viewers=[];
 }
+function pageTop(){
+  window.scrollTo(0,0);
+  $('#page').scrollTop=0;
+}
 function route(){
   const [page,id,other]=location.hash.slice(1).split('/');
   if(dialog.open)dialog.close();clean();
@@ -106,7 +127,7 @@ function route(){
     navigation();
     document.title=TrayPractice.title(trayId)+' · 口腔器械图鉴';
     TrayPractice.mount(main,trayId,send,shuffle,other==='study');
-    window.scrollTo(0,0);return;
+    pageTop();return;
   }
   const group=mode==='quiz'?(ATLAS.find(g=>g.id===id)||ATLAS[0]):groupOf(find(id)||all[0]);
   if(groupOf(current)!==group){filter='全部';search=''}
@@ -124,7 +145,7 @@ function route(){
   navigation();
   document.title=(mode==='quiz'?'识图练习':mode==='compare'?'器械对比':current.name)+' · 口腔器械图鉴';
   if(mode==='learn')learn();else if(mode==='compare')compare();else practice();
-  window.scrollTo(0,0);
+  pageTop();
 }
 function tags(item){
   return `<div class="tags">${[facet(item),item.type,item.feature].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>`;
@@ -192,15 +213,16 @@ function learn(){
   main.innerHTML=`<article class="study panel">
     <div id="model"></div>
     <div class="info">
-      <div class="title"><h1>${v.name}</h1>${star(v)}</div>
+      <div class="meta">${tags(v)}${star(v)}</div>
+      <div class="title"><h1>${v.name}</h1></div>
       <p class="english" lang="en">${v.en}</p>
-      ${tags(v)}${v.variants?`<div class="variants" role="group" aria-label="器械型号">${v.variants.map((name,i)=>`<button data-variant="${i}" aria-pressed="${alt===!!i}">${name}</button>`).join('')}</div>`:''}${points(v)}${context(v)}
-      <div class="pager"><button data-step="-1" class="btn">${icon('left',18)}上一${g.unit}</button><span id="count" aria-live="polite"></span><button data-step="1" class="btn primary">下一${g.unit}${icon('right',18)}</button></div>
+      ${v.variants?`<div class="variants" role="group" aria-label="器械型号">${v.variants.map((name,i)=>`<button data-variant="${i}" aria-pressed="${alt===!!i}">${name}</button>`).join('')}</div>`:''}${points(v)}${context(v)}
+      <div class="pager"><button data-step="-1" class="btn">${icon('prev',17)}上一${g.unit}</button><span id="count" aria-live="polite"></span><button data-step="1" class="btn primary">下一${g.unit}${icon('next',17)}</button></div>
     </div>
   </article>
   <section class="library ${g.id} ${v.use?'by-area':''}"><div class="libhead">
-      <div class="libtitle"><h2>${g.name.replace('口腔','')}图鉴</h2><span class="total"></span></div>
-      <div class="filters">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
+      <div class="libtitle"><h2>${g.name.replace('口腔','')}图鉴</h2><span class="total" aria-live="polite"></span></div>
+      <div class="filters" role="group" aria-label="筛选器械">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
       <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
     </div>${lessons(g)}<div class="grid" id="cards"></div>
   </section>`;
@@ -223,7 +245,7 @@ function list(){
     return text.some(s=>s&&norm(s).includes(q));
   });
   $$('.filters button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===filter));
-  $('.total').textContent=subset.length;
+  $('.total').textContent=subset.length+' '+g.unit;
   const pos=subset.indexOf(current),paging=pos>=0&&subset.length>1?subset:g.items;
   $('#count').innerHTML=`<strong>${pad(paging.indexOf(current)+1)}</strong><i>/</i>${pad(paging.length)}`;
   $('#cards').innerHTML=subset.length?subset.map(it=>`
@@ -351,7 +373,7 @@ function start(pool,name){
   if(!pool.length)return;
   if(dialog.open)dialog.close();newQuiz(pool,name);
   const dest=quizPath(groupOf(current),name);
-  if(mode!=='quiz'||location.hash!=='#'+dest)send(dest);else{practice();scrollTo(0,0)}
+  if(mode!=='quiz'||location.hash!=='#'+dest)send(dest);else{practice();pageTop()}
 }
 function sourcesFor(id){
   return Object.values(ATLAS.find(g=>g.id===id).sources)
@@ -423,7 +445,7 @@ async function copy(){
   if(ok){dialog.close();notify('已复制学习页链接')}else{input.select();$('.sharebox button').textContent='链接已选中，请手动复制'}
 }
 const actions={
-  saved:()=>savedList(),review:()=>savedList(true),share,copy,help,range:ranges,
+  appearance:appearanceMenu,saved:()=>savedList(),review:()=>savedList(true),share,copy,help,range:ranges,
   close:()=>dialog.close(),
   clear(){search='';filter='全部';$('.search input').value='';list()},
   sync(){sync=!sync;$('.sync').setAttribute('aria-pressed',sync);if(sync)viewers[1].sync(viewers[0],'transform')},
@@ -433,13 +455,14 @@ const actions={
     b.innerHTML=icon('bulb',17)+(q.clue?'收起提示':'给我提示');
     $('.feedback p').hidden=!q.clue;
   },
-  continue(){quiz.index++;practice();scrollTo(0,0)},
+  continue(){quiz.index++;practice();pageTop()},
   retry(){start(quiz.round.filter(q=>q.item!==q.answer).map(q=>q.item),'本轮错题')},
   again(){start(quiz.pool,quiz.scope)}
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   const d=b.dataset;
+  if(d.appearance)setTheme(d.appearance,true);
   if(d.do)actions[d.do]?.();
   if(d.group)switchSeries(d.group);
   if(d.mode)gotoMode(d.mode);

@@ -3,16 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="自由旋转 32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、56 件口腔种植器械及组件、34 件正畸器械及附件、41 件口腔修复器械与 14 把成人拔牙钳，查看上颌窦提升工具包、桩道预备器械与工作端特写，比较易混器械，练习单件识图和普通拔牙、阻生智齿拔除、龈上洁治、龈下刮治、根管治疗全套、种植、正畸、冠桥整盘辨认。">
 <title>口腔器械图鉴 · 口腔颌面外科器械、牙周器械、牙体牙髓器械、种植器械、正畸器械、修复器械与拔牙钳</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="icon" href="mark.svg?v=11" type="image/svg+xml">
+<script>
+  // Set the surface before the first paint, including in the offline copy.
+  let appearance='auto';
+  try { appearance=localStorage.getItem('dental-atlas.appearance')||'auto' } catch {}
+  const systemDark=matchMedia('(prefers-color-scheme: dark)');
+  function applyAppearance(value) {
+    appearance=['light','dark'].includes(value)?value:'auto';
+    const dark=appearance==='dark'||(appearance==='auto'&&systemDark.matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    document.querySelector('meta[name=theme-color]').content=dark?'#111113':'#ffffff';
+  }
+  applyAppearance(appearance);
+</script>
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
+<div id="page">
 <header class="site-header">
   <div class="wrap head">
-    <a class="brand" href="#learn/upper-anterior" aria-label="口腔器械图鉴首页"><img src="mark.svg" alt="" width="38" height="38"><span>口腔器械图鉴<small id="atlas-author">呼伦贝尔新羊羊</small></span></a>
+    <a class="brand" href="#learn/upper-anterior" aria-label="口腔器械图鉴首页"><img src="mark.svg?v=11" alt="" width="38" height="38"><span>口腔器械图鉴<small id="atlas-author">呼伦贝尔新羊羊</small></span></a>
     <nav id="nav" aria-label="学习模式"></nav>
     <div class="utils" id="utils"></div>
   </div>
@@ -21,6 +35,7 @@
 <main class="wrap" id="main"></main>
 <noscript>请启用 JavaScript 以使用三维图鉴和识图练习。</noscript>
 <footer class="wrap" id="foot"></footer>
+</div>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div class="notice" id="notice" role="status"></div>
 <script defer src="vendor/qrcode.js"></script>
@@ -40,9 +55,9 @@
 <script defer src="perio.js?v=9"></script>
 <script defer src="surgery.js?v=10"></script>
 <script defer src="studio.js?v=4"></script>
-<script defer src="graphics.js"></script>
-<script defer src="viewer.js?v=5"></script>
+<script defer src="graphics.js?v=11"></script>
+<script defer src="viewer.js?v=11"></script>
 <script defer src="trays.js?v=10"></script>
-<script defer src="app.js?v=10"></script>
+<script defer src="app.js?v=11"></script>
 </body>
 </html>

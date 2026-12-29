@@ -31,8 +31,8 @@ class Viewer {
       </div>
       ${quiz||small?'':`<button class="toggle" data-tool="labels" aria-pressed="${this.showLabels}"><span>结构标注</span><i></i></button>`}
       <div class="expand">${button('expand')}</div>
-      <div class="zoom">${button('plus')}${button('minus')}${button('reset')}</div>
-      <div class="presets">${viewButtons(series.id==='forceps'&&(quiz||small||item.side),series)}</div>
+      <div class="zoom" role="group" aria-label="缩放和复位">${button('plus')}${button('minus')}${button('reset')}</div>
+      <div class="presets" role="group" aria-label="选择视角">${viewButtons(series.id==='forceps'&&(quiz||small||item.side),series)}</div>
       <div class="hint">${icon('rotate',18)}<span>拖动旋转</span></div>`;
     this.stage=root.querySelector('.stage');this.canvas=root.querySelector('canvas');
     this.svg=root.querySelector('.leaders');this.labels=root.querySelector('.labels');
@@ -173,14 +173,16 @@ class Viewer {
   // Keep the credit in screen coordinates, including in fullscreen and canvas captures.
   sign(width,height){
     const el=this.canvas,ctx=el.getContext('2d'),button=this.expand;
-    const size=width<240?11:limit(round(width/48),12,16);
+    const size=width<270?10:limit(round(width/56),12,14);
     const x=button.offsetLeft-(width<240?8:14),y=button.offsetTop+button.offsetHeight/2;
     ctx.save();
     ctx.setTransform(el.width/width,0,0,el.height/height,0,0);
     ctx.font='550 '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.letterSpacing='.09em';
     ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineJoin='round';
-    ctx.lineWidth=2.5;ctx.strokeStyle='rgba(251,253,255,.9)';ctx.fillStyle='rgba(55,83,127,.76)';
+    const dark=document.documentElement.dataset.theme==='dark';
+    ctx.lineWidth=2;ctx.strokeStyle=dark?'rgba(30,32,37,.85)':'rgba(250,251,253,.78)';
+    ctx.fillStyle=dark?'#c2c6ce':'#70747c';
     ctx.strokeText(this.author,x,y);
     ctx.fillText(this.author,x,y);
     this.signatureLeft=x-ctx.measureText(this.author).width-this.stage.offsetLeft;
