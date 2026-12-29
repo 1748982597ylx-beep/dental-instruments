@@ -11,6 +11,7 @@ const paths={
   endo:'<path d="M12 4c-4-2.1-8.8-2-8.8 3.2 0 2.7 1.7 4.5 2.1 7.2.5 3.6 1.5 6.6 2.9 6.6 2.4 0 1.4-8 3.8-8s1.4 8 3.8 8c1.4 0 2.4-3 2.9-6.6.4-2.7 2.1-4.5 2.1-7.2C20.8 2 16 1.9 12 4Z"/><path d="M8.2 7.5Q12 10 15.8 7.5M7.6 10.4l.8 2.1m8-2.1-.8 2.1M12 8.9V13"/>',
   perio:'<path d="M4 15Q7 11 12 13T21 11v8.8H3v-4M6 12C3 6 5 2 9 3l3 .9 3-.9c4-1 6 2 4 7M8 16.5h1m4.5.2h1"/><path d="m1.5 4 2.1 6.1L4 12"/>',
   surgery:'<path d="m8.7 12.1 8.7-9.2a2.4 2.4 0 0 1 3.5 3.3l-8.8 9.3zM8.7 12.1l-3.1 3.3-3.4 6.4 5.9-2.3 4-4m-5.7 2.2 3.7-4.1m1.3-4.2 3.4 3.3m-1.6-5.1 3.3 3.2"/>',
+  pediatric:'<path d="M12 5.1C8.9 3.4 5.4 3.3 4 6.4c-1.6 3.6 1.3 6.6 1.9 9.7.6 2.9 1.6 4.8 3 4.8 1.9 0 1.4-5.3 3.1-5.3s1.2 5.3 3.1 5.3c1.4 0 2.4-1.9 3-4.8.6-3.1 3.5-6.1 1.9-9.7-1.4-3.1-4.9-3-8-1.3Z"/><path d="M9.5 11.4q2.5 2.5 5 0M9 8.2v1m6-1v1"/>',
   appearance:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3v18a9 9 0 0 0 0-18Z"/>',
   sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 1v2.6M12 20.4V23M1 12h2.6M20.4 12H23M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9m0-15.6-1.9 1.9M6.1 17.9l-1.9 1.9"/>',
   moon:'<path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/>',
@@ -56,14 +57,15 @@ const shapes=[
 ];
 window.dentition=item=>{
   if(!item.jaw)return '';
-  const upper=item.jaw==='上颌',a=upper?1:4,b=upper?2:3;
-  const teeth=Array.from({length:16},(_,i)=>i<8?a*10+8-i:b*10+i-7);
-  return `<section class="region"><h3>${icon('tooth')}对应牙位<span>${item.region}</span></h3>
-  <div class="arch" role="img" aria-label="${item.jaw}牙位，${item.teeth.join('、')||'根钳不限定某一牙位'}" title="按面对患者的方向排列，左边为患者右侧">
+  const upper=item.jaw==='上颌',shift=item.primary?4:0,n=item.primary?5:8;
+  const a=(upper?1:4)+shift,b=(upper?2:3)+shift;
+  const teeth=Array.from({length:n*2},(_,i)=>i<n?a*10+n-i:b*10+i-n+1);
+  return `<section class="region"><h3>${icon('tooth')}${item.primary?'乳牙牙位':'对应牙位'}<span>${item.region}</span></h3>
+  <div class="arch${item.primary?' primary-arch':''}" role="img" aria-label="${item.jaw}牙位，${item.teeth.join('、')||'根钳不限定某一牙位'}" title="按面对患者的方向排列，左边为患者右侧">
     ${teeth.map(n=>{
-      const t=n%10,wide=t>5;
+      const t=n%10,wide=t>(item.primary?3:5);
       const path=!upper&&wide?'M2 23Q1 3 4 5L9 16Q14 3 15 6L16 23V30Q13 33 9 31Q6 33 2 30Z':
-        !upper&&t===4?shapes[4]:shapes[t-1];
+        item.primary&&wide?shapes[t+1]:!upper&&t===4?shapes[4]:shapes[t-1];
       const active=item.teeth.includes(n);
       return `<span class="${active?'lit':''}"><svg viewBox="0 0 18 35" aria-hidden="true"><g transform="${upper?'':'translate(0 35) scale(1 -1)'}"><path d="${path}"/><path d="M${wide?2:4} 22Q9 20 ${wide?16:14} 22" fill="none"/></g></svg>${n}</span>`;
     }).join('')}

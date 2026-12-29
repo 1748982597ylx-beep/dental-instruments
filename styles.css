@@ -97,7 +97,7 @@ nav [aria-current] .ico{color:var(--blue);stroke-width:2}
   .brand{font-size:18px;gap:7px}.brand img{width:36px;height:36px}
   .utils{gap:0}.utils button{min-width:40px}
   nav{justify-self:center}nav button{padding-inline:13px}
-  nav .ico{display:none}.series{gap:1.8vw}
+  nav .ico{display:none}.series{gap:1.55vw}
   .series button{min-height:76px}.series strong,.series i{font-size:13px}
   #main{margin-top:18px}
 }
@@ -119,9 +119,9 @@ nav [aria-current] .ico{color:var(--blue);stroke-width:2}
   nav button[aria-current]{background:var(--soft);color:var(--blue);box-shadow:none}
   nav .ico{display:block;width:23px;height:23px}
   body.viewing nav{visibility:hidden}
-  .series{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.5fr 1fr 1fr;gap:0;width:calc(100% - 18px);padding:0;max-width:590px}
+  .series{display:grid;grid-template-columns:1.23fr 1fr 1fr 1fr 1.55fr 1fr 1fr 1fr;gap:0;width:calc(100% - 18px);padding:0;max-width:590px}
   .series button{width:100%;gap:5px;min-height:62px;padding:5px 0 11px}
-  .series strong{font-size:clamp(12px,3.3vw,14px)}.series i{display:none}
+  .series strong{font-size:clamp(12px,3.26vw,14px)}.series i{display:none}
   .series .ico{height:24px;width:24px;stroke-width:1.5}
   #main{margin-top:11px}
 }
@@ -266,8 +266,21 @@ h3 .ico{color:var(--blue)}
 .region h3 span{margin-left:auto;color:var(--muted);font-size:14px;letter-spacing:0;font-weight:450}
 .arch{gap:2px;justify-content:space-between;margin:15px auto 0;max-width:480px}
 .arch span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:11px;line-height:1.15;font-variant-numeric:tabular-nums;position:relative}
-.arch span:nth-child(8){margin-right:9px}
-.arch span:nth-child(8):after{content:'';position:absolute;right:-6px;top:1px;height:calc(100% - 1px);border-left:1px dashed var(--root)}
+.arch:not(.primary-arch) span:nth-child(8),.primary-arch span:nth-child(5){margin-right:9px}
+.arch:not(.primary-arch) span:nth-child(8):after,.primary-arch span:nth-child(5):after{content:'';position:absolute;right:-6px;top:1px;height:calc(100% - 1px);border-left:1px dashed var(--root)}
+.primary-arch{max-width:386px;margin:10px 0 0}
+.tags .atlas-pages{margin:0;gap:0;font-size:inherit}
+.tags .quick{margin-left:15px;font-weight:550;font-size:inherit}
+.pediatric-page .beak-toggle{display:flex;margin:0 auto 10px;font-size:14px;min-height:30px}
+.pediatric-page .beak-toggle[hidden]{display:none}
+.pediatric-page.show-beaks .tray-tools:before{display:none}
+.pediatric-page.show-beaks .tray-tools .tray-slot{justify-content:center;gap:8px}
+.pediatric-page.show-beaks .tray-tools .sprite{height:clamp(102px,11vw,166px);border-radius:14px}
+@media(max-width:640px){
+  .pediatric-page .beak-toggle{margin-bottom:5px;font-size:13px}
+  .tags .quick{margin-left:10px;min-height:23px;position:relative}
+  .tags .quick:after{content:'';position:absolute;inset:-6px 0}
+}
 .arch svg{display:block;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;height:35px;width:100%;fill:var(--tooth);stroke:var(--root)}
 .arch .lit{color:var(--blue);font-weight:660}
 .arch .lit svg{stroke:var(--blue);fill:var(--lit)}
@@ -451,7 +464,7 @@ progress::-moz-progress-bar{background:var(--action)}
   .pickrow{padding:6px 10px;gap:2px}.pick select{font-size:15px;padding-right:18px}
   .pick svg{width:15px}.pickrow .star{width:30px}.pickrow .star .ico{width:17px}
   .pairtext .arch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:9px}
-  .pairtext .arch span:nth-child(8){margin:0}.pairtext .arch span:nth-child(8):after{content:none}
+  .pairtext .arch span:nth-child(8){margin:0}.pairtext .arch:not(.primary-arch) span:nth-child(8):after,.primary-arch span:nth-child(5):after{content:none}
   .pairtext .region h3{flex-wrap:wrap}.pairtext .region h3 span{width:100%}
   .difference{padding:16px;font-size:14px;margin-top:14px;gap:9px}
   .suggestions h2{font-size:21px}.suggestions>div{gap:8px}
@@ -858,7 +871,7 @@ dialog[data-type=appearance] .modal-body{padding:10px}
  .perio-page .tray-detail .instrument{height:88px}
 }
 
-/* Maxillofacial surgery: two atlas groups and a clearly marked supplement. */
+/* Three-part trays for maxillofacial surgery and pediatric dentistry. */
 .surgery-page .endo-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .surgery-page .case-note{margin:0 0 7px;text-align:center;color:var(--muted);font-size:13px}
 .surgery-page .endo-grades{grid-template-columns:1fr}
@@ -903,6 +916,15 @@ dialog[data-type=appearance] .modal-body{padding:10px}
   .card:not([aria-pressed=true]):hover{box-shadow:0 8px 22px #15182113}
   .kit-links a:hover,.text:hover,.atlas-pages a:hover{text-decoration:underline;text-underline-offset:3px}
   .star:hover{color:#df8903}
+}
+@media(max-width:640px){
+  .pediatric-page:not(.show-beaks) .tray-tools.count-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pediatric-page:not(.show-beaks) .tray-tools.count-6:before{background-size:100% 100%}
+  .pediatric-page:not(.show-beaks) .tray-tools.count-6 .sprite{height:clamp(109px,32vw,166px)}
+  .pediatric-page.show-beaks .tray-tools.count-6 .sprite{height:clamp(67px,19vw,93px)}
+  .pediatric-page .tray-accessories.top-4 .tray-slot{flex-direction:column}
+  .pediatric-page .tray-accessories.top-4 .instrument{max-width:94%;height:clamp(38px,12vw,61px)}
+  .pediatric-page .tray-tools.count-4 .sprite{height:clamp(116px,32vw,155px)}
 }
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--paper);--pin:var(--paper)}}
 @media(prefers-contrast:more){:root{--muted:var(--text);--edge:var(--ink);--glass:var(--paper)}.btn,.card,.presets,.search{outline:var(--line)}}

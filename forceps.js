@@ -35,7 +35,7 @@ const profiles = {
 };
 function make(item) {
   const {shape,side}=item;
-  const [length,width,gap,rise,start,end,radius,lead]=profiles[shape];
+  const [length,width,gap,rise,start,end,radius,lead]=item.profile||profiles[shape];
   const lower=!!radius, root=shape==='root'||shape==='lowRoot', horn=shape==='lowHorn';
   const vertices=[],faces=[],parts=[];
   function grid(rows,n,point,closed=true){
@@ -70,7 +70,8 @@ function make(item) {
   ];
   function grip(t,s){
     const [mid,w,h]=curve(handle,t);
-    const k=s===1?1:.966;
+    // Short pediatric grips retain the full joint and use independent beak profiles.
+    const k=(s===1?1:.966)*(item.gripScale||1);
     return [-t*k,s*(mid-(s===1?1.45:-1.1)*smooth((t-81)/50)),gripHeight(-t*k),w,h];
   }
   for (const sign of [-1,1]) {
@@ -125,7 +126,7 @@ function make(item) {
     const w0=width*(shape==='molar'&&sign!==side?.85:1);
     const uEnd=length, t=(u-3)/(length-3), flare=smooth(t*1.62),tighten=smooth((t-.55)/.48);
     // Each contour of a triangular projection or split beak ends at a different station.
-    const tip=point?6.65*(1-sqrt(.009+v*v))-.6:fork?2.1-5.95*(1-sqrt(.003+v*v)):hook?1.1:1.3-2.15*v*v;
+    const tip=point?(item.primary?3.9:6.65)*(1-sqrt(.009+v*v))-.6:fork?2.1-5.95*(1-sqrt(.003+v*v)):hook?1.1:1.3-2.15*v*v;
     const k=u+tip*smooth((t-.70)/.30);
     const [x,z,tx,tz]=frame(k);
     let h=mix(4.35,w0,smooth(t*1.23))+.36*sin(PI*t);

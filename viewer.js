@@ -238,6 +238,12 @@ class Viewer {
           if(dx<half+14&&dy<gap)continue;
           if(placed.some(([a,b,r])=>Math.abs(a-tx)<half+r+10&&Math.abs(b-ty)<gap))continue;
           let cost=dist*6+Math.abs(dx-rx)*.11+Math.abs(dy-ry*.75)*.09;
+          // Keep the short head and the hinge of primary forceps apart.
+          if(this.item.primary&&view==='iso'&&!this.moved){
+            if(i===1&&ty>y)cost+=55;
+            if(i===0&&ty<y)cost+=42;
+            if(i===1&&tx<x)cost+=12;
+          }
           if(dx<half+10)cost+=13;
           if(tx>x!==x>w/2)cost+=5;
           if(tx>w-half-48&&ty>h-90)cost+=35;

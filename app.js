@@ -9,8 +9,8 @@ const groupOf=item=>ATLAS.find(g=>g.items.includes(item));
 const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let trayId='prep',alt=false;
-const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra',surgery:'extraction'};
-const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'颌面外科'};
+const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra',surgery:'extraction',pediatric:'primary'};
+const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'颌面外科',pediatric:'儿牙'};
 let filter='全部',search='',subset=[],stored=true;
 const facet=item=>item.area||item.jaw;
 const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
@@ -21,7 +21,8 @@ const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression',
   '骨与软组织':'augmentation','窦内提升':'crestal','窦外提升':'lateral','桩道预备':'post',
   '检查辅助':'exam','橡皮障':'dam','开髓探查':'access','测长预备':'shaping','根管充填':'obturation','牙体充填':'operative',
   '牙周检查':'probes','手用洁治':'scalers','通用刮治':'universal','分区刮治':'gracey','超声抛光':'power','外科维护':'surgery',
-  '牙挺与分离':'elevators','牵开与吸引':'retraction','骨与牙槽窝':'bone','切开与缝合':'suture','外科手机与车针':'rotary'};
+  '牙挺与分离':'elevators','牵开与吸引':'retraction','骨与牙槽窝':'bone','切开与缝合':'suture','外科手机与车针':'rotary',
+  '乳牙钳':'forceps','麻醉与敷料':'supplies','隔湿辅助':'isolation','窝沟封闭':'sealant','涂氟与预成冠':'prevention','间隙保持':'space'};
 function quizPath(group,scope='全部'){
   const part=topicCodes[scope];
   if(group===ATLAS[0]&&!part)return 'quiz';
@@ -84,7 +85,7 @@ function navigation(){
   const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习'],['tray','scan','摆盘练习']];
   $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,20)}<span>${text}</span></button>`).join('');
   const group=groupOf(current);
-  const titles={forceps:'拔牙钳',prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'<i>颌面</i>外科'};
+  const titles={forceps:'拔牙钳',prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'<i>颌面</i>外科',pediatric:'儿牙'};
   $('#series').innerHTML=ATLAS.map(g=>{
     const tray=mode==='tray'&&lastTrays[g.id];
     const label=tray?trayLabels[g.id]+'摆盘':g.name;
@@ -148,13 +149,16 @@ function route(){
   pageTop();
 }
 function tags(item){
+  if(item.primary)return `<div class="tags">
+    <span>${item.area}</span><span class="atlas-pages"><a href="${item.source[1]}" target="_blank" rel="noopener" title="${item.source[0]}">${item.code} 型示例 ↗</a></span>
+    ${mode==='learn'?`<button class="text quick" data-duo="${item.id}/${item.pair}">${icon('compare',15)}上下颌对比</button>`:''}</div>`;
   return `<div class="tags">${[facet(item),item.type,item.feature].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>`;
 }
 function points(v){
   return `<section class="points"><h3>${icon('scan')}识别要点</h3><ul>${v.points.map(p=>`<li>${p}</li>`).join('')}</ul></section>`;
 }
 function context(v,compare=false){
-  if(!v.use)return dentition(v);
+  if(!v.use||v.primary)return dentition(v);
   return `<section class="usage"><h3>${icon('book')}主要用途</h3><p>${v.use}</p>
     ${v.eng&&!compare?`<div class="atlas-pages">${icon('book',14)}图谱　${v.cn?'中译 5 版 p.'+v.cn+'　':''}英文 6 版 PDF p.${v.eng}</div>`:''}
     ${v.source&&!compare?`<div class="atlas-pages">${icon('book',14)}<a target="_blank" rel="noopener" href="${v.source[1]}">参考资料 · ${v.source[0]} ↗</a></div>`:''}
@@ -162,6 +166,17 @@ function context(v,compare=false){
   </section>`;
 }
 function lessons(group){
+  if(group.id==='pediatric')return `<div class="kit-links endo-links" aria-label="儿童口腔科专题">
+      <strong>${icon('book',17)}儿牙器械识别</strong>
+      <a href="#tray/primary/study">乳牙拔除 · 看图${icon('next',14)}</a>
+      <a href="#tray/primary">拔除练习 · 20 题${icon('next',14)}</a>
+      <a href="#tray/sealant/study">窝沟封闭 · 看图${icon('next',14)}</a>
+      <a href="#tray/sealant">封闭练习 · 24 题${icon('next',14)}</a></div>
+    <details class="gracey-index pediatric-index">
+      <summary>按乳牙牙位和钳型查找</summary>
+      <div>${['上颌','下颌'].map(jaw=>`<div><span>${jaw}</span>${group.items.filter(it=>it.jaw===jaw).map(it=>
+        `<button data-open="${it.id}" aria-pressed="${it===current}">${it.code} · ${it.name.slice(2)}</button>`).join('')}</div>`).join('')}</div>
+      <p>面对患者，画面左侧为患者右侧。输入 54 或 75 等乳牙编号，可以查到图中对应的钳型。型号随厂家而异。<a href="#compare/pedo-150s/pedo-151s">对比两把通用钳${icon('next',14)}</a></p></details>`;
   if(group.id==='surgery')return `<div class="kit-links endo-links" aria-label="口腔颌面外科专题">
       <strong>${icon('book',17)}拔牙器械识别</strong>
       <a href="#tray/extraction/study">普通拔牙 · 看图${icon('next',14)}</a>
@@ -209,7 +224,7 @@ function lessons(group){
 }
 function learn(){
   const v=current,g=groupOf(v);
-  const placeholder=v.use?'搜索器械、别名或用途':'搜索器械名称或牙位';
+  const placeholder=g.id==='pediatric'?'搜索名称、型号或乳牙牙位':v.use?'搜索器械、别名或用途':'搜索器械名称或牙位';
   main.innerHTML=`<article class="study panel">
     <div id="model"></div>
     <div class="info">
@@ -221,7 +236,7 @@ function learn(){
     </div>
   </article>
   <section class="library ${g.id} ${v.use?'by-area':''}"><div class="libhead">
-      <div class="libtitle"><h2>${g.name.replace('口腔','')}图鉴</h2><span class="total" aria-live="polite"></span></div>
+      <div class="libtitle"><h2>${g.id==='pediatric'?g.name:g.name.replace('口腔','')}图鉴</h2><span class="total" aria-live="polite"></span></div>
       <div class="filters" role="group" aria-label="筛选器械">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
       <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
     </div>${lessons(g)}<div class="grid" id="cards"></div>
@@ -386,16 +401,20 @@ function help(){
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
     <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作、数字化和桩道预备筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
     <h3>摆盘练习</h3>
+    <p>儿牙有乳牙拔除和窝沟封闭两套练习。乳牙拔除是自编辨认组合，最后一组比较 6 种乳牙钳。窝沟封闭前两组为图谱 16 项，另有 8 项补充。两套均可分组看图、查看局部特写和重练错题。</p>
     <p>颌面外科有普通拔牙和阻生智齿拔除两套练习，前两组保留图谱示例，末组为补充题。点「看图学习」可切换分组，点「放大观察」可先看局部再确认答案。图中的弯向标记不指患者牙位。</p>
     <p>牙周有龈上洁治和龈下刮治两套，每套分两组连续答题，单独保存最高分。点「看图学习」可分组查器械，点「放大观察」可看工作端。牙周图鉴中还能按牙面查 Gracey 型号。</p>
     <p>牙体牙髓有六套练习。根管全套按隔离、检查与开髓、测长与预备、干燥与充填四组自动换盘。看图学习时点分组即可跳转，答题时可先点「放大观察」再选器械，确认编号后计分。开髓盘、充填盘还可分别按图谱练习。</p>
     <p>正畸图鉴包括弓丝钳、分牙带环、托槽粘接、结扎、拆除和矫治附件。切换到正畸分类再选「摆盘练习」，可以选择正畸分牙、托槽粘接、弓丝结扎及带环托槽拆除。</p>
     <p>种植图鉴分为设备导向、备洞器械、测量维护、连接驱动、种植组件、印模转移、骨与软组织、窦内提升和窦外提升。点「上颌窦提升工具包」下的内提升或外提升，可按编号看图学习。手用器械与机用工具按辨认目的组合，名称和配置可能因系统而异。</p>
-    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。二十三套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
+    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。二十五套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
     <h3>牙位和编号</h3>
-    <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
+    <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。乳牙用 5、6、7、8 表示右上、左上、左下、右下，第二位从中线向后数 1 至 5。儿牙中搜索 54 可查右上第一乳磨牙的示例钳型。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版共 269 件，包括 32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <p>本版共 297 件，包括 28 件儿童口腔科器械、材料及装置、32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <h3>儿童口腔科器械</h3><ul>
+      <li>对照 Boyd《口腔器械图谱》中译第 5 版第 21、23、30、35、126、198–199、206、295 页及英文第 6 版 PDF 第 49、51、59、65、81–82、165–166、231–233、240、335–336 页。乳牙钳按类别简化，牙位图用于理解分类。外观相似的材料请以实物标签为准。</li>
+      <li>补充参考${sourcesFor('pediatric')}。</li></ul>
     <h3>口腔颌面外科器械</h3><ul>
       <li>对照 Boyd《口腔器械图谱》中译第 5 版第 36、52、246–259、272–297 页及英文第 6 版 PDF 第 66–67、85–86、281–298、308–337 页。前两组为图谱原盘分组，末组为补充练习。图谱原盘中的 16 号钳与第三磨牙钳分开学习。</li>
       <li>补充参考${sourcesFor('surgery')}。模型用于识别，具体型号请查实物标识。</li></ul>
