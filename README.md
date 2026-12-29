@@ -2,9 +2,38 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-现有 **197 件器械、材料及组件**，包括 **52 件牙体牙髓器械及材料**、 **56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **237 件器械、材料及组件**，包括 **40 件牙周器械及材料**、**52 件牙体牙髓器械及材料**、**56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
 
-署名 **呼伦贝尔新羊羊**。全站有 197 道识图题和 19 套摆盘练习（共 278 题）。
+署名 **呼伦贝尔新羊羊**。全站有 237 道识图题和 21 套摆盘练习（共 318 题）。
+
+## 牙周器械与两套整盘识别
+
+[打开牙周图鉴](https://1748982597ylx-beep.github.io/dental-instruments/#learn/williams) · [单件识图 40 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio) · [探针刻度对比](https://1748982597ylx-beep.github.io/dental-instruments/#compare/williams/unc15) · [镰尖与圆趾](https://1748982597ylx-beep.github.io/dental-instruments/#compare/sickle-204/columbia)
+
+| 整套练习 | 看图学习 | 第一组 | 第二组 | 手机扫码 |
+| --- | --- | --- | --- | --- |
+| [龈上洁治 · 18 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/supra) | [洁治学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/supra/study) | 检查与手用 9 项 | 超声与抛光 9 项 | [练习](docs/qr-supra.png) · [学习](docs/qr-supra-study.png) |
+| [龈下刮治 · 22 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/sub) | [刮治学习盘](https://1748982597ylx-beep.github.io/dental-instruments/#tray/sub/study) | 根面平整盘 12 项 | 扩展器械 10 项 | [练习](docs/qr-sub.png) · [学习](docs/qr-sub-study.png) |
+
+[![龈上洁治中的手用器械](docs/perio-supra.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/supra/study)
+[![龈下刮治中的根面平整盘](docs/perio-sub.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/sub/study)
+
+「看图学习」可选分组，点器械或编号查看中英文名称、特写和三维模型。「整盘识别」按组出题，答完一组自动换盘。点「放大观察」可先看工作端，再确认编号。两套分别记录最高分，答完可查看各组得分、重练错题或打乱位置。
+
+龈上洁治按辨认主题另编，参考口腔卫生保健器械、超声工作尖和抛光附件等图例。龈下刮治第一组依据 Boyd 图谱的 Root Planing 盘。中译本中文图注多列了一件弯镰型洁治器，图中只有五把双头刮治器，按两版实物图及英文清单保留 12 项，牙周探针以 UNC-15 示意。第二组补入根分叉探针、牙石探针、牙周锉、通用刮治器和超声器械等。每把双头器械计一题。器械盘只用于学习辨认，分组和位置不代表临床备物要求或操作次序。
+
+| 牙周专题 | 收录的器械与材料 | 识图练习 |
+| --- | --- | ---: |
+| 牙周检查 | Williams、UNC-15、WHO、Nabers、ODU 11/12、弱吸管 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/probes) |
+| 手用洁治 | 直镰形、前牙弯镰形、后牙镰形、邻面和颊舌面锄形洁治器、牙周锉 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/scalers) |
+| 通用刮治 | Columbia、Langer、Barnhart | [3 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/universal) |
+| 分区刮治 | 9 种标准 Gracey、加长型和迷你型 11/12 | [11 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/gracey) |
+| 超声抛光 | 超声洁治机、龈上型、龈下型与根分叉型工作尖、喷砂洁牙机、橡皮抛光杯、牙面抛光刷和抛光膏 | [8 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/power) |
+| 外科维护 | Kirkland 牙龈刀、Orban 牙间刀、回力骨锄、牙周袋标记镊、磨锐石、刃口测试棒 | [6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/perio/surgery) |
+
+进入 [Gracey 图鉴](https://1748982597ylx-beep.github.io/dental-instruments/#learn/gracey-11) 后可按牙面查型号，点选号码观察工作端。比较 [11/12 与 13/14](https://1748982597ylx-beep.github.io/dental-instruments/#compare/gracey-11/gracey-13) 时，先找末端柄，再看刃趾朝向。实物型号请核对柄上标记，颜色和图中比例均为示意。
+
+[![两把 Gracey 刮治器的局部特写](docs/perio-gracey.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#compare/gracey-11/gracey-13)
 
 ## 根管治疗全套器械识别
 
@@ -178,6 +207,8 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 牙周单件和摆盘参考 Boyd《口腔器械图谱》中译第 5 版第 33、50、54、174–195、262–268 页及英文第 6 版 PDF 第 62、83、87–88、211–230、299–306 页。两版的口腔卫生保健盘和根面平整盘分别见中译本第 194–195 页、英文 PDF 第 229–230 页。
+- 探针与刮治器另核对 [WHO 社区牙周指数探针](https://iris.who.int/bitstream/handle/10665/97035/9789241548649_eng.pdf?sequence=1#page=57)、[HuFriedy 探针目录](https://www.hufriedygroup.com/sites/default/files/B_Diagnostic_HF-120_2018_v1.pdf)、[牙周器械和 Gracey 型号](https://www.hufriedygroup.com/sites/default/files/D_Periodontal_HF-120_2018_v4.pdf#page=17)、[中文器械目录](https://catalog.hufriedygroup.com/pdf/HF-120ZH-Book-2309-v3a-online.pdf)、[Nordent 弯柄形态](https://nordent.com/wp-content/uploads/2020/05/Nordent-Catalog-Hygiene-Pages.pdf#page=20)和[磨锐工具手册](https://www.hufriedygroup.com/sites/default/files/2018-07/Hu-Friedy_Its_About_Time_Manual_eBook.pdf)。页面使用原创模型，未打包或上传教材原图。
 - 牙体牙髓器械参考 Boyd《口腔器械图谱》中译第 5 版第 7–9、11 章和英文第 6 版 *Dental Instruments: A Pocket Guide* 对应章节，另核对基础检查、注射器、吸引器和车针图例。根管器械与托盘见中译本第 146–171 页，英文 PDF 第 185–210 页。各项页码见图鉴。
 - 探查与预备另参考[AAE · 牙髓感觉测试](https://www.aae.org/wp-content/uploads/2021/05/VitalPulpTherapyPositionStatement_v2.pdf#page=2)、[Dentsply Sirona · Endo-Z](https://assets.dentsplysirona.com/master/product-procedure-brand-categories/endodontics/product-categories/access-instruments/burs-and-drills/carbide-burs/marketing-collateral-sales-tools/END-brochure-Carbide-Burs-LR-EN.pdf#page=9)、[Micro-Mega · 手用根管器械](https://www.micro-mega.com/en/products/manual-files/)。机用锉、马达及热牙胶器械另参考[Dentsply Sirona · 机用镍钛锉](https://www.dentsplysirona.com/content/dam/dentsply/pim/manufacturer/Endodontics/Glide_Path__Shaping/Rotary__Reciprocating_Files/Shaping/ProTaper_Gold_Rotary_Files/PROTAPER_GOLD_DFU_0217_MASTER_TDS_US.pdf)、[Morita · 根管马达](https://www.morita.com/cms/files/TriAutoZX2%252B_IFU_K352-80002-506_20241121_en_W.pdf?download=1#page=9)、[VDW · 热牙胶充填器械](https://hub.dentsplysirona.com/content/dam/master/product-procedure-brand-categories/endodontics/vdw/product-categories/overarching-images/END-Catalog-VDW-2021-digital.pdf.coredownload.pdf#page=42)。
 - 骨与软组织器械的外形与命名参考[LZQ · 菠萝形修骨钻](https://www.lzqtools.com/product/dental-pineapple-lab-burs-coarse-bone-trimmer-kit)、[Cowellmedi · 骨修整钻](https://www.cowellmedi.com/upload/COWELL%C2%AE%20Implant%20Solution_V.32_Expert%20instruments_30c26.pdf#page=29)、[Straumann · 牙龈环切钻](https://www.straumann.com/content/dam/media-center/straumann/en/documents/brochure/technical-information/702526-en_low.pdf)、[Bionnovation · 骨皮质穿孔钻](https://biomedent.com.au/wp-content/uploads/2022/09/BT-2022-ENG-Corticale-Drill.pdf)、[中国口腔种植学杂志 · 滋养孔](https://zgkqzzxzz.cndent.com/CN/article/downloadArticleFile.do?attachType=PDF&id=305#page=4)、[Salvin · 钛网](https://salvin.com/product/salvin-ti-mesh-main-salvin-mesh-ti-titanium-mesh)。
@@ -204,7 +235,8 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
+5. [trays.js](trays.js) 管理两套牙周、六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
 6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。该图含 56 件种植器械与 8 件修复器械。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
 7. [endo-catalog.js](endo-catalog.js) 收录牙体牙髓器械及材料的资料和对比组合，[endo.js](endo.js) 建立三维模型。用 `node tests/endo-tray.cjs` 分别渲染整件和工作端，将导出图转成同尺寸的 endo-tray.webp。根管全套同一轮中每项只对应一个分组，备用镊和多种规格的材料合并计分。
-8. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+8. [perio-catalog.js](perio-catalog.js) 包含牙周条目、牙面与型号索引及对比说明。[perio.js](perio.js) 定义工作端截面、弯柄和刻度。用 `node tests/perio-tray.cjs` 输出摆盘所用的整件和特写图，按原尺寸转成 perio-tray.webp。与其他科目共用的器械沿用原图。
+9. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。可选的 `node tests/browser.cjs` 需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

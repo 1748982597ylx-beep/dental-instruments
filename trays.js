@@ -139,7 +139,7 @@ const implantSources=`<p>参考 Boyd《口腔器械图谱》中译第 5 版第 5
   <p>六盘按辨认主题自编，共 56 件、68 题。相同用途的不同规格合并辨认，先导钻和限深环等通用器械沿用图鉴示意。器械位置、大小和色环仅作示意。请勿按练习盘准备临床器械、判断操作顺序或选择匹配组件。</p>`;
 // Composite practice has one question per instrument. Each page owns its
 // positions. The two textbook trays below keep their shared instruments.
-const traySet=(name,top,tools)=>({name,top:top.split(' '),tools:tools.split(' ')});
+const traySet=(name,top,tools)=>({name,top:top?top.split(' '):[],tools:tools.split(' ')});
 const endoPages=[
   traySet('橡皮障隔离','dam-sheet dam-template dam-frame dam-clamp dental-floss',
     'dam-punch dam-forceps beavertail endo-shears'),
@@ -163,10 +163,39 @@ const endoSets={
   operative:traySet('牙体充填','section-band section-ring wood-wedge dental-floss',
     'oral-mirror hook-probe cotton-pliers dentin-spoon matrix-retainer microbrush liner-tool resin-instrument beavertail woodson-fill curing-light finishing-strip')
 };
+// In the first subgingival group the five Gracey pairs and the seven
+// examination and suction tools follow the Root Planing tray. Other groups
+// are teaching selections. One item is scored only once per practice set.
+const perioSets={
+  supra:{name:'龈上洁治',pages:[
+    traySet('检查与手用','',
+      'oral-mirror hook-probe williams cotton-pliers straight-sickle sickle-h6 sickle-204 hoe-md hoe-bl'),
+    traySet('超声与抛光','ultra-unit air-polisher prophy-cup prophy-brush prophy-paste',
+      'supra-tip air-tip saliva-ejector suction-tip')
+  ]},
+  sub:{name:'龈下刮治',pages:[
+    traySet('根面平整盘','',
+      'oral-mirror hook-probe unc15 cotton-pliers gracey-1 gracey-3 gracey-7 gracey-11 gracey-13 air-tip saliva-ejector suction-tip'),
+    traySet('扩展器械','ultra-unit',
+      'odu-explorer nabers columbia langer gracey-5 gracey-9 perio-file sub-tip furcation-tip')
+  ]}
+};
+const perioSources={
+  supra:'参考 Boyd《口腔器械图谱》中译第 5 版第 50、54、184–191、194、262、264 页及英文第 6 版 PDF 第 83、87–88、220–226、229、299–302 页。图谱的口腔卫生保健盘包含多种刮治器。本练习按龈上洁治主题另编手用器械、超声及抛光两组，各 9 项。',
+  sub:'第 1 组按 Boyd《口腔器械图谱》中译第 5 版第 195 页及英文第 6 版 PDF 第 230 页的 Root Planing 盘编排。两版图注有出入，按实物图及英文清单保留 5 把双头 Gracey，全盘共 12 项。牙周探针用 UNC-15 示意。第 2 组另编 10 项，加入根分叉探针、通用刮治器、超声工作尖等。'
+};
 const pagesOf=set=>set.pages||[set];
 const pageKeys=p=>p.top.concat(p.tools);
 const setKeys=set=>pagesOf(set).flatMap(pageKeys);
-Object.assign(sets,endoSets);
+Object.assign(sets,endoSets,perioSets);
+const perioItems=ATLAS.find(g=>g.id==='perio')?.items||[];
+const inPerio=new Set(Object.values(perioSets).flatMap(setKeys));
+const perioIds=perioItems.filter(v=>inPerio.has(v.id)).map(v=>v.id);
+for(const v of perioItems)items[v.id]=[v.name,v.points.join(''),v.en,v.id];
+const perioTop=new Set(Object.values(perioSets).flatMap(set=>set.pages.flatMap(p=>p.top)));
+const perioWidth=k=>perioTop.has(k)?300:k==='saliva-ejector'?246:154;
+const perioSheet='perio-tray.webp?v=9';
+const perioSheetHeight=Math.ceil(perioIds.length/8)*846;
 const endoItems=ATLAS.find(g=>g.id==='endo')?.items||[];
 const endoIds=endoItems.map(v=>v.id);
 for(const v of endoItems)items[v.id]=[v.name,v.points.join(''),v.en,v.id];
@@ -184,7 +213,7 @@ const endoSources=`<p>开髓盘、根管充填盘对照 Boyd《口腔器械图�
   <p>橡皮障及牙体充填按中译本第 84–96、101–114、120–130 页及英文 PDF 第 117–140、149、158–170 页选编。示意图按屏幕调整了比例和摆放。不同器械系统及充填方式分开辨认，分组不表示临床操作顺序或必备物品清单。</p>`;
 
 const valid=id=>Object.hasOwn(sets,id);
-const group=id=>Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
+const group=id=>Object.hasOwn(perioSets,id)?'perio':Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
 const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
   <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
   <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
@@ -192,6 +221,12 @@ const title=id=>(id==='rootcanal'?'根管治疗全套':sets[id].name)+' · 整�
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
 function draw(k,zoom=false){
+  const pos=perioIds.indexOf(k);
+  if(pos>=0){
+    const w=zoom?300:perioWidth(k),h=zoom?336:perioTop.has(k)?246:510;
+    const x=pos%8*300+(300-w)/2,y=Math.floor(pos/8)*846+(zoom?510:(510-h)/2);
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${w} ${h}"><svg overflow="hidden" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="${perioSheet}" width="2400" height="${perioSheetHeight}"/></svg></svg>`;
+  }
   const row=endoIds.indexOf(k);
   if(row>=0){
     const w=zoom?300:endoWidth(k),h=zoom?336:endoTop.has(k)?246:510;
@@ -224,7 +259,7 @@ function draw(k,zoom=false){
 }
 function mount(main,id,go,shuffle,study=false){
   const isOrtho=group(id)==='ortho',isImplant=group(id)==='implant';
-  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo';
+  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo',isPerio=group(id)==='perio';
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
   try{best=Math.min(keys.length,Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0))}catch{}
@@ -232,21 +267,21 @@ function mount(main,id,go,shuffle,study=false){
     const order=k=>randomize?shuffle(k):k.slice();
     const pages=pagesOf(set).map(p=>({name:p.name,top:order(p.top),tools:order(p.tools)}));
     const round=pages.flatMap(p=>shuffle(pageKeys(p).filter(k=>pool.includes(k))));
-    const state={pages,round,randomize,view:'play',look:multi?pages[0].top[0]:pages[0].tools[0],index:0,answers:[],hint:false};
+    const state={pages,round,randomize,view:'play',look:multi?pageKeys(pages[0])[0]:pages[0].tools[0],index:0,answers:[],hint:false};
     history.set(id,state);
     return state;
   };
   let state=history.get(id)||start();
   if(study)state.view='study';
-  else if(isEndo)state.view='play';
-  main.innerHTML=`<section class="tray-page ${isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
+  else if(isEndo||isPerio)state.view='play';
+  main.innerHTML=`<section class="tray-page ${isPerio?'model-page endo-page perio-page':isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
       <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${setKeys(p).length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
-        ${multi?'<div class="endo-steps" role="group" aria-label="根管全套分组"></div>':''}
+        ${multi?`<div class="endo-steps" role="group" aria-label="${set.name}分组"></div>`:''}
         <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
         <div class="tray-note"></div>
       </div>
@@ -254,7 +289,7 @@ function mount(main,id,go,shuffle,study=false){
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      ${isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isPerio?`<p>${perioSources[id]}</p><p>两组连续计分，每把双头器械算一项。点「放大观察」再选编号可看工作端，确认后才计分。模型采用示意比例，外形和色环会因厂家而异。仅用于器械辨认，不代表临床备物清单或操作顺序。</p>`:isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
       <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
@@ -275,7 +310,7 @@ function mount(main,id,go,shuffle,study=false){
     const hits=answers.length-misses().length;
     const lens=state.lens;
     const page=pageFor(study?look:t||round.at(-1));
-    if(isEndo){
+    if(isEndo||isPerio){
       const hash='#tray/'+id+(study?'/study':'');
       if(location.hash!==hash)window.history.replaceState(null,'',hash);
       document.title=title(id).replace('整盘识别',study?'看图学习':'整盘识别')+' · 口腔器械图鉴';
@@ -339,9 +374,9 @@ function mount(main,id,go,shuffle,study=false){
     if(!b||b.disabled)return;
     const {action,review,tray}=b.dataset;
     const slot=action==='confirm'?state.lens:b.dataset.slot;
-    if(tray){if(tray!==id)go('tray/'+tray);return}
+    if(tray){if(tray!==id)go('tray/'+tray+(isPerio&&state.view==='study'?'/study':''));return}
     if(b.dataset.part!==undefined){
-      state.look=state.pages[Number(b.dataset.part)].top[0];
+      state.look=pageKeys(state.pages[Number(b.dataset.part)])[0];
     }else if(review){state.look=review;state.view='study'}
     else if(slot){
       if(state.view==='study')state.look=slot;
@@ -357,7 +392,7 @@ function mount(main,id,go,shuffle,study=false){
       case 'play':case 'study':
         if(multi&&action==='study'&&state.view==='play'){
           const currentPage=pageFor(state.round[state.index]||state.round.at(-1));
-          if(pageFor(state.look)!==currentPage)state.look=currentPage.top[0];
+          if(pageFor(state.look)!==currentPage)state.look=pageKeys(currentPage)[0];
         }
         state.view=action;
         if(action==='play'&&location.hash.endsWith('/study'))window.history.replaceState(null,'','#tray/'+id);
@@ -380,5 +415,5 @@ function mount(main,id,go,shuffle,study=false){
   });
   render();
 }
-window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
+window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{perioIds,perioTop,perioWidth,perioSheetHeight,upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
 })();

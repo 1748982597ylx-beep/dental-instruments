@@ -729,8 +729,8 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .model-page .tray-tabs button{font-size:12px}
 }
 
-:is(.implant,.prostho,.endo).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
-:is(.implant,.prostho,.endo) .libhead{row-gap:12px;margin-bottom:12px}
+:is(.implant,.prostho,.endo,.perio).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
+:is(.implant,.prostho,.endo,.perio) .libhead{row-gap:12px;margin-bottom:12px}
 .kit-links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:11px 16px;margin:0 0 16px;border:1px solid #d4e2ff;border-radius:12px;background:linear-gradient(98deg,#eaf2ff,#f5f9ff)}
 .kit-links strong,.kit-links a{display:inline-flex;align-items:center;gap:5px;line-height:1.6;font-size:14px}
 .kit-links strong{color:#243f74}
@@ -756,7 +756,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .kit-links strong{grid-column:1/-1;font-size:13px}
  .kit-links a{font-size:12px;gap:0;min-height:27px}
  .kit-links a .ico{width:12px}
- :is(.implant,.prostho,.endo).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
+ :is(.implant,.prostho,.endo,.perio).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
  .implant.by-area .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
  .implant.by-area .filters button{padding-inline:0}
 }
@@ -802,7 +802,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .endo-steps{gap:3px;margin-bottom:7px}
 }
 @media(max-width:640px){
- body .series,body:has(.tray-page) .series{display:grid;grid-template-columns:1.04fr .94fr .94fr .94fr 1.44fr;gap:2px}
+ body .series,body:has(.tray-page) .series{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.48fr 1fr;gap:2px}
  .series button{min-width:0;gap:4px;padding:1px 2px;line-height:28px;font-size:13px}
  .series button span{font-size:10px;line-height:17px;min-width:17px}
  .endo-page .tray-tools.count-4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -823,7 +823,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .series button span{min-width:15px}
  .endo-steps>*{font-size:11px;padding:5px 0}
 }
-@media(max-width:369px){
+@media(max-width:429px){
  .series button{flex-direction:column;line-height:18px;gap:1px;padding:3px 0 2px}
  .series button span{line-height:15px;min-width:20px}
  .endo-steps>*{font-size:10px}
@@ -835,3 +835,50 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
 .endo-grades b{color:#076f74;font-weight:650;white-space:nowrap}
 @media(max-width:900px){.endo-grades{grid-column:1/-1;margin:3px 0}}
 @media(max-width:389px){.endo-grades{font-size:11px;gap:7px 9px}}
+
+/* Periodontal trays and a tooth-surface index for the Gracey family */
+.gracey-index{border-block:1px solid #dde7f0;padding:10px 1px;margin:0 0 17px;color:#334966;font-size:14px}
+.gracey-index summary{font-weight:600;color:#245894;cursor:pointer}
+.gracey-index>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.gracey-index>div>div{border-radius:10px;padding:10px;background:#f2f7fa}
+.gracey-index span{display:block;font-size:13px;font-weight:550;margin-bottom:6px}
+.gracey-index button{min-width:45px;padding:5px 7px;color:#135d66;background:white;border:1px solid #c8dfe3;border-radius:7px;margin:2px 4px 0 0}
+.gracey-index button:is(:hover,[aria-pressed=true]){background:#086e76;color:white}
+.gracey-index p{font-size:13px;color:#516882;line-height:1.7}
+.gracey-index a{color:var(--blue);display:inline-flex;align-items:center}
+.tray-page.perio-page .tray-tabs,.perio-page .endo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.perio-page .tray-tools .sprite{height:clamp(185px,20vw,310px)}
+.perio-page .tray-tools .tray-slot b{font-variant-numeric:tabular-nums}
+.perio-page .tray-accessories.top-1 .tray-slot{flex-direction:row-reverse}
+.perio-page .tray-detail h2,.perio-page .tray-prompt h1{overflow-wrap:anywhere}
+@media(max-width:1090px){
+ .series button i{display:none}
+ .gracey-index>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .perio-page .tray-tools .sprite{height:clamp(144px,20vw,182px)}
+ .perio-page .tray-tools.count-12 .sprite{height:130px}
+}
+@media(max-width:640px){
+ .gracey-index>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gracey-index>div>div{padding:8px}
+ .gracey-index button{min-width:40px;padding:6px 5px}
+ .gracey-index>div>div:nth-child(2){grid-column:1 / -1;grid-row:3;display:flex;align-items:center;gap:10px}
+ .gracey-index>div>div:nth-child(2) span{margin-bottom:0}
+ .perio-page .tray-tools.count-9{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .perio-page .tray-tools:is(.count-9,.count-12) .sprite{height:clamp(96px,28vw,142px)}
+ .perio-page .tray-tools.count-4 .sprite{height:clamp(140px,36vw,192px)}
+ .perio-page .tray-accessories.top-1 .instrument{height:54px}
+ .perio-page .endo-steps>*{flex-direction:row;gap:6px;font-size:13px;padding-block:6px}
+ .perio-page .tray-detail h2{font-size:16px}
+}
+.perio-page .tray-index button b{flex:none;white-space:nowrap}
+.perio-page .lens-view .instrument{height:192px}
+@media(max-width:900px){
+ .perio-page .lens-view .instrument{height:132px;width:55%}
+ .perio-page .tray-detail .tray-close{width:32%}
+ .perio-page .tray-detail .instrument{height:118px}
+}
+@media(max-width:380px){
+ .perio-page .tray-detail .instrument{height:88px}
+}
