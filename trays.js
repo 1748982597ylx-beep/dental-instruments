@@ -184,10 +184,47 @@ const perioSources={
   supra:'参考 Boyd《口腔器械图谱》中译第 5 版第 50、54、184–191、194、262、264 页及英文第 6 版 PDF 第 83、87–88、220–226、229、299–302 页。图谱的口腔卫生保健盘包含多种刮治器。本练习按龈上洁治主题另编手用器械、超声及抛光两组，各 9 项。',
   sub:'第 1 组按 Boyd《口腔器械图谱》中译第 5 版第 195 页及英文第 6 版 PDF 第 230 页的 Root Planing 盘编排。两版图注有出入，按实物图及英文清单保留 5 把双头 Gracey，全盘共 12 项。牙周探针用 UNC-15 示意。第 2 组另编 10 项，加入根分叉探针、通用刮治器、超声工作尖等。'
 };
+// The first two groups contain the full textbook plates, rearranged for
+// the screen. The last group of each practice is an additional exercise.
+const surgerySets={
+  extraction:{name:'普通拔牙',pages:[
+    traySet('检查与拔牙','',
+      'oral-mirror hook-probe cotton-pliers molt-nine straight-elevator surgical-spoon tissue-forceps upper-horn-r'),
+    traySet('辅助与缝合','mouth-prop suture-pack',
+      'hemostat tissue-shears needle-driver suture-shears minnesota surgical-suction'),
+    traySet('拔牙补充','',
+      'aspirator gingival-separator luxator periotome upper-anterior upper-premolar lower-molar lower-root')
+  ]},
+  wisdom:{name:'阻生智齿拔除',pages:[
+    traySet('检查与分离','',
+      'oral-mirror hook-probe cotton-pliers blade-12 molt-nine straight-elevator tip-elevator-r tip-elevator-l surgical-spoon tissue-forceps rongeur bone-file'),
+    traySet('骨与缝合','suture-pack surgical-burs mouth-prop',
+      'surgical-chisel op-mallet tissue-shears hemostat needle-driver suture-shears minnesota surgical-suction lower-horn'),
+    traySet('智齿补充','',
+      'aspirator cryer-l cryer-r surgical-angle surgical-round surgical-fissure curved-irrigator lower-third')
+  ]}
+};
+const surgerySources={
+  extraction:'以右上第一磨牙为例。前两组按 Boyd《口腔器械图谱》中译第 5 版第 295 页和英文第 6 版 PDF 第 335–336 页编排，共 16 项。88R 号用上颌右侧牛角钳示意。第 3 组另编 8 项，包括麻醉注射器、牙龈分离器、薄刃器械与不同牙位的拔牙钳。',
+  wisdom:'以下颌阻生智齿为学习主题。前两组取自 Boyd《口腔器械图谱》中译第 5 版第 296 页及英文第 6 版 PDF 第 336–337 页的下颌阻生磨牙盘，共 24 项。16 号牛角钳按原盘保留，图谱第 284 页将其用于下颌第一、第二磨牙。第 3 组另编 8 项，单列下颌第三磨牙钳、45° 外科手机、长柄球钻与裂钻等。'
+};
 const pagesOf=set=>set.pages||[set];
 const pageKeys=p=>p.top.concat(p.tools);
 const setKeys=set=>pagesOf(set).flatMap(pageKeys);
-Object.assign(sets,endoSets,perioSets);
+Object.assign(sets,endoSets,perioSets,surgerySets);
+const surgeryItems=ATLAS.filter(g=>g.id==='surgery'||g.id==='forceps').flatMap(g=>g.items);
+const inSurgery=new Set(Object.values(surgerySets).flatMap(setKeys));
+const surgeryIds=surgeryItems.filter(v=>inSurgery.has(v.id)).map(v=>v.id);
+for(const v of surgeryItems.filter(v=>inSurgery.has(v.id)))items[v.id]=[v.name,v.points.join(''),v.en,v.id];
+items['upper-horn-r'][0]='88R 号上颌右侧牛角钳';
+items['lower-horn'][0]='16 号下颌牛角钳';
+items['lower-horn'][1]='两侧各有一枚向内收拢的长弯尖。此钳沿用图谱原盘，与补充组的下颌第三磨牙钳分开辨认。';
+items['op-mallet']=['外科骨锤',items['bone-mallet'][1],'Surgical bone mallet','bone-mallet'];
+surgeryIds.push('op-mallet');
+const surgeryTop=new Set(Object.values(surgerySets).flatMap(set=>set.pages.flatMap(p=>p.top)));
+const surgeryWidth=k=>surgeryTop.has(k)||['rongeur','hemostat','needle-driver','tissue-shears','suture-shears','op-mallet'].includes(k)||k.startsWith('lower-')?300:222;
+const surgerySheet='surgery-tray.webp?v=10';
+const surgerySheetHeight=Math.ceil(surgeryIds.length/8)*846;
 const perioItems=ATLAS.find(g=>g.id==='perio')?.items||[];
 const inPerio=new Set(Object.values(perioSets).flatMap(setKeys));
 const perioIds=perioItems.filter(v=>inPerio.has(v.id)).map(v=>v.id);
@@ -213,7 +250,7 @@ const endoSources=`<p>开髓盘、根管充填盘对照 Boyd《口腔器械图�
   <p>橡皮障及牙体充填按中译本第 84–96、101–114、120–130 页及英文 PDF 第 117–140、149、158–170 页选编。示意图按屏幕调整了比例和摆放。不同器械系统及充填方式分开辨认，分组不表示临床操作顺序或必备物品清单。</p>`;
 
 const valid=id=>Object.hasOwn(sets,id);
-const group=id=>Object.hasOwn(perioSets,id)?'perio':Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
+const group=id=>Object.hasOwn(surgerySets,id)?'surgery':Object.hasOwn(perioSets,id)?'perio':Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
 const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
   <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
   <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
@@ -221,6 +258,12 @@ const title=id=>(id==='rootcanal'?'根管治疗全套':sets[id].name)+' · 整�
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
 function draw(k,zoom=false){
+  const cell=surgeryIds.indexOf(k);
+  if(cell>=0){
+    const w=zoom?300:surgeryWidth(k),h=zoom?336:surgeryTop.has(k)?246:510;
+    const x=cell%8*300+(300-w)/2,y=Math.floor(cell/8)*846+(zoom?510:(510-h)/2);
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${w} ${h}"><svg overflow="hidden" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="${surgerySheet}" width="2400" height="${surgerySheetHeight}"/></svg></svg>`;
+  }
   const pos=perioIds.indexOf(k);
   if(pos>=0){
     const w=zoom?300:perioWidth(k),h=zoom?336:perioTop.has(k)?246:510;
@@ -259,7 +302,7 @@ function draw(k,zoom=false){
 }
 function mount(main,id,go,shuffle,study=false){
   const isOrtho=group(id)==='ortho',isImplant=group(id)==='implant';
-  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo',isPerio=group(id)==='perio';
+  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo',isPerio=group(id)==='perio',isSurgery=group(id)==='surgery';
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
   try{best=Math.min(keys.length,Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0))}catch{}
@@ -273,14 +316,15 @@ function mount(main,id,go,shuffle,study=false){
   };
   let state=history.get(id)||start();
   if(study)state.view='study';
-  else if(isEndo||isPerio)state.view='play';
-  main.innerHTML=`<section class="tray-page ${isPerio?'model-page endo-page perio-page':isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
+  else if(isEndo||isPerio||isSurgery)state.view='play';
+  main.innerHTML=`<section class="tray-page ${isSurgery?'model-page endo-page perio-page surgery-page':isPerio?'model-page endo-page perio-page':isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
       <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${setKeys(p).length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
+        ${isSurgery?`<p class="case-note">${id==='wisdom'?'下颌阻生磨牙示例 · 图谱 24 项 + 智齿补充 8 项':'右上第一磨牙示例 · 图谱 16 项 + 补充 8 项'}</p>`:''}
         ${multi?`<div class="endo-steps" role="group" aria-label="${set.name}分组"></div>`:''}
         <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
         <div class="tray-note"></div>
@@ -289,7 +333,7 @@ function mount(main,id,go,shuffle,study=false){
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      ${isPerio?`<p>${perioSources[id]}</p><p>两组连续计分，每把双头器械算一项。点「放大观察」再选编号可看工作端，确认后才计分。模型采用示意比例，外形和色环会因厂家而异。仅用于器械辨认，不代表临床备物清单或操作顺序。</p>`:isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isSurgery?`<p>${surgerySources[id]}</p><p>三组连续计分。带针缝线、盒装车针各算一项，成对的挺分开计。左右弯向按图示正面、柄在右时区分，不指患者牙位。前两组调整了摆放位置。全部内容仅供器械识别，不代表临床必备清单或操作顺序。</p>`:isPerio?`<p>${perioSources[id]}</p><p>两组连续计分，每把双头器械算一项。点「放大观察」再选编号可看工作端，确认后才计分。模型采用示意比例，外形和色环会因厂家而异。仅用于器械辨认，不代表临床备物清单或操作顺序。</p>`:isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
       <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
@@ -310,7 +354,7 @@ function mount(main,id,go,shuffle,study=false){
     const hits=answers.length-misses().length;
     const lens=state.lens;
     const page=pageFor(study?look:t||round.at(-1));
-    if(isEndo||isPerio){
+    if(isEndo||isPerio||isSurgery){
       const hash='#tray/'+id+(study?'/study':'');
       if(location.hash!==hash)window.history.replaceState(null,'',hash);
       document.title=title(id).replace('整盘识别',study?'看图学习':'整盘识别')+' · 口腔器械图鉴';
@@ -374,7 +418,7 @@ function mount(main,id,go,shuffle,study=false){
     if(!b||b.disabled)return;
     const {action,review,tray}=b.dataset;
     const slot=action==='confirm'?state.lens:b.dataset.slot;
-    if(tray){if(tray!==id)go('tray/'+tray+(isPerio&&state.view==='study'?'/study':''));return}
+    if(tray){if(tray!==id)go('tray/'+tray+((isPerio||isSurgery)&&state.view==='study'?'/study':''));return}
     if(b.dataset.part!==undefined){
       state.look=pageKeys(state.pages[Number(b.dataset.part)])[0];
     }else if(review){state.look=review;state.view='study'}
@@ -415,5 +459,5 @@ function mount(main,id,go,shuffle,study=false){
   });
   render();
 }
-window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{perioIds,perioTop,perioWidth,perioSheetHeight,upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
+window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{surgeryIds,surgeryTop,surgeryWidth,surgerySheetHeight,perioIds,perioTop,perioWidth,perioSheetHeight,upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
 })();

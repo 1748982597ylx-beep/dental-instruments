@@ -729,8 +729,8 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .model-page .tray-tabs button{font-size:12px}
 }
 
-:is(.implant,.prostho,.endo,.perio).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
-:is(.implant,.prostho,.endo,.perio) .libhead{row-gap:12px;margin-bottom:12px}
+:is(.implant,.prostho,.endo,.perio,.surgery).by-area .filters{order:3;width:100%;max-width:none;flex-wrap:wrap;margin-left:0;justify-content:flex-start;gap:4px}
+:is(.implant,.prostho,.endo,.perio,.surgery) .libhead{row-gap:12px;margin-bottom:12px}
 .kit-links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:11px 16px;margin:0 0 16px;border:1px solid #d4e2ff;border-radius:12px;background:linear-gradient(98deg,#eaf2ff,#f5f9ff)}
 .kit-links strong,.kit-links a{display:inline-flex;align-items:center;gap:5px;line-height:1.6;font-size:14px}
 .kit-links strong{color:#243f74}
@@ -756,7 +756,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .kit-links strong{grid-column:1/-1;font-size:13px}
  .kit-links a{font-size:12px;gap:0;min-height:27px}
  .kit-links a .ico{width:12px}
- :is(.implant,.prostho,.endo,.perio).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
+ :is(.implant,.prostho,.endo,.perio,.surgery).by-area .filters button{padding-inline:5px;font-size:12px;flex:auto}
  .implant.by-area .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
  .implant.by-area .filters button{padding-inline:0}
 }
@@ -802,7 +802,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .endo-steps{gap:3px;margin-bottom:7px}
 }
 @media(max-width:640px){
- body .series,body:has(.tray-page) .series{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.48fr 1fr;gap:2px}
+ body .series,body:has(.tray-page) .series{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.57fr 1fr 1fr;gap:2px}
  .series button{min-width:0;gap:4px;padding:1px 2px;line-height:28px;font-size:13px}
  .series button span{font-size:10px;line-height:17px;min-width:17px}
  .endo-page .tray-tools.count-4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -823,7 +823,7 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
  .series button span{min-width:15px}
  .endo-steps>*{font-size:11px;padding:5px 0}
 }
-@media(max-width:429px){
+@media(max-width:520px){
  .series button{flex-direction:column;line-height:18px;gap:1px;padding:3px 0 2px}
  .series button span{line-height:15px;min-width:20px}
  .endo-steps>*{font-size:10px}
@@ -881,4 +881,32 @@ dialog::backdrop{background:#1329495c;backdrop-filter:blur(3px)}
 }
 @media(max-width:380px){
  .perio-page .tray-detail .instrument{height:88px}
+}
+
+/* Maxillofacial surgery: two atlas groups and a clearly marked supplement. */
+.surgery-index>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.surgery-page .endo-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.surgery-page .case-note{margin:0 0 7px;text-align:center;color:#536984;font-size:13px}
+.surgery-page .endo-grades{grid-template-columns:1fr}
+.surgery-page .tray-index button{text-align:left;line-height:1.45}
+@media(max-width:1230px){.series button{padding-inline:8px}}
+@media(max-width:1090px){.series button{padding-inline:5px;gap:5px}}
+@media(max-width:900px){
+ .surgery-page .endo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .surgery-page .endo-grades span{flex-direction:column}
+}
+@media(max-width:640px){
+ .surgery-page .tray-tools:is(.count-8,.count-6) .sprite{height:clamp(106px,28vw,152px)}
+ .surgery-page .tray-accessories .tray-slot{flex-direction:row-reverse;gap:4px}
+ .surgery-page .tray-accessories .instrument{height:clamp(41px,12vw,64px);max-width:60%}
+ .surgery-page .endo-steps>*{gap:3px;font-size:12px}
+ .surgery-page .case-note{font-size:12px}
+ .surgery-index>div{grid-template-columns:1fr}
+ .surgery-index>div>div,.surgery-index>div>div:nth-child(2){display:flex;align-items:center;grid-row:auto;flex-wrap:wrap;gap:4px}
+ .surgery-index span{margin:0 5px 0 0}
+ .surgery-index button{font-size:12px;padding:5px;margin:0}
+}
+@media(max-width:369px){
+ .series button{font-size:11px}
+ .surgery-page .endo-steps>*{font-size:11px}
 }

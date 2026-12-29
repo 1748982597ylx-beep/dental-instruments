@@ -9,8 +9,8 @@ const groupOf=item=>ATLAS.find(g=>g.items.includes(item));
 const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let trayId='prep',alt=false;
-const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra'};
-const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周'};
+const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra',surgery:'extraction'};
+const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'颌面外科'};
 let filter='全部',search='',subset=[],stored=true;
 const facet=item=>item.area||item.jaw;
 const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
@@ -20,7 +20,8 @@ const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression',
   '设备导向':'equipment','备洞器械':'drills','测量维护':'measures','连接驱动':'drivers','种植组件':'components','印模转移':'impression',
   '骨与软组织':'augmentation','窦内提升':'crestal','窦外提升':'lateral','桩道预备':'post',
   '检查辅助':'exam','橡皮障':'dam','开髓探查':'access','测长预备':'shaping','根管充填':'obturation','牙体充填':'operative',
-  '牙周检查':'probes','手用洁治':'scalers','通用刮治':'universal','分区刮治':'gracey','超声抛光':'power','外科维护':'surgery'};
+  '牙周检查':'probes','手用洁治':'scalers','通用刮治':'universal','分区刮治':'gracey','超声抛光':'power','外科维护':'surgery',
+  '牙挺与分离':'elevators','牵开与吸引':'retraction','骨与牙槽窝':'bone','切开与缝合':'suture','外科手机与车针':'rotary'};
 function quizPath(group,scope='全部'){
   const part=topicCodes[scope];
   if(group===ATLAS[0]&&!part)return 'quiz';
@@ -69,7 +70,8 @@ function navigation(){
   const group=groupOf(current);
   $('#series').innerHTML=ATLAS.map(g=>{
     const tray=mode==='tray'&&lastTrays[g.id];
-    const name=tray?trayLabels[g.id]+'<i class="suffix">摆盘</i>':g.name.replace('口腔','<i>口腔</i>').replace('器械','<i class="suffix">器械</i>');
+    const label=tray?trayLabels[g.id]+'摆盘':g.name;
+    const name=label.replace('口腔','<i>口腔</i>').replace('颌面','<i>颌面</i>').replace(/器械|摆盘/,'<i class="suffix">$&</i>');
     return `<button data-group="${g.id}" aria-label="${tray?trayLabels[g.id]+'摆盘':g.name}" aria-pressed="${group===g}"><strong>${name}</strong><span>${tray?TrayPractice.count(g.id):g.items.length}</span></button>`;
   }).join('');
   utilities();
@@ -139,6 +141,17 @@ function context(v,compare=false){
   </section>`;
 }
 function lessons(group){
+  if(group.id==='surgery')return `<div class="kit-links endo-links" aria-label="口腔颌面外科专题">
+      <strong>${icon('book',17)}拔牙器械识别</strong>
+      <a href="#tray/extraction/study">普通拔牙 · 看图${icon('next',14)}</a>
+      <a href="#tray/extraction">拔牙练习 · 24 题${icon('next',14)}</a>
+      <a href="#tray/wisdom/study">阻生智齿拔除 · 看图${icon('next',14)}</a>
+      <a href="#tray/wisdom">智齿练习 · 32 题${icon('next',14)}</a></div>
+    <details class="gracey-index surgery-index">
+      <summary>按牙位看拔牙钳与配套骨锤</summary>
+      <div>${[['上颌','upper-horn-r','upper-third'],['下颌','lower-horn','lower-third'],['配套','bone-mallet']].map(([name,...ids])=>
+        `<div><span>${name}</span>${ids.map(id=>`<button data-open="${id}">${find(id).name}</button>`).join('')}</div>`).join('')}</div>
+      <p>两套图谱示例分别用 88R 号、16 号牛角钳。下颌第三磨牙钳另列在智齿补充组。<a href="#compare/lower-horn/lower-third">并排比较下颌两把钳${icon('next',14)}</a></p></details>`;
   if(group.id==='perio'){
     const chart=new Map();
     for(const v of group.items.filter(it=>it.pattern)){
@@ -351,15 +364,19 @@ function help(){
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
     <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作、数字化和桩道预备筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
     <h3>摆盘练习</h3>
+    <p>颌面外科有普通拔牙和阻生智齿拔除两套练习，前两组保留图谱示例，末组为补充题。点「看图学习」可切换分组，点「放大观察」可先看局部再确认答案。图中的弯向标记不指患者牙位。</p>
     <p>牙周有龈上洁治和龈下刮治两套，每套分两组连续答题，单独保存最高分。点「看图学习」可分组查器械，点「放大观察」可看工作端。牙周图鉴中还能按牙面查 Gracey 型号。</p>
     <p>牙体牙髓有六套练习。根管全套按隔离、检查与开髓、测长与预备、干燥与充填四组自动换盘。看图学习时点分组即可跳转，答题时可先点「放大观察」再选器械，确认编号后计分。开髓盘、充填盘还可分别按图谱练习。</p>
     <p>正畸图鉴包括弓丝钳、分牙带环、托槽粘接、结扎、拆除和矫治附件。切换到正畸分类再选「摆盘练习」，可以选择正畸分牙、托槽粘接、弓丝结扎及带环托槽拆除。</p>
     <p>种植图鉴分为设备导向、备洞器械、测量维护、连接驱动、种植组件、印模转移、骨与软组织、窦内提升和窦外提升。点「上颌窦提升工具包」下的内提升或外提升，可按编号看图学习。手用器械与机用工具按辨认目的组合，名称和配置可能因系统而异。</p>
-    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。二十一套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
+    <p>选择器械盘后，按题目点选盘中的器械或材料。选择「看图学习」可以逐件查看名称和辨认特征。二十三套摆盘分别计分，答完可单练本轮错题，成绩与单件识图的错题本分开保存。</p>
     <h3>牙位和编号</h3>
     <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版共 237 件，包括 40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <p>本版共 269 件，包括 32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <h3>口腔颌面外科器械</h3><ul>
+      <li>对照 Boyd《口腔器械图谱》中译第 5 版第 36、52、246–259、272–297 页及英文第 6 版 PDF 第 66–67、85–86、281–298、308–337 页。前两组为图谱原盘分组，末组为补充练习。图谱原盘中的 16 号钳与第三磨牙钳分开学习。</li>
+      <li>补充参考${sourcesFor('surgery')}。模型用于识别，具体型号请查实物标识。</li></ul>
     <h3>牙周器械</h3><ul>
       <li>对照 Boyd《口腔器械图谱》中译第 5 版第 174–195、262–268 页及英文第 6 版 PDF 第 211–230、299–306 页。两套练习按辨认主题编排，具体依据见各盘下方。</li>
       <li>补充参考${sourcesFor('perio')}。刃缘和刻度作了放大。实物型号需核对器械标识。</li></ul>
