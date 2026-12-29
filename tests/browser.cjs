@@ -182,7 +182,7 @@ const errors=[];
           await width(w);
           assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-stage,.tray-task,nav')].every(el=>el.scrollWidth<=el.clientWidth+1)),'tray overflow '+w);
         }
-        await width(['prep','tie','bond','site','transfer','restoration','crestal','lateral'].includes(id)?390:1440);
+        await width(['prep','tie','bond','site','transfer','restoration','crestal','lateral','access','shaping','operative'].includes(id)?390:1440);
         const asked=new Set(),bad=new Set();
         for(let j=0;j<n;j++){
           const name=await read('.tray-prompt h1'),k=byName[name];assert.ok(k,name);
@@ -316,16 +316,89 @@ const errors=[];
     },'bone-condenser',/双头骨粉充填器/,'drill-stop');
     await group('prostho');await wait('[data-tray=restoration]');
     await checkTrays({restoration:'thickness-gauge plaster-shears splitter-straight splitter-angled post-drill peeso gates onegloss'},'peeso',/P 钻/,'gates');
-    for(const [key,scope,n] of [['implant','augmentation',4],['implant','crestal',12],['implant','lateral',8],['prostho','post',3]]){
+    // Operative dentistry and endodontics. Each study model has three
+    // anchors, a page or source, and a separate working-end projection.
+    await page.goto(src+'#learn/oral-mirror');await wait('.endo.by-area');await width(390);
+    const endoNames=await loc('.card-name').allInnerTexts();
+    assert.equal(new Set(endoNames).size,52);
+    for(const w of [320,360,375,390,414,470,471,560,640,641,760,844,901,1024,1200,1440]){
+      await width(w);
+      assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.series,.series button,.card,.info,.presets,.filters,.endo-links')].every(el=>el.scrollWidth<=el.clientWidth+1)),'endo overflow '+w);
+    }
+    await width(390);
+    for(const name of endoNames){
+      assert.equal(await read('.info h1'),name);assert.equal(await count('.pin'),3,name);await wait('.atlas-pages');
+      await click('.pin[data-view=detail]');await pressed('.presets [data-view=detail]');
+      assert.ok(await realCanvas()>1e5,name);await click('[data-step="1"]');await wait('.presets [data-view=iso][aria-pressed=true]');
+    }
+    await click('.kit-links a[href="#compare/k-file/h-file"]');await wait('.difference');assert.match(await read('.difference'),/叠/);
+    await click('#pane0 [data-view=detail]');await pressed('#pane1 [data-view=detail]');
+    await page.goto(src+'#quiz/endo');await wait('.question');
+    const fifth=new Set();
+    for(let i=0;i<52;i++){
+      assert.equal(await count('.pin'),0);
+      assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
+      await click('[data-option="0"]');await wait('.correct');
+      fifth.add((await read('.correct')).slice(1).trim());await act('continue');
+    }
+    assert.deepEqual(fifth,new Set(endoNames));await wait('.grade');
+    await act('again');await wait('.question');await act('range');await click('dialog [data-mode=tray]');
+    await wait('[data-tray=rootcanal][aria-pressed=true]');
+    const stageLists=["dam-sheet dam-template dam-frame dam-clamp dental-floss dam-punch dam-forceps beavertail endo-shears","pulp-tester bur-block oral-mirror endo-explorer endo-lock endo-spoon access-round endo-z broach aspirator air-tip suction-tip","endo-ruler file-stop file-stand apex-locator k-file h-file k-reamer rotary-file endo-motor gates irrigator","paper-point gutta-point gutta-gun spreader plugger glick lentulo heat-pen woodson-fill"].map(s=>s.split(' '));
+    const rootKeys=stageLists.flat();
+    assert.equal(new Set(rootKeys).size,41);await width(390);
+    const rootHeading=await read('.tray-prompt h1');await use('study');
+    const rootNames=await loc('.tray-index button').evaluateAll(xs=>Object.fromEntries(xs.map(x=>[x.textContent.slice(2),x.dataset.slot])));
+    assert.equal(Object.keys(rootNames).length,41);
+    await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#tray/rootcanal/study'));await act('close');
+    for(let i=0;i<stageLists.length;i++){
+      await click('[data-part="'+i+'"]');assert.deepEqual(await getOrder(),stageLists[i]);
+      for(const w of [320,365,390,641,901,1159,1160,1440]){
+        await width(w);
+        assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tray-head,.tray-tabs button,.endo-steps,.tray-stage,.tray-task')].every(el=>el.scrollWidth<=el.clientWidth+1)),'root overflow '+w);
+      }
+    }
+    await click('.tray-index [data-slot=dam-sheet]');await use('previous');assert.match(await read('.tray-detail h2'),/Woodson/);
+    await use('following');assert.match(await read('.tray-detail h2'),/橡皮障布/);
+    await use('play');assert.equal(await read('.tray-prompt h1'),rootHeading);await width(390);
+    const rootBad=new Set(),rootSeen=new Set(),prior=await records();
+    for(let j=0;j<41;j++){
+      const k=rootNames[await read('.tray-prompt h1')],stage=stageLists.findIndex(a=>a.includes(k));
+      assert.ok(k&&!rootSeen.has(k));rootSeen.add(k);assert.deepEqual(await getOrder(),stageLists[stage]);
+      assert.equal(await read('.endo-steps [aria-current=step] b'),String(stage+1));
+      const miss=[0,10,24,37].includes(j),pick=miss?stageLists[stage].find(v=>v!==k):k;
+      if(miss){rootBad.add(k);await use('lens')}
+      await click('.tray-slot[data-slot='+pick+']');if(miss)await use('confirm');
+      await wait('.tray-slot.hit[data-slot='+k+']');await use('next');
+    }
+    assert.equal(await read('.grade'),'37 / 41');assert.equal(await count('.tray-errors button'),4);
+    assert.deepEqual(await loc('.endo-grades b').allInnerTexts(),['8 / 9','11 / 12','10 / 11','8 / 9']);
+    await click('.tray-errors button');await wait('.tray-detail');await use('play');await use('retry');
+    for(let j=0;j<4;j++){
+      const k=rootNames[await read('.tray-prompt h1')];assert.ok(rootBad.delete(k));
+      await click('.tray-slot[data-slot='+k+']');await use('next');
+    }
+    assert.equal(await read('.grade'),'4 / 4');await use('mix');
+    const mixedRoot=await getOrder();assert.deepEqual(new Set(mixedRoot),new Set(stageLists[0]));assert.notDeepEqual(mixedRoot,stageLists[0]);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('dental-atlas.tray.rootcanal')),'37');
+    assert.deepEqual(await records(),prior);
+    await checkTrays({dam:'dam-sheet dam-template dam-frame dam-clamp dental-floss dam-punch dam-forceps beavertail endo-shears'},'dam-punch',/橡皮障打孔钳/,'dam-forceps');
+    await checkTrays({access:'endo-ruler paper-point bur-block oral-mirror endo-explorer endo-lock endo-spoon glick woodson-fill irrigator endo-shears broach k-file aspirator air-tip suction-tip'},'endo-lock',/牙髓用锁定镊/,'broach');
+    await checkTrays({shaping:'endo-ruler file-stop file-stand apex-locator access-round endo-z broach k-file h-file k-reamer rotary-file endo-motor gates irrigator'},'k-file',/K 锉/,'h-file');
+    await checkTrays({obturation:'endo-ruler gutta-point paper-point bur-block oral-mirror endo-explorer endo-lock endo-spoon spreader plugger glick woodson-fill irrigator endo-shears k-file aspirator air-tip suction-tip'},'plugger',/牙胶垂直加压器/,'spreader');
+    await checkTrays({operative:'section-band section-ring wood-wedge dental-floss oral-mirror hook-probe cotton-pliers dentin-spoon matrix-retainer microbrush liner-tool resin-instrument beavertail woodson-fill curing-light finishing-strip'},'section-ring',/分离环/,'section-band');
+
+
+    for(const [key,scope,n] of [['endo','exam',8],['endo','dam',8],['endo','access',7],['endo','shaping',11],['endo','obturation',8],['endo','operative',10],['implant','augmentation',4],['implant','crestal',12],['implant','lateral',8],['prostho','post',3]]){
       const path='quiz/'+key+'/'+scope;
       await page.goto(src+'#'+path);await wait('.question');assert.ok((await read('.qhead .btn')).includes(n+' 题'));
       await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#'+path));await act('close');
     }
-    for(const [id,query,n] of [['pineapple-bur','骨皮质穿孔钻',1],['crestal-drill','上颌窦提升工具包',20],['gates','矽离子',1],['onegloss','破冠挺',2]]){
+    for(const [id,query,n] of [['pineapple-bur','骨皮质穿孔钻',1],['crestal-drill','上颌窦提升工具包',20],['k-file','拔髓针',1],['k-file','DG16',1],['k-file','H锉',1],['gates','矽离子',1],['onegloss','破冠挺',2]]){
       await page.goto(src+'#learn/'+id);await wait('.library');await loc('.search input').fill(query);
       assert.equal(await count('.card'),n,query);await loc('.search input').fill('');
     }
-    for(const [id,tray,n] of [['titanium-mesh','augmentation',8],['crestal-drill','crestal',14],['core-drill','lateral',10],['thickness-gauge','restoration',8]]){
+    for(const [id,tray,n] of [['titanium-mesh','augmentation',8],['crestal-drill','crestal',14],['core-drill','lateral',10],['thickness-gauge','restoration',8],['k-file','rootcanal',41],['oral-mirror','operative',16]]){
       await page.goto(src+'#learn/'+id);await wait('.kit-links');
       const url='#tray/'+tray+'/study';await click('.kit-links a[href="'+url+'"]');
       await wait('.study-tray');assert.equal(await count('.tray-index button'),n);
@@ -333,6 +406,6 @@ const errors=[];
       await use('play');await wait('.tray-prompt');assert.ok(page.url().endsWith('#tray/'+tray));
     }
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 145 atlas questions, 164 tray questions, magnification, alternate models, four series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 197 atlas questions, 278 tray questions, magnification, alternate models, five series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

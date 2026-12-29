@@ -1,7 +1,7 @@
 // Run directly with Node.js. No network or packages required.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 global.window=global;
-for(const file of ['catalog','forceps','prostho-catalog','ortho-catalog','implant-catalog','instrument-mesh','prostho','ortho','implant','studio'])require('../'+file+'.js');
+for(const file of ['catalog','forceps','prostho-catalog','ortho-catalog','implant-catalog','instrument-mesh','prostho','ortho','implant','endo-catalog','endo','studio'])require('../'+file+'.js');
 const all=ATLAS.flatMap(g=>g.items);
 const ids=new Set(all.map(it=>it.id));
 assert.equal(ids.size,all.length);
