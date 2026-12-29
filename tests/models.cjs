@@ -1,7 +1,7 @@
 // Run directly with Node.js. No network or packages required.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 global.window=global;
-for(const file of ['catalog','forceps','prostho-catalog','ortho-catalog','implant-catalog','instrument-mesh','prostho','ortho','implant','endo-catalog','endo','perio-catalog','perio','surgery-catalog','surgery','studio'])require('../'+file+'.js');
+for(const file of ['catalog','forceps','prostho-catalog','ortho-catalog','implant-catalog','instrument-mesh','prostho','ortho','implant','endo-catalog','endo','perio-catalog','perio','surgery-catalog','surgery','pediatric-catalog','pediatric','studio'])require('../'+file+'.js');
 const all=ATLAS.flatMap(g=>g.items);
 const ids=new Set(all.map(it=>it.id));
 assert.equal(ids.size,all.length);
@@ -30,6 +30,11 @@ for(const group of ATLAS)for(const it of group.items){
   if(group.id==='forceps')assert.ok(o.prongs[0][1]<0&&o.prongs[1][1]>0);
   for (const code of it.teeth||[]) {
     const q=Math.floor(code/10);
+    if(it.primary){
+      assert.ok(q>=5&&q<=8&&code%10>=1&&code%10<=5);
+      assert.equal(q<7,it.jaw==='上颌');
+      continue;
+    }
     assert.ok(q>=1&&q<=4&&code%10>0&&code%10<9);
     assert.equal(q<3,it.jaw==='上颌');if(it.side)assert.equal(q,it.side<0?1:2);
   }
