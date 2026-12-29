@@ -394,7 +394,7 @@ const errors=[];
     await page.goto(src+'#learn/williams');await wait('.perio.by-area');await width(390);
     const perioNames=await loc('.card-name').allInnerTexts();
     assert.equal(new Set(perioNames).size,40);
-    assert.equal(await count('.series button'),6);
+    assert.equal(await count('.series button'),7);
     assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth>0)));
     for(const name of perioNames){
       assert.equal(await read('.info h1'),name);
@@ -426,15 +426,51 @@ const errors=[];
     assert.deepEqual(sixth,new Set(perioNames));await wait('.grade');
     await act('again');await wait('.question');await act('range');await click('dialog [data-mode=tray]');
     await wait('[data-tray=supra][aria-pressed=true]');
-    const periodontal={
+    // The surgery lessons have a separate supplemental group and share
+    // existing forceps, diagnostic instruments and a mallet with other series.
+    await page.goto(src+'#learn/straight-elevator');await wait('.surgery.by-area');await width(390);
+    const surgeryNames=await loc('.card-name').allInnerTexts();
+    assert.equal(new Set(surgeryNames).size,32);
+    assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth>0)));
+    for(const name of surgeryNames){
+      assert.equal(await read('.info h1'),name);
+      assert.equal(await count('.pin'),3,name);await wait('.atlas-pages');
+      await click('.pin[data-view=detail]');await pressed('.presets [data-view=detail]');
+      assert.ok(await realCanvas()>1e5,name);
+      await click('[data-step="1"]');await wait('.presets [data-view=iso][aria-pressed=true]');
+    }
+    for(const w of perioWidths)await fits('.series,.series button,.card,.info,.presets,.filters,.endo-links',w);
+    await click('.surgery-index summary');await click('.surgery-index a');await wait('.difference');
+    await width(390);await page.goto(src+'#quiz/surgery');await wait('.question');
+    const seventh=new Set();
+    for(let i=0;i<32;i++){
+      assert.equal(await count('.pin'),0);
+      assert.equal(new Set(await loc('.answers button').allInnerTexts()).size,4);
+      await click('[data-option="0"]');await wait('.correct');
+      seventh.add((await read('.correct')).slice(1).trim());await act('continue');
+    }
+    assert.deepEqual(seventh,new Set(surgeryNames));await wait('.grade');
+    await act('again');await wait('.question');await act('range');await click('dialog [data-mode=tray]');
+    await wait('[data-tray=extraction][aria-pressed=true]');
+    const practices={
+      extraction:[
+        'oral-mirror hook-probe cotton-pliers molt-nine straight-elevator surgical-spoon tissue-forceps upper-horn-r',
+        'mouth-prop suture-pack hemostat tissue-shears needle-driver suture-shears minnesota surgical-suction',
+        'aspirator gingival-separator luxator periotome upper-anterior upper-premolar lower-molar lower-root'],
+      wisdom:[
+        'oral-mirror hook-probe cotton-pliers blade-12 molt-nine straight-elevator tip-elevator-r tip-elevator-l surgical-spoon tissue-forceps rongeur bone-file',
+        'suture-pack surgical-burs mouth-prop surgical-chisel op-mallet tissue-shears hemostat needle-driver suture-shears minnesota surgical-suction lower-horn',
+        'aspirator cryer-l cryer-r surgical-angle surgical-round surgical-fissure curved-irrigator lower-third'],
       supra:['oral-mirror hook-probe williams cotton-pliers straight-sickle sickle-h6 sickle-204 hoe-md hoe-bl',
         'ultra-unit air-polisher prophy-cup prophy-brush prophy-paste supra-tip air-tip saliva-ejector suction-tip'],
       sub:['oral-mirror hook-probe unc15 cotton-pliers gracey-1 gracey-3 gracey-7 gracey-11 gracey-13 air-tip saliva-ejector suction-tip',
         'ultra-unit odu-explorer nabers columbia langer gracey-5 gracey-9 perio-file sub-tip furcation-tip']
     };
-    const oldPerio=await records();
-    for(const [tray,parts] of Object.entries(periodontal)){
+    const oldRecords=await records();
+    for(const [tray,parts] of Object.entries(practices)){
       const stages=parts.map(v=>v.split(' ')),keys=stages.flat(),len=keys.length;
+      if(tray==='supra')await page.goto(src+'#tray/supra');
+      if(tray==='wisdom')await click('[data-tray=wisdom]');
       if(tray==='sub')await click('[data-tray=sub]');
       await wait('[data-tray='+tray+'][aria-pressed=true]');
       await wait('.perio-page .tray-prompt');
@@ -446,7 +482,7 @@ const errors=[];
       assert.equal(Object.keys(lookUp).length,len);
       assert.deepEqual(Object.values(lookUp),keys);
       await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#tray/'+tray+'/study'));await act('close');
-      for(const i of [0,1]){
+      for(const i of stages.keys()){
         await click('[data-part="'+i+'"]');assert.deepEqual(await getOrder(),stages[i]);
         assert.equal(await count('.tray-slot .sprite'),stages[i].length);
         for(const w of perioWidths)await fits('.series,.series button,.tray-head,.tray-tabs button,.endo-steps,.tray-stage,.tray-task,.tray-index button',w);
@@ -455,18 +491,18 @@ const errors=[];
       for(const key of keys){
         await click('.tray-index [data-slot='+key+']');
         assert.equal(await count('.tray-slot.picked[data-slot='+key+']'),1);
-        assert.equal(await count('.tray-detail [data-open='+key+']'),1);
+        assert.equal(await count('.tray-detail [data-open='+(key==='op-mallet'?'bone-mallet':key)+']'),1,key);
         assert.equal(await count('.tray-close .sprite'),1);
       }
       await use('following');assert.equal(await count('.tray-slot.picked[data-slot=oral-mirror]'),1);
       await use('play');assert.equal(await read('.tray-prompt h1'),first);
       const missed=new Set(),found=new Set();
       for(let i=0;i<len;i++){
-        const k=lookUp[await read('.tray-prompt h1')],p=i<stages[0].length?0:1;
+        const k=lookUp[await read('.tray-prompt h1')],p=stages.findIndex(a=>a.includes(k));
         assert.ok(stages[p].includes(k)&&!found.has(k));found.add(k);
         assert.deepEqual(await getOrder(),stages[p]);
         assert.equal(await read('.endo-steps [aria-current=step] b'),String(p+1));
-        const miss=i===0||i===stages[0].length;
+        const miss=i===stages.slice(0,p).flat().length;
         if(miss){
           missed.add(k);await use('lens');
           await click('.tray-slot[data-slot='+stages[p].find(v=>v!==k)+']');
@@ -475,31 +511,35 @@ const errors=[];
         }else await click('.tray-slot[data-slot='+k+']');
         await wait('.tray-slot.hit[data-slot='+k+']');await use('next');
       }
-      assert.equal(await read('.grade'),(len-2)+' / '+len);
+      assert.equal(await read('.grade'),(len-stages.length)+' / '+len);
       assert.deepEqual(await loc('.endo-grades b').allInnerTexts(),stages.map(a=>(a.length-1)+' / '+a.length));
       await click('.tray-errors button');await wait('.tray-detail');await use('play');await use('retry');
-      for(let i=0;i<2;i++){
+      for(let i=0;i<stages.length;i++){
         const k=lookUp[await read('.tray-prompt h1')];assert.ok(missed.delete(k));
         await click('.tray-slot[data-slot='+k+']');await use('next');
       }
-      assert.equal(await read('.grade'),'2 / 2');await use('mix');
+      assert.equal(await read('.grade'),stages.length+' / '+stages.length);await use('mix');
       assert.deepEqual(new Set(await getOrder()),new Set(stages[0]));
-      assert.equal(await page.evaluate(t=>localStorage.getItem('dental-atlas.tray.'+t),tray),String(len-2));
-      assert.deepEqual(await records(),oldPerio);
+      assert.equal(await page.evaluate(t=>localStorage.getItem('dental-atlas.tray.'+t),tray),String(len-stages.length));
+      assert.deepEqual(await records(),oldRecords);
+      if(tray==='wisdom'){
+        await use('study');await click('[data-tray=extraction]');await wait('[data-tray=extraction][aria-pressed=true]');
+        assert.ok(page.url().endsWith('#tray/extraction/study'));
+      }
     }
     await use('study');await click('[data-tray=supra]');await wait('[data-tray=supra][aria-pressed=true]');
     assert.ok(page.url().endsWith('#tray/supra/study'));
 
-    for(const [key,scope,n] of [['perio','probes',6],['perio','scalers',6],['perio','universal',3],['perio','gracey',11],['perio','power',8],['perio','surgery',6],['endo','exam',8],['endo','dam',8],['endo','access',7],['endo','shaping',11],['endo','obturation',8],['endo','operative',10],['implant','augmentation',4],['implant','crestal',12],['implant','lateral',8],['prostho','post',3]]){
+    for(const [key,scope,n] of [['surgery','elevators',10],['surgery','retraction',5],['surgery','bone',4],['surgery','suture',9],['surgery','rotary',4],['perio','probes',6],['perio','scalers',6],['perio','universal',3],['perio','gracey',11],['perio','power',8],['perio','surgery',6],['endo','exam',8],['endo','dam',8],['endo','access',7],['endo','shaping',11],['endo','obturation',8],['endo','operative',10],['implant','augmentation',4],['implant','crestal',12],['implant','lateral',8],['prostho','post',3]]){
       const path='quiz/'+key+'/'+scope;
       await page.goto(src+'#'+path);await wait('.question');assert.ok((await read('.qhead .btn')).includes(n+' 题'));
       await act('share');assert.ok((await loc('.sharebox input').inputValue()).endsWith('#'+path));await act('close');
     }
-    for(const [id,query,n] of [['williams','UNC15',1],['williams','根分叉',2],['gracey-11','Gracey11/12',3],['williams','牛角型',1],['pineapple-bur','骨皮质穿孔钻',1],['crestal-drill','上颌窦提升工具包',20],['k-file','拔髓针',1],['k-file','DG16',1],['k-file','H锉',1],['gates','矽离子',1],['onegloss','破冠挺',2]]){
+    for(const [id,query,n] of [['straight-elevator','Cryer',2],['molt-nine','骨膜分离器',1],['williams','UNC15',1],['williams','根分叉',2],['gracey-11','Gracey11/12',3],['williams','牛角型',1],['pineapple-bur','骨皮质穿孔钻',1],['crestal-drill','上颌窦提升工具包',20],['k-file','拔髓针',1],['k-file','DG16',1],['k-file','H锉',1],['gates','矽离子',1],['onegloss','破冠挺',2]]){
       await page.goto(src+'#learn/'+id);await wait('.library');await loc('.search input').fill(query);
       assert.equal(await count('.card'),n,query);await loc('.search input').fill('');
     }
-    for(const [id,tray,n] of [['williams','supra',18],['gracey-11','sub',22],['titanium-mesh','augmentation',8],['crestal-drill','crestal',14],['core-drill','lateral',10],['thickness-gauge','restoration',8],['k-file','rootcanal',41],['oral-mirror','operative',16]]){
+    for(const [id,tray,n] of [['molt-nine','extraction',24],['blade-12','wisdom',32],['williams','supra',18],['gracey-11','sub',22],['titanium-mesh','augmentation',8],['crestal-drill','crestal',14],['core-drill','lateral',10],['thickness-gauge','restoration',8],['k-file','rootcanal',41],['oral-mirror','operative',16]]){
       await page.goto(src+'#learn/'+id);await wait('.kit-links');
       const url='#tray/'+tray+'/study';await click('.kit-links a[href="'+url+'"]');
       await wait('.study-tray');assert.equal(await count('.tray-index button'),n);
@@ -507,6 +547,6 @@ const errors=[];
       await use('play');await wait('.tray-prompt');assert.ok(page.url().endsWith('#tray/'+tray));
     }
     assert.deepEqual(errors,[]);
-    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 237 atlas questions, 318 tray questions, magnification, alternate models, six series, topic links, retries, saved set, scores and responsive widths.');
+    console.log('Pass: rendering, rotation, zoom, labels, fullscreen, paging, persistence, filters, sharing, comparison, 269 atlas questions, 374 tray questions, magnification, alternate models, seven series, topic links, retries, saved set, scores and responsive widths.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
