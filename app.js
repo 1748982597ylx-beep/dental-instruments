@@ -9,8 +9,8 @@ const groupOf=item=>ATLAS.find(g=>g.items.includes(item));
 const publicBase='https://1748982597ylx-beep.github.io/dental-instruments/';
 let mode='learn',current=all[0],vs=find(current.pair),viewers=[],labels=true,sync=true,noticeTimer,quiz=null;
 let trayId='prep',alt=false;
-const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra',surgery:'extraction',pediatric:'primary',mucosa:'mucosal-exam'};
-const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'颌面外科',pediatric:'儿牙',mucosa:'黏膜'};
+const lastTrays={prostho:'prep',ortho:'separate',implant:'site',endo:'rootcanal',perio:'supra',surgery:'extraction',pediatric:'primary',mucosa:'mucosal-exam',imaging:'periapical'};
+const trayLabels={prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'颌面外科',pediatric:'儿牙',mucosa:'黏膜',imaging:'影像'};
 let filter='全部',search='',subset=[],stored=true;
 const facet=item=>item.area||item.jaw;
 const topics=g=>[...new Set(g.items.map(facet).filter(Boolean))];
@@ -23,7 +23,8 @@ const topicCodes={'上颌':'upper','下颌':'lower','印模制取':'impression',
   '牙周检查':'probes','手用洁治':'scalers','通用刮治':'universal','分区刮治':'gracey','超声抛光':'power','外科维护':'surgery',
   '牙挺与分离':'elevators','牵开与吸引':'retraction','骨与牙槽窝':'bone','切开与缝合':'suture','外科手机与车针':'rotary',
   '乳牙钳':'forceps','麻醉与敷料':'supplies','隔湿辅助':'isolation','窝沟封闭':'sealant','涂氟与预成冠':'prevention','间隙保持':'space',
-  '视诊与牵开':'visual','测量与摄影':'record','压诊与涂片':'cytology','唾液与口干':'saliva','组织活检':'biopsy','固定与送检':'pathology'};
+  '视诊与牵开':'visual','测量与摄影':'record','压诊与涂片':'cytology','唾液与口干':'saliva','组织活检':'biopsy','固定与送检':'pathology',
+  '口内机与限束':'intraoral','影像接收':'receptors','持片与对准':'holders','CBCT 成像':'gantry','头位支撑':'positioning','咬合与控制':'controls','防护与警示':'protection'};
 function quizPath(group,scope='全部'){
   const part=topicCodes[scope];
   if(group===ATLAS[0]&&!part)return 'quiz';
@@ -86,7 +87,7 @@ function navigation(){
   const nav=[['learn','book','图鉴学习'],['compare','compare','器械对比'],['quiz','quiz','识图练习'],['tray','scan','摆盘练习']];
   $('#nav').innerHTML=nav.map(([id,svg,text])=>`<button data-mode="${id}" ${mode===id?'aria-current="page"':''}>${icon(svg,20)}<span>${text}</span></button>`).join('');
   const group=groupOf(current);
-  const titles={forceps:'拔牙钳',prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'<i>颌面</i>外科',pediatric:'儿牙',mucosa:'黏膜'};
+  const titles={forceps:'拔牙钳',prostho:'修复',ortho:'正畸',implant:'种植',endo:'牙体牙髓',perio:'牙周',surgery:'<i>颌面</i>外科',pediatric:'儿牙',mucosa:'黏膜',imaging:'影像'};
   $('#series').innerHTML=ATLAS.map(g=>{
     const tray=mode==='tray'&&lastTrays[g.id];
     const label=tray?trayLabels[g.id]+'摆盘':g.name;
@@ -167,6 +168,20 @@ function context(v,compare=false){
   </section>`;
 }
 function lessons(group){
+  if(group.id==='imaging')return `<div class="kit-links endo-links" aria-label="口腔影像科专题">
+      <strong>${icon('book',17)}影像科器械识别</strong>
+      <a href="#tray/periapical/study">根尖片 · 看图${icon('next',14)}</a>
+      <a href="#tray/periapical">根尖片练习 · 24 题${icon('next',14)}</a>
+      <a href="#tray/cbct/study">CBCT · 看图${icon('next',14)}</a>
+      <a href="#tray/cbct">CBCT 练习 · 24 题${icon('next',14)}</a></div>
+    <details class="gracey-index imaging-index">
+      <summary>怎样看部件的安装位置，区分易混器械？</summary>
+      <p><a href="#compare/xcp-front/xcp-back">比较前后牙定位器${icon('next',14)}</a>　观察接收器的长边和咬块方向。颜色只对应示例系统。</p>
+      <p><a href="#compare/rv-sensor/psp-plate">比较有线传感器与磷光板${icon('next',14)}</a>　侧看壳体厚度，再看线缆与护线套。</p>
+      <p><a href="#learn/cbct-source/alt">在整机上找射线源${icon('next',14)}</a>　蓝色高亮当前部件。转动机架，观察射线源与对面探测器的相对位置。</p>
+      <p><a href="#quiz/imaging/protection">防护与警示 · 6 题${icon('next',14)}</a>　分清个人防护用品、剂量监测装置和机房标识。</p>
+      <p><a href="#compare/bite-standard/bite-offset">比较两种三维咬块${icon('next',14)}</a>　从上方观察连接柱和咬合台是否错开。</p>
+    </details>`;
   if(group.id==='mucosa')return `<div class="kit-links endo-links" aria-label="口腔黏膜科专题">
       <strong>${icon('book',17)}黏膜科器械识别</strong>
       <a href="#tray/mucosal-exam/study">黏膜检查 · 看图${icon('next',14)}</a>
@@ -209,7 +224,7 @@ function lessons(group){
     return `<div class="kit-links endo-links" aria-label="牙周专题">
       <strong>${icon('book',17)}牙周器械识别</strong>
       <a href="#tray/supra/study">龈上洁治 · 看图${icon('next',14)}</a>
-      <a href="#tray/supra">洁治练习 · 18 题${icon('next',14)}</a>
+      <a href="#tray/supra">洁治练习 · 24 题${icon('next',14)}</a>
       <a href="#tray/sub/study">龈下刮治 · 看图${icon('next',14)}</a>
       <a href="#tray/sub">刮治练习 · 22 题${icon('next',14)}</a></div>
       <details class="gracey-index" ${current.pattern?'open':''}>
@@ -243,12 +258,12 @@ function learn(){
       <div class="meta">${tags(v)}${star(v)}</div>
       <div class="title"><h1>${v.name}</h1></div>
       <p class="english" lang="en">${v.en}</p>
-      ${v.variants?`<div class="variants" role="group" aria-label="器械型号">${v.variants.map((name,i)=>`<button data-variant="${i}" aria-pressed="${alt===!!i}">${name}</button>`).join('')}</div>`:''}${points(v)}${context(v)}
+      ${v.variants?`<div class="variants" role="group" aria-label="${g.id==='imaging'?'部件位置':'器械型号'}">${v.variants.map((name,i)=>`<button data-variant="${i}" aria-pressed="${alt===!!i}">${name}</button>`).join('')}</div>`:''}${points(v)}${context(v)}
       <div class="pager"><button data-step="-1" class="btn">${icon('prev',17)}上一${g.unit}</button><span id="count" aria-live="polite"></span><button data-step="1" class="btn primary">下一${g.unit}${icon('next',17)}</button></div>
     </div>
   </article>
   <section class="library ${g.id} ${v.use?'by-area':''}"><div class="libhead">
-      <div class="libtitle"><h2>${['mucosa','pediatric'].includes(g.id)?g.name:g.name.replace('口腔','')}图鉴</h2><span class="total" aria-live="polite"></span></div>
+      <div class="libtitle"><h2>${['imaging','mucosa','pediatric'].includes(g.id)?g.name:g.name.replace('口腔','')}图鉴</h2><span class="total" aria-live="polite"></span></div>
       <div class="filters" role="group" aria-label="筛选器械">${['全部',...topics(g)].map(x=>`<button aria-pressed="${filter===x}" data-filter="${x}">${x}</button>`).join('')}</div>
       <label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" maxlength="48"></label>
     </div>${lessons(g)}<div class="grid" id="cards"></div>
@@ -343,7 +358,7 @@ function practice(){
         <button class="btn primary" data-do="continue">${index===round.length-1?'查看成绩':'下一题'}${icon('right',17)}</button>`:
         `<button class="text" data-do="clue" aria-expanded="${!!q.clue}">${icon('bulb',17)}${q.clue?'收起提示':'给我提示'}</button><p ${q.clue?'':'hidden'}>${q.item.clue}</p>`}</div>
     </div></article>
-    <div class="qfoot"><span>${q.item.use?'旋转模型或切到局部特写，观察工作端和连接方式。':'可旋转模型、查看侧面或放大钳喙。左右按患者方向判断。'}</span><button class="text" data-do="review">错题本（${wrong.size}）</button></div>
+    <div class="qfoot"><span>${groupOf(q.item).id==='imaging'?'转动模型或查看局部特写，观察开口、接线和支撑结构。':q.item.use?'旋转模型或切到局部特写，观察工作端和连接方式。':'可旋转模型、查看侧面或放大钳喙。左右按患者方向判断。'}</span><button class="text" data-do="review">错题本（${wrong.size}）</button></div>
   </section>`;
   viewers.push(new Viewer($('#model'),q.item,groupOf(q.item),{quiz:true}));
 }
@@ -413,6 +428,7 @@ function help(){
     <p>先看侧面轮廓，再看钳喙特写。左右型可切到「辨侧」，模型按面对患者的方向摆放。<b>画面左侧对应患者右侧。</b>自由旋转后请重新点「辨侧」恢复方向。</p>
     <p>修复器械可按印模制取、牙体预备、固定修复、义齿制作、数字化和桩道预备筛选。点第一个部件标注查看特写。进入识图练习，点题数按钮可单练一个场景，再点分享即可生成该专题的练习链接。</p>
     <h3>摆盘练习</h3>
+    <p>影像科分根尖片拍摄、CBCT 检查两套。图鉴中部分条目可切换到整机、支架或组装位置，蓝色标出对应部件。每套有 18 道专项题和 6 道共用的防护与警示题。第 4 组是辅助辨认，图中用品不表示各项检查都需使用。</p>
     <p>黏膜科有口腔黏膜检查、口腔黏膜活检两套自编练习。检查盘后两组为辅助项目。活检盘第 2 组可以同时放大工作端。各组为辨认而编排，顺序不表示临床步骤。</p>
     <p>儿牙有乳牙拔除和窝沟封闭两套练习。乳牙拔除是自编辨认组合，最后一组比较 6 种乳牙钳。窝沟封闭前两组为图谱 16 项，另有 8 项补充。两套均可分组看图、查看局部特写和重练错题。</p>
     <p>颌面外科有普通拔牙和阻生智齿拔除两套练习，前两组保留图谱示例，末组为补充题。点「看图学习」可切换分组，点「放大观察」可先看局部再确认答案。图中的弯向标记不指患者牙位。</p>
@@ -424,7 +440,10 @@ function help(){
     <h3>牙位和编号</h3>
     <p>蓝色标出示例牙位。按 FDI 两位数记录恒牙，第一位 1、2、3、4 依次指患者右上、左上、左下、右下，第二位从中线向后数。乳牙用 5、6、7、8 表示右上、左上、左下、右下，第二位从中线向后数 1 至 5。儿牙中搜索 54 可查右上第一乳磨牙的示例钳型。搜索 16 可找到对应右上第一磨牙的器械。图鉴序号仅用于浏览，和厂商货号无关。</p>
     <h3>学习范围</h3>
-    <p>本版共 321 件，包括 24 件口腔黏膜科器械及用品、28 件儿童口腔科器械、材料及装置、32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <p>本版共 363 件，包括 42 件口腔影像科设备、部件及用品、24 件口腔黏膜科器械及用品、28 件儿童口腔科器械、材料及装置、32 件口腔颌面外科器械及材料、40 件牙周器械及材料、52 件牙体牙髓器械及材料、14 把成人拔牙钳、41 件口腔修复器械、34 件正畸器械及附件、56 件种植器械及组件。不同厂家的结构、弯度和命名可能有差异。三维模型为原创教学示意，比例和细节有所简化，颜色、色环与刻度仅作示意。内容未经独立临床审校，仅供辨认学习，不能作为临床选械、操作、比色或加工依据。</p>
+    <h3>口腔影像科器械</h3><ul>
+      <li>参考 Boyd《口腔器械图谱》中译第 5 版第 342、344、347、352–353、363–364、366–367 页及英文第 6 版 PDF 第 382–383、386–392、400–405、409 页。示例包含不同接收方式和机型，外形、位置和配色依产品而异。</li>
+      <li>设备和附件图示参考${sourcesFor('imaging')}。</li></ul>
     <h3>口腔黏膜科器械</h3><ul>
       <li>口镜、棉用镊及外科器械参考 Boyd 中译第 5 版第 2、4、248–259 页及英文第 6 版 PDF 第 25、27–28、284–298 页。两套均为教学选编，包含备选器械及辅助用品。</li>
       <li>专题资料见${sourcesFor('mucosa')}。</li></ul>

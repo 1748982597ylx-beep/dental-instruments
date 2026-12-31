@@ -2,15 +2,45 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-现有 **321 件器械、材料及装置**，包括 **24 件口腔黏膜科器械及用品**、**28 件儿童口腔科器械、材料及装置**、 **32 件口腔颌面外科器械及材料**、**40 件牙周器械及材料**、**52 件牙体牙髓器械及材料**、**56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **363 件器械、材料及装置**，包括 **42 件口腔影像科设备、部件及用品**、**24 件口腔黏膜科器械及用品**、**28 件儿童口腔科器械、材料及装置**、 **32 件口腔颌面外科器械及材料**、**40 件牙周器械及材料**、**52 件牙体牙髓器械及材料**、**56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
 
-署名 **呼伦贝尔新羊羊**。全站有 321 道识图题和 27 套摆盘练习（共 466 题）。
+署名 **呼伦贝尔新羊羊**。全站有 363 道识图题和 29 套摆盘练习（共 514 题）。
 
 [![上颌前牙钳三维图鉴](docs/interface-light.webp)](https://1748982597ylx-beep.github.io/dental-instruments/)
 
 手机上方可选科目，底部可在图鉴学习、器械对比、识图练习和摆盘练习间切换。点右上角的半黑半白圆形按钮，选择浅色、深色或跟随系统。切换外观会保留当前视角、缩放比例和答题进度。
 
 [手机界面](docs/interface-phone.webp) · [深色界面](docs/interface-dark.webp)
+
+## 口腔影像科
+
+[影像科三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/#learn/intraoral-unit) · [CBCT 整机](https://1748982597ylx-beep.github.io/dental-instruments/#learn/cbct-unit) · [42 道识图题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging) · [图鉴二维码](docs/qr-imaging.png) · [识图二维码](docs/qr-imaging-quiz.png)
+
+| 整套器械识别 | 看图学习 | 专题练习，每组 6 题 | 手机扫码 |
+| --- | --- | --- | --- |
+| [根尖片拍摄 · 24 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/periapical) | [分组学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/periapical/study) | [主机与限束](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/intraoral)、[影像接收](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/receptors)、[持片与对准](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/holders) | [练习](docs/qr-periapical.png) · [学习](docs/qr-periapical-study.png) |
+| [CBCT 检查 · 24 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/cbct) | [分组学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/cbct/study) | [机架与成像](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/gantry)、[头位支撑](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/positioning)、[咬合与控制](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/controls) | [练习](docs/qr-cbct.png) · [学习](docs/qr-cbct-study.png) |
+
+**根尖片拍摄**　先看口内机的管头、定位筒和限束器，再比较不同影像接收器。切到第 3 组，点「同时放大六处细节」，观察前牙、后牙及根管治疗用定位器的夹持方向与咬块形态。此处配色仅对应示例系统。
+
+[![根尖片拍摄持片器分组](docs/imaging-periapical.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/periapical/study)
+
+**CBCT 检查**　先观察机架，再找头位支撑和咬合定位附件。不同设备会有不同的安装方式。展开单件的「整机位置」「支架位置」或「组装位置」可把部件放回原处。20 个位置视图用蓝色标出选中部件，可旋转、放大和分享。
+
+[![CBCT 整机和成像部件](docs/imaging-cbct.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/cbct/study)
+
+[![CBCT 探测器的安装位置](docs/imaging-location.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#learn/cbct-panel/alt)
+
+| 观察重点 | 三维模型 | 手机扫码 |
+| --- | --- | --- |
+| 接收器的厚度、线缆与护套 | [有线传感器与磷光板](https://1748982597ylx-beep.github.io/dental-instruments/#compare/rv-sensor/psp-plate) | [对比](docs/qr-imaging-psp.png) |
+| 接收器的长边与咬块走向 | [前牙与后牙定位器](https://1748982597ylx-beep.github.io/dental-instruments/#compare/xcp-front/xcp-back) · [瞄准环位置](https://1748982597ylx-beep.github.io/dental-instruments/#learn/aim-ring/alt) | [对比](docs/qr-imaging-xcp.png) |
+| 旋转臂两端的小窗与大平面 | [射线源与探测器](https://1748982597ylx-beep.github.io/dental-instruments/#compare/cbct-source/cbct-panel) · [探测器位置](https://1748982597ylx-beep.github.io/dental-instruments/#learn/cbct-panel/alt) | [整机](docs/qr-cbct-unit.png) · [对比](docs/qr-cbct-compare.png) · [位置](docs/qr-cbct-location.png) |
+| 切牙挡与插接柱的相对位置 | [常规与偏置咬块](https://1748982597ylx-beep.github.io/dental-instruments/#compare/bite-standard/bite-offset) · [偏置咬块位置](https://1748982597ylx-beep.github.io/dental-instruments/#learn/bite-offset/alt) | [对比](docs/qr-imaging-offset.png) |
+
+**第四组共用题**　[防护与警示 · 6 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/imaging/protection)包括大领铅橡胶颈套、防护围裙、防护帽、个人剂量计、机房警告标志与工作状态指示灯。两套各有 18 道专项题及本组 6 道辅助辨认题，各自计分。是否选用某项防护用品，需核对适用规范和检查要求。
+
+两套练习为教学选编，包含整机、部件、替代配置和隔离用品。每套按辨认主题分组，连续计分并支持错题重练。图中的相对大小经过调整，分组不代表单次检查的必备清单或操作顺序，不能用于选择曝光条件或指导实际检查。
 
 ## 口腔黏膜科
 
@@ -311,6 +341,10 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 影像科参考 Boyd《口腔器械图谱》中译第 5 版第 20 章第 342、344、347、352–353、363–364、366–367 页及英文第 6 版 PDF 第 382–383、386–392、400–405、409 页。仅发布自行绘制的教学模型和说明。
+- 防护与警示的名称参考国家卫生健康委发布的 [GBZ 130—2020 第 6.4.4 条及表 4](https://www.nhc.gov.cn/wjw/pcrb/202004/e9869f761b514a8c95ec2471596e9988/files/1739781028657_55110.pdf#page=14)。图示简化了灯箱提示文字和防护用品结构，仅供辨认。
+- 口内机与接收器参考 [CS 2200 机身组件图](https://www.carestreamdental.com/globalassets/resource-library/hardware/intraoral-generators/cs-2200/english/sm761_cs2200_user_ed02_en.pdf#page=11)、[RVG 传感器及隔离套](https://www.carestreamdental.com/globalassets/resource-library/hardware/intraoral-sensors/rvg-142-5200-and-6200/user-guide/ed10/sm846_rvg_142_5200_6200_user_installation_ed10_english-en.pdf#page=28)、[CS 7600 成像板系统](https://help.carestreamdental.com/rh/web/server/CS_Imaging/projects_responsive/CS3160_HardwareWorkbook/Using_the_CS_7600_Intraoral_System.htm)及[成像板保护袋](https://www.carestreamdental.com/globalassets/resource-library/hardware/imaging-plate-systems/cs-7600/english/8j4071_cs-7600_user_ed09_english_en.pdf#page=15)。持片器参考 [Rinn XCP 前后牙定位器](https://www.dentsplysirona.com/content/dam/dentsply/pim/manufacturer/Preventive/X_ray/Arms__Rings/Short_Arm/XCP-Intraoral-Radiography-Education-Manual_export.pdf#page=8)和[根管治疗用持片器](https://www.dentsplysirona.com/content/dam/dentsply/pim/manufacturer/Preventive/X_ray/Sensor_Holders/Autoclavable/ComfortWand_Universal_Sensor_Holder/XCP-Intraoral-Radiography-Education-Manual.pdf#page=13)。
+- CBCT 立柱式机架和附件参考 CS 8200 3D 的[部件图 4](https://www.carestreamdental.com/globalassets/resource-library/hardware/extraoral-imaging/cs-8200-3d/cs-8200-3d-scan-ceph/english/sm987_cs8100f_81003df_82003d_user_ed07_english_en.pdf#page=10)、[头颏定位架](https://help.carestreamdental.com/rh/web/server/CS82003D/projects_responsive/SMA65/Head_and_Chin_Rest.htm)、[定位面板](https://help.carestreamdental.com/rh/web/server/CS82003D/projects_responsive/SMA65/Positioning_Panel.htm)、[咬块与附件](https://help.carestreamdental.com/rh/web/server/CS82003D/projects_responsive/SMA65/Positioning_Accessories.htm)及[曝光遥控器](https://help.carestreamdental.com/rh/web/server/CS82003D/projects_responsive/SMA65/X-Ray_Remote_Control_Overview.htm)。
 - 黏膜科两盘的口镜、棉用镊、麻醉和外科器械参考 Boyd 中译第 5 版第 2、4、20–23、246–259 页及英文第 6 版 PDF 第 25、27–28、47–51、281–298 页。两套均按辨认目的选编。
 - 检查与记录参考[口腔检查图示](https://health.uconn.edu/connecticut-area-health-education-center-network/wp-content/uploads/sites/190/2018/05/mfwc_oralexam.pdf)、[口内摄影](https://pmc.ncbi.nlm.nih.gov/articles/PMC9275315/)、[玻片压诊](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045694/)、[细胞学等辅助检查](https://www.ada.org/resources/research/science/evidence-based-dental-research/oral-cancer-guideline/)和 [GC 唾液检测用品](https://www.gc.dental/sea/sites/sea.gc.dental/files/products/downloads/salivacheckbuffer/ifu/saliva-check-buffer-ifu.pdf)。
 - 活检、涂片及送检参考[口腔软组织活检与组织固定](https://pmc.ncbi.nlm.nih.gov/articles/PMC10829751/)、[UC San Diego 经口活检器械](https://health.ucsd.edu/globalassets/content/for-health-care-professionals/medical-staff/standardized-procedures/sp102-transoral-biopsy.pdf)、[Augusta University 送检用品](https://www.augusta.edu/dentalmedicine/academics/departments/oraldiag/documents/biopsy-specimen-submission-instructions.pdf)和[密歇根大学口腔病理服务](https://dent.umich.edu/patient-care/specialty-clinics/comprehensive-clinical-pathology-services/oral-and-maxillofacial)。
@@ -346,11 +380,12 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理两套黏膜科、两套儿牙、两套颌面外科、两套牙周、六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
+5. [trays.js](trays.js) 管理两套影像科、两套黏膜科、两套儿牙、两套颌面外科、两套牙周、六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
 6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。该图含 56 件种植器械与 8 件修复器械。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
 7. [endo-catalog.js](endo-catalog.js) 收录牙体牙髓器械及材料的资料和对比组合，[endo.js](endo.js) 建立三维模型。用 `node tests/endo-tray.cjs` 分别渲染整件和工作端，将导出图转成同尺寸的 endo-tray.webp。根管全套同一轮中每项只对应一个分组，备用镊和多种规格的材料合并计分。
 8. [perio-catalog.js](perio-catalog.js) 包含牙周条目、牙面与型号索引及对比说明。[perio.js](perio.js) 定义工作端截面、弯柄和刻度。用 `node tests/perio-tray.cjs` 输出摆盘所用的整件和特写图，按原尺寸转成 perio-tray.webp。与其他科目共用的器械沿用原图。
 9. [surgery-catalog.js](surgery-catalog.js) 收录外科器械和识别要点，[surgery.js](surgery.js) 定义三维模型。用 `node tests/surgery-tray.cjs` 渲染整件与特写，按原尺寸转成 surgery-tray.webp。已有的拔牙钳、检查器械、麻醉注射器和骨锤共用原模型。
 10. [pediatric-catalog.js](pediatric-catalog.js) 收录儿牙资料、乳牙牙位和配对，[pediatric.js](pediatric.js) 定义各件模型和乳牙钳独立参数。用 Node 和 pngjs 运行 `node tests/pediatric-tray.cjs`，再将输出图转为同尺寸的 pediatric-tray.webp。两套练习共用其他科目的检查、隔湿和辅助器械模型。
 11. [mucosa-catalog.js](mucosa-catalog.js) 收录黏膜科资料、配对及参考链接，[mucosa.js](mucosa.js) 定义三维模型。用 Node 和 pngjs 运行 `node tests/mucosa-tray.cjs`，将生成的文件按原尺寸转为 mucosa-tray.webp。两套练习共用口镜、剪刀等已有模型，唇颊牵开器和调拌刀使用适合本盘的视角。
-12. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。`node tests/browser.cjs` 检查学习和练习流程，`node tests/appearance.cjs` 检查触控导航、不同屏宽和外观切换。两项浏览器测试需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+12. [imaging-catalog.js](imaging-catalog.js) 收录影像科资料、配对和链接，[imaging.js](imaging.js) 定义单件及组合模型。运行 `node tests/imaging-tray.cjs` 生成整件和局部特写图，按 2160 × 3780 原尺寸转为 imaging-tray.webp。每组六项，最后一组在两套练习中复用。
+13. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。`node tests/browser.cjs` 检查学习和练习流程，`node tests/appearance.cjs` 检查触控导航、不同屏宽和外观切换。两项浏览器测试需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
