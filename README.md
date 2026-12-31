@@ -2,15 +2,49 @@
 
 [打开三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/) · [上颌左右磨牙钳辨侧](https://1748982597ylx-beep.github.io/dental-instruments/#compare/upper-molar-r/upper-molar-l) · [下颌磨牙钳与牛角钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/lower-molar/lower-horn) · [识图练习](https://1748982597ylx-beep.github.io/dental-instruments/#quiz) · [手机扫码](docs/qr.png)
 
-现有 **297 件器械、材料及装置**，包括 **28 件儿童口腔科器械、材料及装置**、 **32 件口腔颌面外科器械及材料**、**40 件牙周器械及材料**、**52 件牙体牙髓器械及材料**、**56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
+现有 **321 件器械、材料及装置**，包括 **24 件口腔黏膜科器械及用品**、**28 件儿童口腔科器械、材料及装置**、 **32 件口腔颌面外科器械及材料**、**40 件牙周器械及材料**、**52 件牙体牙髓器械及材料**、**56 件口腔种植器械及组件**、**34 件正畸器械及附件**、**41 件口腔修复器械** 和 **14 把成人拔牙钳**。手机和电脑都能直接打开。无需登录，设备支持 Canvas 2D 即可旋转观察。
 
-署名 **呼伦贝尔新羊羊**。全站有 297 道识图题和 25 套摆盘练习（共 418 题）。
+署名 **呼伦贝尔新羊羊**。全站有 321 道识图题和 27 套摆盘练习（共 466 题）。
 
 [![上颌前牙钳三维图鉴](docs/interface-light.webp)](https://1748982597ylx-beep.github.io/dental-instruments/)
 
 手机上方可选科目，底部可在图鉴学习、器械对比、识图练习和摆盘练习间切换。点右上角的半黑半白圆形按钮，选择浅色、深色或跟随系统。切换外观会保留当前视角、缩放比例和答题进度。
 
 [手机界面](docs/interface-phone.webp) · [深色界面](docs/interface-dark.webp)
+
+## 口腔黏膜科
+
+[进入黏膜科三维图鉴](https://1748982597ylx-beep.github.io/dental-instruments/#learn/tongue-blade) · [24 道识图题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa) · [图鉴二维码](docs/qr-mucosa.png) · [识图二维码](docs/qr-mucosa-quiz.png)
+
+| 整套器械识别 | 看图学习 | 分组题数 | 手机扫码 |
+| --- | --- | --- | --- |
+| [口腔黏膜检查 · 24 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/mucosal-exam) | [分组学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/mucosal-exam/study) | 视诊牵开 8、测量摄影 6、压诊涂片 6、唾液口干 4 | [练习](docs/qr-mucosal-exam.png) · [学习](docs/qr-mucosal-exam-study.png) |
+| [口腔黏膜活检 · 24 题](https://1748982597ylx-beep.github.io/dental-instruments/#tray/biopsy) | [分组学习](https://1748982597ylx-beep.github.io/dental-instruments/#tray/biopsy/study) | 检查与麻醉 8、牵开与取材 8、缝合与送检 8 | [练习](docs/qr-biopsy.png) · [学习](docs/qr-biopsy-study.png) |
+
+**黏膜检查**　后两组为辅助检查。点「压诊涂片」中的「同时放大工作端」，可以比较棉拭子和细胞刷。载玻片只计一次。调拌刀按 Augusta University 的涂片用品清单列作刮片工具示例。唾液试条形态和颜色以实物说明为准。
+
+[![压诊与涂片用品](docs/mucosa-exam.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/mucosal-exam/study)
+
+**黏膜活检**　点「牵开与取材」中的「同时放大工作端」，可观察环形刃、杯形钳口、霰粒肿夹和有齿镊。看图和练习时均能切换，编号不变。标本瓶只示意外形，瓶盖颜色不能确定介质，标本要求需与接收实验室核对。
+
+[![黏膜活检器械工作端对照](docs/mucosa-biopsy.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#tray/biopsy/study)
+
+两套均为教学自编，包含不同器械示例，按辨认主题分组。摆放顺序和比例仅为学习服务，不能作为临床备物或操作依据。刷检属于细胞学辅助检查，不能替代组织活检。
+
+### 黏膜科专题
+
+| 专题 | 识别内容 | 专项练习 |
+| --- | --- | --- |
+| 视诊与牵开 | 木质压舌板、Weider 舌颊牵开器、笔式及头戴式检查灯 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/visual) |
+| 测量与摄影 | 病损测量尺、开口度测量尺、摄影反光板、黑色背景板 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/record) |
+| 压诊与涂片 | 载玻片、载玻片盒、口腔棉拭子、口腔细胞刷 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/cytology) |
+| 唾液与口干 | 黏膜湿度计、唾液收集量杯、pH 试纸及缓冲能力试条 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/saliva) · [扫码](docs/qr-mucosa-saliva.png) |
+| 组织活检 | 手持活检环切器、杯状活检钳、霰粒肿夹、Adson 有齿组织镊 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/biopsy) · [扫码](docs/qr-mucosa-biopsy.png) |
+| 固定与送检 | 细胞涂片固定喷雾剂、组织标本瓶、标本送检袋、病理检查申请单 | [4 题](https://1748982597ylx-beep.github.io/dental-instruments/#quiz/mucosa/pathology) |
+
+[手持活检环切器与杯状活检钳](https://1748982597ylx-beep.github.io/dental-instruments/#compare/biopsy-punch/biopsy-cup) · [扫码](docs/qr-mucosa-tips.png)　[棉拭子与细胞刷](https://1748982597ylx-beep.github.io/dental-instruments/#compare/oral-swab/oral-brush) · [扫码](docs/qr-mucosa-swab.png)
+
+[![活检环切器与杯状活检钳局部对比](docs/mucosa-pair.webp)](https://1748982597ylx-beep.github.io/dental-instruments/#compare/biopsy-punch/biopsy-cup)
 
 ## 儿童口腔科
 
@@ -277,6 +311,9 @@
 
 三维模型均为原创教学示意，使用参数化曲线、曲面与实体网格构建。比色板颜色、车针色环和仪器刻度均为示意，不可用于选色、选型或测量。模型展示有代表性的外形，放大部分特征以便辨认。不同厂家和系列的名称、弯度、开合间隙及钳喙设计均可能不同。内容未经独立临床审校，只用于器械辨认学习，不能作为临床选械、诊疗操作、手术规划或加工依据。
 
+- 黏膜科两盘的口镜、棉用镊、麻醉和外科器械参考 Boyd 中译第 5 版第 2、4、20–23、246–259 页及英文第 6 版 PDF 第 25、27–28、47–51、281–298 页。两套均按辨认目的选编。
+- 检查与记录参考[口腔检查图示](https://health.uconn.edu/connecticut-area-health-education-center-network/wp-content/uploads/sites/190/2018/05/mfwc_oralexam.pdf)、[口内摄影](https://pmc.ncbi.nlm.nih.gov/articles/PMC9275315/)、[玻片压诊](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045694/)、[细胞学等辅助检查](https://www.ada.org/resources/research/science/evidence-based-dental-research/oral-cancer-guideline/)和 [GC 唾液检测用品](https://www.gc.dental/sea/sites/sea.gc.dental/files/products/downloads/salivacheckbuffer/ifu/saliva-check-buffer-ifu.pdf)。
+- 活检、涂片及送检参考[口腔软组织活检与组织固定](https://pmc.ncbi.nlm.nih.gov/articles/PMC10829751/)、[UC San Diego 经口活检器械](https://health.ucsd.edu/globalassets/content/for-health-care-professionals/medical-staff/standardized-procedures/sp102-transoral-biopsy.pdf)、[Augusta University 送检用品](https://www.augusta.edu/dentalmedicine/academics/departments/oraldiag/documents/biopsy-specimen-submission-instructions.pdf)和[密歇根大学口腔病理服务](https://dent.umich.edu/patient-care/specialty-clinics/comprehensive-clinical-pathology-services/oral-and-maxillofacial)。
 - 乳牙拔除组合参考 Boyd《口腔器械图谱》中译第 5 版第 21、23、30、198、295 页及英文第 6 版 PDF 第 49、51、59、231–232、335–336 页。乳牙钳类别参考 [HuFriedyGroup 器械目录第 62–63 页](https://www.hufriedygroup.com/sites/default/files/2023-02/GC-HFG2023-Surgical-Catalog-HF711-2212-web.pdf#page=33)，另见 [AAPD 儿童口腔外科资料](https://www.aapd.org/globalassets/media/policies_guidelines/bp_oralsurgery26.pdf#page=3)。
 - 窝沟封闭盘见中译第 206 页和英文 PDF 第 240 页。辅助器材参考中译第 35、126、198–199 页及英文 PDF 第 65、81–82、165–166、231–233 页。材料与冠模另参考 Solventum 的[封闭剂](https://www.solventum.com/en-us/home/v/v000154468/)、[氟保护漆](https://assets.solventum.com/is/content/mmmspinco/Clinpro_Products_Family_Brochure_ESpdf#page=12)、[乳磨牙钢冠](https://www.solventum.com/en-us/home/f/b00007821/)及[乳前牙透明成形冠](https://www.solventum.com/en-us/home/f/b00007873/)。间隙保持器分类见 [AAPD 牙列发育与咬合管理](https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition.pdf#page=9)。
 - 口腔颌面外科参考 Boyd《口腔器械图谱》中译第 5 版第 36、52、62、67、246–259、272–297 页，英文第 6 版 PDF 第 66–67、85–86、95、100、281–298、308–337 页。两盘完整图注见中译第 295–296 页、英文 PDF 第 335–337 页。为适应小屏，重排位置并调整了比例。
@@ -309,10 +346,11 @@
 2. [forceps.js](forceps.js) 定义拔牙钳的轮廓、喙端、关节与标注位置。增加牙钳时需配好 shape，并将同名透明缩略图放在 images/ 下，文件名为器械 id 加 .webp。
 3. 增加其他器械种类时，建立独立的模型文件，在 index.html 中引入。向 ATLAS 数组增加分类，设置名称、量词、练习问题、工作端称谓、标注和模型构造器。可仿照 [prostho-catalog.js](prostho-catalog.js) 设置场景、用途、部位标注、易混组合与练习提示，参考 [prostho.js](prostho.js) 定义三维结构、标注锚点、四组视角和局部特写的中心与范围。同步更新 [app.js](app.js) 的专题链接与资料来源。
 4. [studio.js](studio.js) 负责三角网格的投影和金属光照，[graphics.js](graphics.js) 绘制牙位示意及图标。[vendor/qrcode.js](vendor/qrcode.js) 用于本地生成二维码，附 [MIT 许可](vendor/qrcode-LICENSE.txt)。
-5. [trays.js](trays.js) 管理两套儿牙、两套颌面外科、两套牙周、六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
+5. [trays.js](trays.js) 管理两套黏膜科、两套儿牙、两套颌面外科、两套牙周、六套牙体牙髓、六套种植、四套正畸和三套修复摆盘的图形、位置、辨认要点和练习状态。正畸模型见 [ortho.js](ortho.js)，资料见 [ortho-catalog.js](ortho-catalog.js)，与修复器械共用 [instrument-mesh.js](instrument-mesh.js)。用 Node 和 pngjs 运行 [tests/tray-models.cjs](tests/tray-models.cjs) 后将导出图转成同尺寸的 ortho-tray.webp。摆盘题目与三维图鉴分开计数。
 6. [implant-catalog.js](implant-catalog.js) 提供种植条目、对比组合和参考资料，[implant.js](implant.js) 定义模型。用 Node 和 pngjs 运行 `node tests/implant-tray.cjs` 后，将导出图转为同尺寸的 implant-tray.webp。该图含 56 件种植器械与 8 件修复器械。增删条目或调整顺序时需重新导出，并同步 [trays.js](trays.js) 的图像尺寸。
 7. [endo-catalog.js](endo-catalog.js) 收录牙体牙髓器械及材料的资料和对比组合，[endo.js](endo.js) 建立三维模型。用 `node tests/endo-tray.cjs` 分别渲染整件和工作端，将导出图转成同尺寸的 endo-tray.webp。根管全套同一轮中每项只对应一个分组，备用镊和多种规格的材料合并计分。
 8. [perio-catalog.js](perio-catalog.js) 包含牙周条目、牙面与型号索引及对比说明。[perio.js](perio.js) 定义工作端截面、弯柄和刻度。用 `node tests/perio-tray.cjs` 输出摆盘所用的整件和特写图，按原尺寸转成 perio-tray.webp。与其他科目共用的器械沿用原图。
 9. [surgery-catalog.js](surgery-catalog.js) 收录外科器械和识别要点，[surgery.js](surgery.js) 定义三维模型。用 `node tests/surgery-tray.cjs` 渲染整件与特写，按原尺寸转成 surgery-tray.webp。已有的拔牙钳、检查器械、麻醉注射器和骨锤共用原模型。
 10. [pediatric-catalog.js](pediatric-catalog.js) 收录儿牙资料、乳牙牙位和配对，[pediatric.js](pediatric.js) 定义各件模型和乳牙钳独立参数。用 Node 和 pngjs 运行 `node tests/pediatric-tray.cjs`，再将输出图转为同尺寸的 pediatric-tray.webp。两套练习共用其他科目的检查、隔湿和辅助器械模型。
-11. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。`node tests/browser.cjs` 检查学习和练习流程，`node tests/appearance.cjs` 检查触控导航、不同屏宽和外观切换。两项浏览器测试需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。
+11. [mucosa-catalog.js](mucosa-catalog.js) 收录黏膜科资料、配对及参考链接，[mucosa.js](mucosa.js) 定义三维模型。用 Node 和 pngjs 运行 `node tests/mucosa-tray.cjs`，将生成的文件按原尺寸转为 mucosa-tray.webp。两套练习共用口镜、剪刀等已有模型，唇颊牵开器和调拌刀使用适合本盘的视角。
+12. 运行 `node tests/models.cjs` 检查模型、视图、左右、牙位、缩略图及对比配对。`node tests/browser.cjs` 检查学习和练习流程，`node tests/appearance.cjs` 检查触控导航、不同屏宽和外观切换。两项浏览器测试需要 Playwright 和 Chromium，可用 CHROME_BIN 指定浏览器可执行文件。测试使用独立配置和本地文件，不验证医学准确性。

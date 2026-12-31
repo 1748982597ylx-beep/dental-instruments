@@ -232,10 +232,54 @@ const pediatricSources={
   primary:'教学自编组合。检查与麻醉、辅助与敷料参考 Boyd《口腔器械图谱》中译第 5 版第 21、23、30、198、295 页及英文第 6 版 PDF 第 49、51、59、231–232、335–336 页。第三组按 HuFriedyGroup 目录第 62–63 页整理 6 种乳牙钳，供比较上、下颌及不同喙形。多种钳型并列仅供辨型。成人拔牙盘的术式和选械不能直接套用到乳牙。',
   sealant:'前两组按 Boyd《口腔器械图谱》中译第 5 版第 206 页及英文第 6 版 PDF 第 240 页完整收录 16 项，按辨认主题重新排布。棉卷与支架、咬合纸与夹、封闭剂与涂头、手机与杯形附件各合为一项，微刷按一类计。第三组另外列出抛光膏、光固化灯、遮光板和 5 件橡皮障相关用品。隔湿方式与器材配置可有不同，材料应核对标签。'
 };
+// Alternative tools are shown together to train visual discrimination.
+// The last two examination groups are adjuncts, not a clinical protocol.
+const mucosaSets={
+  'mucosal-exam':{name:'口腔黏膜检查',pages:[
+    traySet('视诊牵开','exam-headlight gauze-pad',
+      'exam-light oral-mirror tongue-blade weider cotton-pliers saliva-ejector'),
+    traySet('测量摄影','exam-retractor opening-scale',
+      'mucosa-ruler unc15 photo-mirror photo-contrast'),
+    traySet('压诊涂片','glass-slide slide-mailer',
+      'oral-swab oral-brush smear-spatula cyto-fix'),
+    traySet('唾液口干','',
+      'moisture-meter saliva-cup saliva-ph saliva-buffer')
+  ]},
+  biopsy:{name:'口腔黏膜活检',pages:[
+    traySet('检查与麻醉','topical-pack anesthetic-cartridge mouth-prop',
+      'oral-mirror cotton-pliers aspirator anesthetic-short surgical-suction'),
+    traySet('牵开与取材','',
+      'weider minnesota chalazion adson blade-15 biopsy-punch biopsy-cup tissue-shears'),
+    traySet('缝合与送检','suture-pack gauze-pad specimen-bag pathology-form',
+      'hemostat needle-driver suture-shears specimen-jar')
+  ]}
+};
+const mucosaNotes={
+  'mucosal-exam':'教学组合 · 视诊与记录 14 项，辅助检查 10 项',
+  biopsy:'教学组合 · 多种取材器械并列辨认'
+};
+const mucosaSources={
+  'mucosal-exam':'视诊牵开 8 项、测量摄影 6 项。压诊涂片 6 项、唾液口干 4 项是辅助辨认，按检查需要选用。载玻片只计一项。水门汀调拌刀按 Augusta University 涂片用品清单列入，示意刮片工具。棉拭子、细胞刷和刮片工具分开辨认。细胞学检查不能代替组织活检。试条示意参考 GC，外形和颜色可能随产品改变。',
+  biopsy:'检查与麻醉、牵开与取材、缝合与送检各 8 项。通用器械参考 Boyd 中译第 5 版第 20–23、246–259 页和英文第 6 版 PDF 第 47–51、281–298 页。手术刀、手持活检环切器和杯状活检钳作为不同器械比较。霰粒肿夹用于辅助固定。常规病理与直接免疫荧光的标本要求有别，介质及送检要求须核对接收实验室规定。'
+};
 const pagesOf=set=>set.pages||[set];
 const pageKeys=p=>p.top.concat(p.tools);
 const setKeys=set=>pagesOf(set).flatMap(pageKeys);
-Object.assign(sets,endoSets,perioSets,surgerySets,pediatricSets);
+Object.assign(sets,endoSets,perioSets,surgerySets,pediatricSets,mucosaSets);
+const mucosaItems=ATLAS.find(g=>g.id==='mucosa')?.items||[];
+// The same ortho retractor and restorative spatula need different projections
+// for this tray. No. 15 is in the atlas but not in the existing surgery sheet.
+const mucosaShared={'exam-retractor':'lip-retractor','smear-spatula':'cement-spatula','blade-15':'blade-15'};
+const mucosaIds=[...mucosaItems.map(v=>v.id),...Object.keys(mucosaShared)];
+for(const v of mucosaItems)items[v.id]=[v.name,v.points.join(''),v.en,v.id];
+for(const [key,target] of Object.entries(mucosaShared)){
+  const v=ATLAS.flatMap(g=>g.items).find(v=>v.id===target);
+  if(v)items[key]=[v.name,v.points.join(''),v.en,v.id];
+}
+const mucosaTop=new Set(Object.values(mucosaSets).flatMap(set=>set.pages.flatMap(p=>p.top)));
+const mucosaWidth=k=>mucosaTop.has(k)||['photo-mirror','photo-contrast','saliva-cup','biopsy-cup','chalazion','specimen-jar'].includes(k)?300:208;
+const mucosaSheet='mucosa-tray.webp?v=13';
+const mucosaSheetHeight=Math.ceil(mucosaIds.length/8)*846;
 const pediatricItems=ATLAS.find(g=>g.id==='pediatric')?.items||[];
 const inPediatric=new Set(Object.values(pediatricSets).flatMap(setKeys));
 const pediatricIds=pediatricItems.filter(v=>inPediatric.has(v.id)).map(v=>v.id);
@@ -282,7 +326,7 @@ const endoSources=`<p>开髓盘、根管充填盘对照 Boyd《口腔器械图�
   <p>橡皮障及牙体充填按中译本第 84–96、101–114、120–130 页及英文 PDF 第 117–140、149、158–170 页选编。示意图按屏幕调整了比例和摆放。不同器械系统及充填方式分开辨认，分组不表示临床操作顺序或必备物品清单。</p>`;
 
 const valid=id=>Object.hasOwn(sets,id);
-const group=id=>Object.hasOwn(pediatricSets,id)?'pediatric':Object.hasOwn(surgerySets,id)?'surgery':Object.hasOwn(perioSets,id)?'perio':Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
+const group=id=>Object.hasOwn(mucosaSets,id)?'mucosa':Object.hasOwn(pediatricSets,id)?'pediatric':Object.hasOwn(surgerySets,id)?'surgery':Object.hasOwn(perioSets,id)?'perio':Object.hasOwn(endoSets,id)?'endo':Object.hasOwn(implantSets,id)?'implant':['prep','cement','restoration'].includes(id)?'prostho':'ortho';
 const orthoSources=`<p>按 Boyd《口腔器械图谱》中译第 5 版第 241–244 页及英文第 6 版 PDF 第 277–280 页的四套示例编排。配置随临床情况和机构而异，只练习名称与外形辨认。</p>
   <p>托槽和放置卡合为一项，抛光杯与弯机头合为一项，长短金属结扎丝合为一题。为便于点选，牙线、金属结扎丝放在上排，三用枪头放在器械行，窄屏分行显示。</p>
   <p>拆除盘按图谱图注保留鸟嘴钳。可在正畸图鉴「拆除」专题另行比较专用的托槽拆除钳、后牙带环拆除钳和粘接剂去除钳。摆盘顺序不表示操作顺序。</p>`;
@@ -290,6 +334,12 @@ const title=id=>(id==='rootcanal'?'根管治疗全套':sets[id].name)+' · 整�
 const history=new Map();
 const num=n=>String(n).padStart(2,'0');
 function draw(k,zoom=false){
+  const spec=mucosaIds.indexOf(k);
+  if(spec>=0){
+    const w=zoom?300:mucosaWidth(k),h=zoom?336:mucosaTop.has(k)?246:510;
+    const x=spec%8*300+(300-w)/2,y=Math.floor(spec/8)*846+(zoom?510:(510-h)/2);
+    return `<svg aria-hidden="true" class="instrument sprite" viewBox="0 0 ${w} ${h}"><svg overflow="hidden" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="${mucosaSheet}" width="2400" height="${mucosaSheetHeight}"/></svg></svg>`;
+  }
   const tile=pediatricIds.indexOf(k);
   if(tile>=0){
     const w=zoom?300:pediatricWidth(k),h=zoom?336:pediatricTop.has(k)?246:510;
@@ -340,7 +390,7 @@ function draw(k,zoom=false){
 }
 function mount(main,id,go,shuffle,study=false){
   const isOrtho=group(id)==='ortho',isImplant=group(id)==='implant';
-  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo',isPerio=group(id)==='perio',isSurgery=group(id)==='surgery',isPediatric=group(id)==='pediatric';
+  const set=sets[id],keys=setKeys(set),multi=!!set.pages,isEndo=group(id)==='endo',isPerio=group(id)==='perio',isSurgery=group(id)==='surgery',isPediatric=group(id)==='pediatric',isMucosa=group(id)==='mucosa';
   const storageKey='dental-atlas.tray.'+id;
   let best=0;
   try{best=Math.min(keys.length,Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0))}catch{}
@@ -354,17 +404,19 @@ function mount(main,id,go,shuffle,study=false){
   };
   let state=history.get(id)||start();
   if(study)state.view='study';
-  else if(isEndo||isPerio||isSurgery||isPediatric)state.view='play';
-  main.innerHTML=`<section class="tray-page ${isPediatric?'model-page endo-page perio-page surgery-page pediatric-page':isSurgery?'model-page endo-page perio-page surgery-page':isPerio?'model-page endo-page perio-page':isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
+  else if(isEndo||isPerio||isSurgery||isPediatric||isMucosa)state.view='play';
+  main.innerHTML=`<section class="tray-page ${isMucosa?'model-page endo-page perio-page surgery-page mucosa-page '+id:isPediatric?'model-page endo-page perio-page surgery-page pediatric-page':isSurgery?'model-page endo-page perio-page surgery-page':isPerio?'model-page endo-page perio-page':isEndo?'model-page endo-page':isImplant?'model-page implant-page':id==='restoration'?'model-page restoration-page':isOrtho?'ortho-page':''}">${defs}
     <div class="tray-head">
       <div class="tray-tabs" role="group" aria-label="选择器械盘">${Object.entries(sets).filter(([k])=>group(k)===group(id)).map(([key,p])=>`<button data-tray="${key}" aria-pressed="${key===id}">${p.name}<small>${setKeys(p).length} 题</small></button>`).join('')}</div>
       <div class="tray-toggle"><button data-action="play">${icon('scan',17)}整盘识别</button><button data-action="study">${icon('book',17)}看图学习</button></div>
     </div>
     <article class="tray-layout panel">
       <div class="tray-stage">
+        ${isMucosa?`<p class="case-note">${mucosaNotes[id]}</p>`:''}
         ${isPediatric?`<p class="case-note">${id==='primary'?'教学组合 · 检查与辅助 14 项 + 乳牙钳辨型 6 项':'图谱 16 项 + 光固化与隔湿等补充 8 项'}</p>`:''}
         ${isSurgery?`<p class="case-note">${id==='wisdom'?'下颌阻生磨牙示例 · 图谱 24 项 + 智齿补充 8 项':'右上第一磨牙示例 · 图谱 16 项 + 补充 8 项'}</p>`:''}
         ${multi?`<div class="endo-steps" role="group" aria-label="${set.name}分组"></div>`:''}
+        ${isMucosa?`<button type="button" class="text tips-toggle" data-action="tips" hidden></button>`:''}
         ${id==='primary'?`<button type="button" class="text beak-toggle" data-action="beaks" hidden>${icon('zoom',16)}六把钳喙同时放大</button>`:''}
         <div class="tray-frame"><div class="tray-inner"><div class="tray-accessories"></div><div class="tray-tools"></div><div class="tray-signature" aria-hidden="true"></div></div></div>
         <div class="tray-note"></div>
@@ -373,7 +425,7 @@ function mount(main,id,go,shuffle,study=false){
     </article>
     <div class="tray-index panel"></div>
     <details class="tray-sources"><summary>摆盘依据与计题方式</summary>
-      ${isPediatric?`<p>${pediatricSources[id]}</p><p>三组连续计分，整盘答完可看分组成绩、单练错题。器械均为教学示意，位置与比例为便于观察做了调整。仅供辨认学习，不代表临床必备清单或操作顺序。</p>`:isSurgery?`<p>${surgerySources[id]}</p><p>三组连续计分。带针缝线、盒装车针各算一项，成对的挺分开计。左右弯向按图示正面、柄在右时区分，不指患者牙位。前两组调整了摆放位置。全部内容仅供器械识别，不代表临床必备清单或操作顺序。</p>`:isPerio?`<p>${perioSources[id]}</p><p>两组连续计分，每把双头器械算一项。点「放大观察」再选编号可看工作端，确认后才计分。模型采用示意比例，外形和色环会因厂家而异。仅用于器械辨认，不代表临床备物清单或操作顺序。</p>`:isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
+      ${isMucosa?`<p>${mucosaSources[id]}</p><p>两套均为教学自编。摆盘只用于器械辨认，不能作为诊疗步骤或必备清单。各组连续计分，完成后可重练错题。可在使用说明中查看资料来源。</p>`:isPediatric?`<p>${pediatricSources[id]}</p><p>三组连续计分，整盘答完可看分组成绩、单练错题。器械均为教学示意，位置与比例为便于观察做了调整。仅供辨认学习，不代表临床必备清单或操作顺序。</p>`:isSurgery?`<p>${surgerySources[id]}</p><p>三组连续计分。带针缝线、盒装车针各算一项，成对的挺分开计。左右弯向按图示正面、柄在右时区分，不指患者牙位。前两组调整了摆放位置。全部内容仅供器械识别，不代表临床必备清单或操作顺序。</p>`:isPerio?`<p>${perioSources[id]}</p><p>两组连续计分，每把双头器械算一项。点「放大观察」再选编号可看工作端，确认后才计分。模型采用示意比例，外形和色环会因厂家而异。仅用于器械辨认，不代表临床备物清单或操作顺序。</p>`:isEndo?endoSources:id==='restoration'?restorationSources:isImplant?implantSources:isOrtho?orthoSources:`<p>据 Boyd《口腔器械图谱》中译第 5 版第 142–143 页及英文第 6 版 PDF 第 183–184 页绘制。此处按图谱示例练习器械与材料的辨认，具体配置会因病例和机构而异。</p>
       <p>咬合纸和纸夹合为一题，车针架与车针合为一题。粘接盘原图中，牙线位于临时冠移除钳下方。为了便于点选，牙线和棉卷都移至上排。窄屏按行从左向右排列。</p>
       <p>中译本粘接盘中文图注多列了排龈器与冠桥剪。按两版照片及英文图注，这两件只在预备盘出题。器械比例和位置已为屏幕学习调整。</p>`}
     </details>
@@ -394,7 +446,7 @@ function mount(main,id,go,shuffle,study=false){
     const hits=answers.length-misses().length;
     const lens=state.lens;
     const page=pageFor(study?look:t||round.at(-1));
-    if(isEndo||isPerio||isSurgery||isPediatric){
+    if(isEndo||isPerio||isSurgery||isPediatric||isMucosa){
       const hash='#tray/'+id+(study?'/study':'');
       if(location.hash!==hash)window.history.replaceState(null,'',hash);
       document.title=title(id).replace('整盘识别',study?'看图学习':'整盘识别')+' · 口腔器械图鉴';
@@ -410,18 +462,26 @@ function mount(main,id,go,shuffle,study=false){
     root.classList.toggle('study-tray',study);
     for(const b of root.querySelectorAll('.tray-toggle button'))b.setAttribute('aria-pressed',String(b.dataset.action===view));
     const forcepsRow=id==='primary'&&page===state.pages[2];
-    const closeUps=forcepsRow&&state.beaks;
+    const tipsRow=isMucosa&&page===state.pages[id==='biopsy'?1:2];
+    const closeUps=forcepsRow&&state.beaks||tipsRow&&state.tips;
+    if(isMucosa){
+      const toggle=el('.tips-toggle');
+      toggle.hidden=!tipsRow;
+      toggle.setAttribute('aria-pressed',String(!!closeUps));
+      toggle.innerHTML=icon(closeUps?'reset':'zoom',16)+(closeUps?'查看完整器械':'同时放大工作端');
+    }
     if(id==='primary'){
       const toggle=el('.beak-toggle');
       toggle.hidden=!forcepsRow;
       toggle.innerHTML=icon(closeUps?'reset':'zoom',16)+(closeUps?'查看六把整钳':'六把钳喙同时放大');
     }
-    root.classList.toggle('show-beaks',!!closeUps);
+    root.classList.toggle('show-beaks',!!(forcepsRow&&closeUps));
+    root.classList.toggle('show-tips',!!(tipsRow&&closeUps));
     const tile=k=>{
       const status=study?look===k?'picked':'':state.lens===k?'picked':a&&k===t?'hit':a&&a===k?'missed':'';
       const name=position(k)+(study?' '+items[k][0]:status==='hit'?' 正确位置':status==='missed'?' 你的选择':'');
       const figure=k==='endo-lock'&&(id==='access'||id==='obturation')?
-        `<span class="spare-pair">${draw(k)}${draw(k)}</span>`:draw(k,!!closeUps);
+        `<span class="spare-pair">${draw(k)}${draw(k)}</span>`:draw(k,!!closeUps&&page.tools.includes(k));
       return `<button data-slot="${k}" class="tray-slot ${status}" aria-label="位置 ${name}" ${(end||a)&&!study?'disabled':''}>${figure}<b>${status==='hit'?icon('check',13):status==='missed'?icon('close',13):''}${position(k)}</b></button>`;
     };
     const fill=(selector,kind,keys)=>{
@@ -466,7 +526,7 @@ function mount(main,id,go,shuffle,study=false){
     if(!b||b.disabled)return;
     const {action,review,tray}=b.dataset;
     const slot=action==='confirm'?state.lens:b.dataset.slot;
-    if(tray){if(tray!==id)go('tray/'+tray+((isPerio||isSurgery||isPediatric)&&state.view==='study'?'/study':''));return}
+    if(tray){if(tray!==id)go('tray/'+tray+((isPerio||isSurgery||isPediatric||isMucosa)&&state.view==='study'?'/study':''));return}
     if(b.dataset.part!==undefined){
       state.look=pageKeys(state.pages[Number(b.dataset.part)])[0];
     }else if(review){state.look=review;state.view='study'}
@@ -491,6 +551,7 @@ function mount(main,id,go,shuffle,study=false){
         break;
       case 'previous':case 'following':{
         const list=order();state.look=list[(list.indexOf(state.look)+(action==='previous'?-1:1)+list.length)%list.length];break}
+      case 'tips':state.tips=!state.tips;break;
       case 'beaks':state.beaks=!state.beaks;break;
       case 'lens':state.lens=state.lens?null:pageFor(state.round[state.index]).tools[0];break;
       case 'hint':state.hint=!state.hint;break;
@@ -502,11 +563,11 @@ function mount(main,id,go,shuffle,study=false){
     render();
     if(innerWidth<=900&&(slot||review||b.dataset.part!==undefined||['next','mix','again','retry','play'].includes(action)))root.scrollIntoView({block:'start'});
     if(e.detail===0){
-      const next=action==='beaks'?el('.beak-toggle'):el('[data-action=next]')||el('.tray-task [data-action="'+action+'"]')||el('.tray-task button')||el('.tray-slot');
+      const next=action==='tips'?el('.tips-toggle'):action==='beaks'?el('.beak-toggle'):el('[data-action=next]')||el('.tray-task [data-action="'+action+'"]')||el('.tray-task button')||el('.tray-slot');
       if(next)next.focus({preventScroll:true});
     }
   });
   render();
 }
-window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{pediatricIds,pediatricTop,pediatricWidth,pediatricSheetHeight,surgeryIds,surgeryTop,surgeryWidth,surgerySheetHeight,perioIds,perioTop,perioWidth,perioSheetHeight,upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
+window.TrayPractice={mount,title,valid,group,count:id=>Object.keys(sets).filter(k=>group(k)===id).length,sprites:{mucosaIds,mucosaShared,mucosaTop,mucosaWidth,mucosaSheetHeight,pediatricIds,pediatricTop,pediatricWidth,pediatricSheetHeight,surgeryIds,surgeryTop,surgeryWidth,surgerySheetHeight,perioIds,perioTop,perioWidth,perioSheetHeight,upright,flat,modelIds,landscape,cellHeight,endoIds,endoTop,endoWidth,endoSheetHeight}};
 })();
